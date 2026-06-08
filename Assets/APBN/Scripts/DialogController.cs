@@ -25,7 +25,7 @@ namespace APBN
         private void LoadChapterJsonIfAssigned()
         {
             if (chapterJson == null) return;
-            var data = JsonUtility.FromJson<ChapterJsonData>(chapterJson.text);
+            var data = UnityEngine.JsonUtility.FromJson<ChapterJsonData>(chapterJson.text);
             if (data?.introDialog == null) return;
             lines = new List<DialogLine>(data.introDialog);
         }
