@@ -80,13 +80,13 @@ namespace APBN
 
         public IEnumerator Shake()
         {
-            var orig = rect.anchoredPosition;
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 6; i++)
             {
-                rect.anchoredPosition = orig + new Vector2(Random.Range(-8f, 8f), Random.Range(-4f, 4f));
+                var r = (i % 2 == 0 ? 1 : -1) * (6 - i);
+                rect.localRotation = Quaternion.Euler(0, 0, r);
                 yield return new WaitForSeconds(0.04f);
             }
-            rect.anchoredPosition = orig;
+            rect.localRotation = Quaternion.identity;
         }
     }
 }

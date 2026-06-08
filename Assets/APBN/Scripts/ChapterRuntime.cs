@@ -162,12 +162,11 @@ namespace APBN
             if (filledCount >= chapter.puzzleItems.Length) CompleteChapter();
         }
 
-        public void OnWrongDrop()
+        public void OnWrongDrop(DraggableItem item)
         {
             SfxBus.Instance?.Wrong();
             feedbackText.text = "Coba lagi. Dengarkan konteks cerita dan kosakata buku ayah.";
-            var drag = FindAnyObjectByType<DraggableItem>();
-            if (drag != null) StartCoroutine(drag.Shake());
+            StartCoroutine(item.Shake());
         }
 
         private void CompleteChapter()

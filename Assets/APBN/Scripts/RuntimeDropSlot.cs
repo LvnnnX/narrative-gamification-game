@@ -22,7 +22,7 @@ namespace APBN
             if (item == null) return;
             if (item.itemId != expectedId)
             {
-                runtime.OnWrongDrop();
+                runtime.OnWrongDrop(item);
                 return;
             }
             GetComponent<SlotHint>()?.Show();
