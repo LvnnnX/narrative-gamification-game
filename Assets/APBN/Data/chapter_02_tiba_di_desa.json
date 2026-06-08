@@ -1,0 +1,15 @@
+{
+  "chapterId": 2,
+  "title": "Tiba di Desa",
+  "puzzleId": "denah_rumah",
+  "vocab": ["paon", "lawang", "natah", "kamar", "tengen", "kiwa"],
+  "puzzleItems": ["merajan", "bale", "kamar", "paon", "natah", "lawang"],
+  "introDialog": [
+    {"speaker":"Nenek","text":"Om swastyastu, Gus. Rauh sampun. Niki umah ragane.","emotion":"warm"},
+    {"speaker":"Agus","text":"Om swastyastu, Nek. Maaf... Agus cuma paham salamnya.","emotion":"awkward"},
+    {"speaker":"Nenek","text":"Tidak apa-apa. Pelan-pelan. Ini rumahmu juga.","emotion":"gentle"},
+    {"speaker":"Nenek","text":"Kopermu taruh di kamar sebelah kiwa.","emotion":"neutral"},
+    {"speaker":"Agus","text":"Kiwa itu kanan?","emotion":"confused"},
+    {"speaker":"Ayu","text":"Kiwa itu kiri, Gus. Tengen itu kanan.","emotion":"helpful"}
+  ]
+}
