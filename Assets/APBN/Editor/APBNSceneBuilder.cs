@@ -66,9 +66,9 @@ namespace APBN.EditorTools
             var complete = Panel("CompletePanel", puzzleRoot.transform, new Color(0.2f, 0.5f, 0.25f, 0.95f), Vector2.zero, new Vector2(900, 480));
             var reward = Label(complete.transform, "Kosakata: kiwa = kiri, tengen = kanan, paon = dapur", 42, new Vector2(0, 90), new Vector2(820, 190));
             var restartButton = Button("RestartButton", complete.transform, "Restart", new Vector2(-180, -130), new Vector2(260, 90));
-            var endButton = Button("EndButton", complete.transform, "End", new Vector2(180, -130), new Vector2(260, 90));
+            var endButton = Button("EndButton", complete.transform, "Main Menu", new Vector2(180, -130), new Vector2(260, 90));
             UnityEventTools.AddPersistentListener(restartButton.GetComponent<Button>().onClick, flow.RestartScene);
-            UnityEventTools.AddPersistentListener(endButton.GetComponent<Button>().onClick, flow.QuitGame);
+            UnityEventTools.AddPersistentListener(endButton.GetComponent<Button>().onClick, flow.GoToMainMenu);
             complete.SetActive(false);
             SerializedObject so = new SerializedObject(puzzle);
             so.FindProperty("slots").arraySize = slots.Count;

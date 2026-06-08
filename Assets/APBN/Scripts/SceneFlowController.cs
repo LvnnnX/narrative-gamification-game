@@ -10,6 +10,11 @@ namespace APBN
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
+        public void GoToMainMenu()
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
+
         public void QuitGame()
         {
 #if UNITY_EDITOR
