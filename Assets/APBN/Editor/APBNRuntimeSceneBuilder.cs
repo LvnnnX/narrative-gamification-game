@@ -23,6 +23,13 @@ namespace APBN.EditorTools
             Panel("BG", canvasGo.transform, new Color(0.56f, 0.82f, 0.68f), Vector2.zero, new Vector2(1080, 1920));
             var bg = canvasGo.transform.GetChild(canvasGo.transform.childCount - 1).GetComponent<Image>();
             var title = Label(canvasGo.transform, "Chapter", 40, new Vector2(0, 860), new Vector2(980, 80));
+
+            var titleCard = Panel("TitleCard", canvasGo.transform, new Color(0.05f, 0.04f, 0.02f, 0.92f), Vector2.zero, new Vector2(1080, 1920));
+            titleCard.AddComponent<CanvasGroup>();
+            Label(titleCard.transform, "Chapter", 50, new Vector2(0, 300), new Vector2(900, 100));
+            var locLabel = Label(titleCard.transform, "Location", 34, new Vector2(0, 0), new Vector2(900, 80));
+            titleCard.SetActive(false);
+
             var charRoot = new GameObject("Characters", typeof(RectTransform));
             charRoot.transform.SetParent(canvasGo.transform, false);
             ((RectTransform)charRoot.transform).sizeDelta = new Vector2(1080, 600);
@@ -67,6 +74,8 @@ namespace APBN.EditorTools
             so.FindProperty("nextButton").objectReferenceValue = next.GetComponent<Button>();
             so.FindProperty("fadeOverlay").objectReferenceValue = fade.GetComponent<CanvasGroup>();
             so.FindProperty("bgImage").objectReferenceValue = bg;
+            so.FindProperty("locationLabel").objectReferenceValue = locLabel;
+            so.FindProperty("titleCard").objectReferenceValue = titleCard;
             var arr = so.FindProperty("chapterJsonFiles");
             arr.arraySize = 12;
             for (int i = 0; i < 12; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i+1:00}.json");

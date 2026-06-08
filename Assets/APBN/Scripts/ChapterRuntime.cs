@@ -23,6 +23,8 @@ namespace APBN
         [SerializeField] private Button nextButton;
         [SerializeField] private CanvasGroup fadeOverlay;
         [SerializeField] private Image bgImage;
+        [SerializeField] private TMP_Text locationLabel;
+        [SerializeField] private GameObject titleCard;
         [SerializeField] private float transitionDuration = 0.22f;
 
         private Coroutine typeRoutine;
@@ -44,13 +46,15 @@ namespace APBN
             dialogIndex = 0;
             filledCount = 0;
             titleText.text = $"Chapter {chapter.chapterId} — {chapter.title}";
+            if (locationLabel != null)
+                locationLabel.text = LocationPalette.LocationLabel(chapter.location);
             UpdateBgForLocation(chapter.location);
             BuildCharacters();
             BuildPuzzle();
-            dialogRoot.SetActive(true);
+            dialogRoot.SetActive(false);
             puzzleRoot.SetActive(false);
             completeRoot.SetActive(false);
-            ShowDialog();
+            StartCoroutine(ShowTitleCardThenDialog());
         }
 
         public void NextDialog()
@@ -90,6 +94,39 @@ namespace APBN
                 bodyText.text += c;
                 yield return new WaitForSeconds(0.012f);
             }
+        }
+
+        private IEnumerator ShowTitleCardThenDialog()
+        {
+            if (titleCard != null)
+            {
+                titleCard.SetActive(true);
+                var cg = titleCard.GetComponent<CanvasGroup>();
+                if (cg != null) cg.alpha = 0f;
+                var rt = titleCard.transform as RectTransform;
+                if (rt != null) rt.localScale = Vector3.one * 0.9f;
+                float t = 0f, d = 0.35f;
+                while (t < d)
+                {
+                    t += Time.deltaTime;
+                    var v = t / d;
+                    if (cg != null) cg.alpha = v;
+                    if (rt != null) rt.localScale = Vector3.one * (0.9f + 0.1f * v);
+                    yield return null;
+                }
+                if (cg != null) cg.alpha = 1f;
+                yield return new WaitForSeconds(1.2f);
+                while (t < d + 0.25f)
+                {
+                    t += Time.deltaTime;
+                    var v = Mathf.Clamp01((t - d) / 0.25f);
+                    if (cg != null) cg.alpha = 1f - v;
+                    yield return null;
+                }
+                titleCard.SetActive(false);
+            }
+            dialogRoot.SetActive(true);
+            ShowDialog();
         }
 
         private IEnumerator SwitchToPuzzle()
