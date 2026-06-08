@@ -1,0 +1,132 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace APBN.EditorTools
+{
+    public static class APBNSceneBuilder
+    {
+        [MenuItem("APBN/Build Chapter 02 Prototype Scene")]
+        public static void BuildScene()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvas = canvasGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvasGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+
+            var bg = Panel("BG_FrontHouse", canvasGo.transform, new Color(0.55f, 0.82f, 0.62f), new Vector2(0, 0), new Vector2(1080, 1920));
+            Label(bg.transform, "Placeholder BG: Rumah Nenek Bali", 44, new Vector2(0, 600), new Vector2(900, 120));
+
+            var puzzleRoot = Panel("PuzzleRoot", canvasGo.transform, new Color(0.95f, 0.9f, 0.75f), Vector2.zero, new Vector2(1080, 1920));
+            var puzzle = puzzleRoot.AddComponent<PuzzleController>();
+            puzzleRoot.SetActive(false);
+
+            string[] ids = { "merajan", "bale", "kamar", "paon", "natah", "lawang" };
+            var slots = new List<DropSlot>();
+            for (int i = 0; i < ids.Length; i++)
+            {
+                var s = Panel("Slot_" + ids[i], puzzleRoot.transform, new Color(0.75f, 0.85f, 1f), new Vector2(-300 + (i % 2) * 600, 500 - (i / 2) * 220), new Vector2(280, 140));
+                Label(s.transform, ids[i], 34, Vector2.zero, new Vector2(260, 100));
+                var slot = s.AddComponent<DropSlot>();
+                slot.expectedId = ids[i];
+                slots.Add(slot);
+            }
+
+            for (int i = 0; i < ids.Length; i++)
+            {
+                var it = Panel("Item_" + ids[i], puzzleRoot.transform, new Color(1f, 0.86f, 0.35f), new Vector2(-390 + (i % 3) * 390, -650 - (i / 3) * 130), new Vector2(260, 90));
+                Label(it.transform, ids[i], 32, Vector2.zero, new Vector2(240, 70));
+                it.AddComponent<CanvasGroup>();
+                var drag = it.AddComponent<DraggableItem>();
+                drag.itemId = ids[i];
+            }
+
+            var complete = Panel("CompletePanel", puzzleRoot.transform, new Color(0.2f, 0.5f, 0.25f, 0.95f), Vector2.zero, new Vector2(900, 360));
+            var reward = Label(complete.transform, "Kosakata: kiwa = kiri, tengen = kanan, paon = dapur", 42, Vector2.zero, new Vector2(820, 250));
+            complete.SetActive(false);
+            SerializedObject so = new SerializedObject(puzzle);
+            so.FindProperty("slots").arraySize = slots.Count;
+            for (int i = 0; i < slots.Count; i++) so.FindProperty("slots").GetArrayElementAtIndex(i).objectReferenceValue = slots[i];
+            so.FindProperty("completePanel").objectReferenceValue = complete;
+            so.FindProperty("rewardText").objectReferenceValue = reward;
+            so.ApplyModifiedProperties();
+
+            var dialogPanel = Panel("DialogPanel", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.9f), new Vector2(0, -690), new Vector2(1000, 420));
+            var speaker = Label(dialogPanel.transform, "Nenek", 36, new Vector2(-350, 140), new Vector2(260, 70));
+            var body = Label(dialogPanel.transform, "Om swastyastu, Gus...", 34, new Vector2(0, 20), new Vector2(880, 180));
+            var buttonGo = Button("NextButton", dialogPanel.transform, "Next", new Vector2(350, -140), new Vector2(220, 80));
+
+            var dcGo = new GameObject("DialogController");
+            var dc = dcGo.AddComponent<DialogController>();
+            SerializedObject dso = new SerializedObject(dc);
+            dso.FindProperty("speakerText").objectReferenceValue = speaker;
+            dso.FindProperty("bodyText").objectReferenceValue = body;
+            dso.FindProperty("puzzleRoot").objectReferenceValue = puzzleRoot;
+            var lines = dso.FindProperty("lines");
+            string[,] data = {
+                {"Nenek","Om swastyastu, Gus. Rauh sampun. Niki umah ragane.","warm"},
+                {"Agus","Om swastyastu, Nek. Maaf... Agus cuma paham salamnya.","awkward"},
+                {"Nenek","Tidak apa-apa. Pelan-pelan. Ini rumahmu juga.","gentle"},
+                {"Nenek","Kopermu taruh di kamar sebelah kiwa.","neutral"},
+                {"Agus","Kiwa itu kanan?","confused"},
+                {"Ayu","Kiwa itu kiri, Gus. Tengen itu kanan.","helpful"}
+            };
+            lines.arraySize = data.GetLength(0);
+            for (int i = 0; i < data.GetLength(0); i++)
+            {
+                var e = lines.GetArrayElementAtIndex(i);
+                e.FindPropertyRelative("speaker").stringValue = data[i,0];
+                e.FindPropertyRelative("text").stringValue = data[i,1];
+                e.FindPropertyRelative("emotion").stringValue = data[i,2];
+            }
+            dso.ApplyModifiedProperties();
+            buttonGo.GetComponent<Button>().onClick.AddListener(dc.Next);
+
+            System.IO.Directory.CreateDirectory("Assets/APBN/Scenes");
+            EditorSceneManager.SaveScene(scene, "Assets/APBN/Scenes/Chapter02.unity");
+            AssetDatabase.SaveAssets();
+            Debug.Log("APBN Chapter02 scene built: Assets/APBN/Scenes/Chapter02.unity");
+        }
+
+        static GameObject Panel(string name, Transform parent, Color color, Vector2 pos, Vector2 size)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.sizeDelta = size; rt.anchoredPosition = pos;
+            go.GetComponent<Image>().color = color;
+            return go;
+        }
+
+        static TMP_Text Label(Transform parent, string text, int size, Vector2 pos, Vector2 wh)
+        {
+            var go = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.sizeDelta = wh; rt.anchoredPosition = pos;
+            var tmp = go.GetComponent<TextMeshProUGUI>();
+            tmp.text = text; tmp.fontSize = size; tmp.alignment = TextAlignmentOptions.Center; tmp.color = Color.black;
+            return tmp;
+        }
+
+        static GameObject Button(string name, Transform parent, string text, Vector2 pos, Vector2 size)
+        {
+            var go = Panel(name, parent, new Color(0.9f, 0.75f, 0.25f), pos, size);
+            go.AddComponent<Button>();
+            Label(go.transform, text, 32, Vector2.zero, size);
+            return go;
+        }
+    }
+}
