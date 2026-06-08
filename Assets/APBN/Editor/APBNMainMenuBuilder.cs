@@ -31,13 +31,19 @@ namespace APBN.EditorTools
             Label(bg.transform, "Adventure Paradise\nof Bali Nusantara", 62, new Vector2(0, 430), new Vector2(950, 260));
             Label(bg.transform, "Prototype Chapter 2 — Tiba di Desa", 34, new Vector2(0, 230), new Vector2(900, 90));
             Label(bg.transform, "Belajar bahasa Bali lewat cerita, tugas keluarga, dan puzzle denah rumah.", 30, new Vector2(0, 80), new Vector2(880, 160));
+            var progress = Label(bg.transform, "Progress: belum ada chapter selesai", 30, new Vector2(0, -80), new Vector2(880, 80));
 
             var controllerGo = new GameObject("MainMenuController");
             var controller = controllerGo.AddComponent<MainMenuController>();
+            var cso = new SerializedObject(controller);
+            cso.FindProperty("progressText").objectReferenceValue = progress;
+            cso.ApplyModifiedProperties();
 
-            var startButton = Button("StartButton", canvasGo.transform, "Start Chapter 2", new Vector2(0, -260), new Vector2(520, 110));
-            var quitButton = Button("QuitButton", canvasGo.transform, "Quit", new Vector2(0, -410), new Vector2(520, 100));
+            var startButton = Button("StartButton", canvasGo.transform, "Start Chapter 2", new Vector2(0, -280), new Vector2(520, 110));
+            var resetButton = Button("ResetButton", canvasGo.transform, "Reset Progress", new Vector2(0, -420), new Vector2(520, 100));
+            var quitButton = Button("QuitButton", canvasGo.transform, "Quit", new Vector2(0, -550), new Vector2(520, 100));
             UnityEventTools.AddPersistentListener(startButton.GetComponent<Button>().onClick, controller.StartGame);
+            UnityEventTools.AddPersistentListener(resetButton.GetComponent<Button>().onClick, controller.ResetProgress);
             UnityEventTools.AddPersistentListener(quitButton.GetComponent<Button>().onClick, controller.QuitGame);
 
             System.IO.Directory.CreateDirectory("Assets/APBN/Scenes");

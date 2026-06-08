@@ -26,6 +26,7 @@ namespace APBN
         {
             if (slots.All(s => s.IsFilled))
             {
+                GameProgress.MarkChapter2Complete();
                 ShowFeedback("Bagus. Semua bagian rumah sudah tepat.");
                 if (rewardText != null) rewardText.text = "Kosakata: kiwa = kiri, tengen = kanan, paon = dapur";
                 if (completePanel != null) completePanel.SetActive(true);
