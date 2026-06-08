@@ -5,6 +5,7 @@ using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -25,7 +26,7 @@ namespace APBN.EditorTools
             scaler.referenceResolution = new Vector2(1080, 1920);
             scaler.matchWidthOrHeight = 0.5f;
 
-            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
 
             var bg = Panel("BG_FrontHouse", canvasGo.transform, new Color(0.55f, 0.82f, 0.62f), new Vector2(0, 0), new Vector2(1080, 1920));
             Label(bg.transform, "Placeholder BG: Rumah Nenek Bali", 44, new Vector2(0, 600), new Vector2(900, 120));
