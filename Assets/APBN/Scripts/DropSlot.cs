@@ -21,6 +21,7 @@ namespace APBN
             }
 
             puzzle?.ShowFeedback("Becik. Itu tempat yang tepat.");
+            GetComponent<SlotHint>()?.Show();
             item.LockTo(transform as RectTransform);
             IsFilled = true;
             FindFirstObjectByType<PuzzleController>()?.CheckComplete();

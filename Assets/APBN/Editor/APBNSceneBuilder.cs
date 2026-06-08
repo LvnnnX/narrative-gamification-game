@@ -41,11 +41,14 @@ namespace APBN.EditorTools
             var feedback = Label(puzzleRoot.transform, "Susun denah rumah Nenek. Cocokkan item ke slot yang benar.", 34, new Vector2(0, 780), new Vector2(950, 90));
 
             string[] ids = { "merajan", "bale", "kamar", "paon", "natah", "lawang" };
+            string[] hints = { "Tempat suci keluarga", "Bale tempat duduk", "Kamar ayah", "Paon / dapur", "Natah / halaman", "Lawang / pintu" };
             var slots = new List<DropSlot>();
             for (int i = 0; i < ids.Length; i++)
             {
                 var s = Panel("Slot_" + ids[i], puzzleRoot.transform, new Color(0.75f, 0.85f, 1f), new Vector2(-300 + (i % 2) * 600, 500 - (i / 2) * 220), new Vector2(280, 140));
-                Label(s.transform, ids[i], 34, Vector2.zero, new Vector2(260, 100));
+                var slotLabel = Label(s.transform, "?", 30, Vector2.zero, new Vector2(260, 100));
+                var hint = s.AddComponent<SlotHint>();
+                hint.hintText = hints[i];
                 var slot = s.AddComponent<DropSlot>();
                 slot.expectedId = ids[i];
                 slots.Add(slot);
