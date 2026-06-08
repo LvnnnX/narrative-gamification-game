@@ -35,9 +35,9 @@ namespace APBN.EditorTools
             Panel("Door", bg.transform, new Color(0.32f, 0.18f, 0.09f), new Vector2(0, 80), new Vector2(170, 290));
             Panel("PlantLeft", bg.transform, new Color(0.2f, 0.55f, 0.25f), new Vector2(-420, 40), new Vector2(140, 190));
             Panel("PlantRight", bg.transform, new Color(0.2f, 0.55f, 0.25f), new Vector2(420, 40), new Vector2(140, 190));
-            AddCharacter(bg.transform, "Nenek", new Vector2(-320, -220), new Color(0.55f, 0.35f, 0.72f), "Nenek");
-            AddCharacter(bg.transform, "Agus", new Vector2(0, -250), new Color(0.28f, 0.52f, 0.9f), "Agus");
-            AddCharacter(bg.transform, "Ayu", new Vector2(320, -230), new Color(0.95f, 0.45f, 0.55f), "Ayu");
+            var nenekView = AddCharacter(bg.transform, "Nenek", new Vector2(-320, -220), new Color(0.55f, 0.35f, 0.72f), "Nenek").GetComponent<CharacterView>();
+            var agusView = AddCharacter(bg.transform, "Agus", new Vector2(0, -250), new Color(0.28f, 0.52f, 0.9f), "Agus").GetComponent<CharacterView>();
+            var ayuView = AddCharacter(bg.transform, "Ayu", new Vector2(320, -230), new Color(0.95f, 0.45f, 0.55f), "Ayu").GetComponent<CharacterView>();
 
             var flowGo = new GameObject("SceneFlowController");
             var flow = flowGo.AddComponent<SceneFlowController>();
@@ -108,6 +108,11 @@ namespace APBN.EditorTools
             dso.FindProperty("puzzleRoot").objectReferenceValue = puzzleRoot;
             var chapterJson = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/APBN/Data/chapter_02_tiba_di_desa.json");
             dso.FindProperty("chapterJson").objectReferenceValue = chapterJson;
+            var chars = dso.FindProperty("characters");
+            chars.arraySize = 3;
+            chars.GetArrayElementAtIndex(0).objectReferenceValue = nenekView;
+            chars.GetArrayElementAtIndex(1).objectReferenceValue = agusView;
+            chars.GetArrayElementAtIndex(2).objectReferenceValue = ayuView;
             var lines = dso.FindProperty("lines");
             string[,] data = {
                 {"Nenek","Om swastyastu, Gus. Rauh sampun. Niki umah ragane.","warm"},
@@ -190,6 +195,8 @@ namespace APBN.EditorTools
             Panel("Head", root.transform, new Color(0.96f, 0.78f, 0.62f), new Vector2(0, 110), new Vector2(110, 110));
             Panel("Hair", root.transform, new Color(0.12f, 0.08f, 0.05f), new Vector2(0, 165), new Vector2(120, 45));
             Label(root.transform, label, 26, new Vector2(0, -205), new Vector2(180, 50));
+            var view = root.AddComponent<CharacterView>();
+            view.characterName = name;
             return root;
         }
     }

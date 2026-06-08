@@ -11,6 +11,7 @@ namespace APBN
         [SerializeField] private GameObject dialogRoot;
         [SerializeField] private GameObject puzzleRoot;
         [SerializeField] private TextAsset chapterJson;
+        [SerializeField] private CharacterView[] characters;
         [SerializeField] private List<DialogLine> lines = new();
 
         private int index;
@@ -48,6 +49,17 @@ namespace APBN
             if (lines.Count == 0) return;
             speakerText.text = lines[i].speaker;
             bodyText.text = lines[i].text;
+            HighlightSpeaker(lines[i].speaker);
+        }
+
+        private void HighlightSpeaker(string speaker)
+        {
+            if (characters == null) return;
+            foreach (var character in characters)
+            {
+                if (character == null) continue;
+                character.SetActiveSpeaker(character.characterName == speaker);
+            }
         }
     }
 }
