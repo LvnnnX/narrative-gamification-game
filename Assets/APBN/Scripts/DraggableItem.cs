@@ -77,5 +77,16 @@ namespace APBN
             }
             rect.localScale = Vector3.one;
         }
+
+        public IEnumerator Shake()
+        {
+            var orig = rect.anchoredPosition;
+            for (int i = 0; i < 4; i++)
+            {
+                rect.anchoredPosition = orig + new Vector2(Random.Range(-8f, 8f), Random.Range(-4f, 4f));
+                yield return new WaitForSeconds(0.04f);
+            }
+            rect.anchoredPosition = orig;
+        }
     }
 }

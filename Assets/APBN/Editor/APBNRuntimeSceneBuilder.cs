@@ -32,9 +32,10 @@ namespace APBN.EditorTools
             var puzzleArea = Panel("PuzzleArea", puzzleRoot.transform, new Color(0.72f, 0.62f, 0.42f), new Vector2(0, 250), new Vector2(940, 860));
             var tray = Panel("ItemTray", puzzleRoot.transform, new Color(0.35f, 0.28f, 0.22f), new Vector2(0, -600), new Vector2(980, 360));
             var complete = Panel("CompleteRoot", puzzleRoot.transform, new Color(0.2f, 0.52f, 0.28f, 0.96f), Vector2.zero, new Vector2(920, 520));
-            var reward = Label(complete.transform, "Kosakata", 34, new Vector2(0, 110), new Vector2(850, 230));
-            var restart = Button("RestartButton", complete.transform, "Ulangi", new Vector2(-220, -150), new Vector2(260, 90));
-            var menu = Button("MenuButton", complete.transform, "Menu", new Vector2(220, -150), new Vector2(260, 90));
+            var reward = Label(complete.transform, "Kosakata", 34, new Vector2(0, 80), new Vector2(850, 230));
+            var restart = Button("RestartButton", complete.transform, "Ulangi", new Vector2(-320, -150), new Vector2(220, 80));
+            var nextChapter = Button("NextChapterButton", complete.transform, "Next", new Vector2(0, -150), new Vector2(220, 80));
+            var menu = Button("MenuButton", complete.transform, "Menu", new Vector2(320, -150), new Vector2(220, 80));
             puzzleRoot.SetActive(false);
             complete.SetActive(false);
 
@@ -70,6 +71,7 @@ namespace APBN.EditorTools
             so.ApplyModifiedProperties();
             UnityEventTools.AddPersistentListener(next.GetComponent<Button>().onClick, runtime.NextDialog);
             UnityEventTools.AddPersistentListener(restart.GetComponent<Button>().onClick, runtime.RestartChapter);
+            UnityEventTools.AddPersistentListener(nextChapter.GetComponent<Button>().onClick, runtime.NextChapter);
             UnityEventTools.AddPersistentListener(menu.GetComponent<Button>().onClick, runtime.BackToMenu);
 
             System.IO.Directory.CreateDirectory("Assets/APBN/Scenes");

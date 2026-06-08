@@ -166,6 +166,8 @@ namespace APBN
         {
             SfxBus.Instance?.Wrong();
             feedbackText.text = "Coba lagi. Dengarkan konteks cerita dan kosakata buku ayah.";
+            var drag = FindAnyObjectByType<DraggableItem>();
+            if (drag != null) StartCoroutine(drag.Shake());
         }
 
         private void CompleteChapter()
