@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,7 +21,11 @@ namespace APBN
         [SerializeField] private Transform itemTray;
         [SerializeField] private TextAsset[] chapterJsonFiles;
         [SerializeField] private Button nextButton;
+        [SerializeField] private CanvasGroup fadeOverlay;
+        [SerializeField] private float transitionDuration = 0.22f;
 
+        private Coroutine typeRoutine;
+        private string currentFullText;
         private ChapterJsonData chapter;
         private int dialogIndex;
         private int filledCount;
@@ -49,12 +54,16 @@ namespace APBN
         public void NextDialog()
         {
             SfxBus.Instance?.Click();
+            if (typeRoutine != null && bodyText.text != currentFullText)
+            {
+                StopCoroutine(typeRoutine);
+                bodyText.text = currentFullText;
+                return;
+            }
             dialogIndex++;
             if (dialogIndex >= chapter.introDialog.Length)
             {
-                dialogRoot.SetActive(false);
-                puzzleRoot.SetActive(true);
-                feedbackText.text = PuzzleInstruction();
+                StartCoroutine(SwitchToPuzzle());
                 return;
             }
             ShowDialog();
@@ -64,9 +73,46 @@ namespace APBN
         {
             var line = chapter.introDialog[dialogIndex];
             speakerText.text = line.speaker;
-            bodyText.text = line.text;
+            currentFullText = line.text;
+            if (typeRoutine != null) StopCoroutine(typeRoutine);
+            typeRoutine = StartCoroutine(TypeText(currentFullText));
             foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
                 view.SetActiveSpeaker(view.characterName == line.speaker);
+        }
+
+        private IEnumerator TypeText(string text)
+        {
+            bodyText.text = "";
+            foreach (var c in text)
+            {
+                bodyText.text += c;
+                yield return new WaitForSeconds(0.012f);
+            }
+        }
+
+        private IEnumerator SwitchToPuzzle()
+        {
+            yield return Fade(1f);
+            dialogRoot.SetActive(false);
+            puzzleRoot.SetActive(true);
+            feedbackText.text = PuzzleInstruction();
+            yield return Fade(0f);
+        }
+
+        private IEnumerator Fade(float target)
+        {
+            if (fadeOverlay == null) yield break;
+            fadeOverlay.blocksRaycasts = true;
+            var start = fadeOverlay.alpha;
+            var t = 0f;
+            while (t < transitionDuration)
+            {
+                t += Time.deltaTime;
+                fadeOverlay.alpha = Mathf.Lerp(start, target, t / transitionDuration);
+                yield return null;
+            }
+            fadeOverlay.alpha = target;
+            fadeOverlay.blocksRaycasts = target > 0.5f;
         }
 
         private void BuildCharacters()

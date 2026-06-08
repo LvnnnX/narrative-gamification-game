@@ -38,6 +38,11 @@ namespace APBN.EditorTools
             puzzleRoot.SetActive(false);
             complete.SetActive(false);
 
+            var fade = Panel("FadeOverlay", canvasGo.transform, Color.black, Vector2.zero, new Vector2(1080, 1920));
+            fade.AddComponent<CanvasGroup>().alpha = 0f;
+            fade.GetComponent<CanvasGroup>().blocksRaycasts = false;
+            fade.transform.SetAsLastSibling();
+
             var dialog = Panel("DialogRoot", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.92f), new Vector2(0, -690), new Vector2(1000, 420));
             var speaker = Label(dialog.transform, "Speaker", 36, new Vector2(-350, 140), new Vector2(260, 70));
             var body = Label(dialog.transform, "Text", 34, new Vector2(0, 20), new Vector2(880, 180));
@@ -58,6 +63,7 @@ namespace APBN.EditorTools
             so.FindProperty("puzzleArea").objectReferenceValue = puzzleArea.transform;
             so.FindProperty("itemTray").objectReferenceValue = tray.transform;
             so.FindProperty("nextButton").objectReferenceValue = next.GetComponent<Button>();
+            so.FindProperty("fadeOverlay").objectReferenceValue = fade.GetComponent<CanvasGroup>();
             var arr = so.FindProperty("chapterJsonFiles");
             arr.arraySize = 12;
             for (int i = 0; i < 12; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i+1:00}.json");
