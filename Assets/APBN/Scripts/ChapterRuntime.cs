@@ -180,6 +180,16 @@ namespace APBN
 
         public void BackToMenu() => SceneManager.LoadScene("MainMenu");
         public void RestartChapter() => LoadChapter(chapterIndex);
+        public void NextChapter()
+        {
+            var next = chapter.chapterId + 1;
+            if (next <= 12)
+            {
+                GameProgress.SelectChapter(next);
+                LoadChapter(next - 1);
+            }
+            else BackToMenu();
+        }
 
         private string PuzzleInstruction() => chapter.puzzleType switch
         {
