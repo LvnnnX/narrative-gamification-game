@@ -22,6 +22,7 @@ namespace APBN
         [SerializeField] private TextAsset[] chapterJsonFiles;
         [SerializeField] private Button nextButton;
         [SerializeField] private CanvasGroup fadeOverlay;
+        [SerializeField] private Image bgImage;
         [SerializeField] private float transitionDuration = 0.22f;
 
         private Coroutine typeRoutine;
@@ -43,6 +44,7 @@ namespace APBN
             dialogIndex = 0;
             filledCount = 0;
             titleText.text = $"Chapter {chapter.chapterId} — {chapter.title}";
+            UpdateBgForLocation(chapter.location);
             BuildCharacters();
             BuildPuzzle();
             dialogRoot.SetActive(true);
@@ -133,13 +135,14 @@ namespace APBN
             var items = chapter.puzzleItems;
             for (int i = 0; i < items.Length; i++)
             {
-                var slot = CreateBox("Slot_" + items[i], puzzleArea, new Color(0.78f, 0.88f, 1f), GridPos(i, items.Length), new Vector2(300, 120), "?");
+                var slot = CreateBox("Slot_" + items[i], puzzleArea, BaliPalette.SlotColor, GridPos(i, items.Length), new Vector2(300, 120), "?");
+                slot.AddComponent<SlotGlow>();
                 var drop = slot.AddComponent<RuntimeDropSlot>();
                 drop.Init(this, items[i]);
                 var hint = slot.AddComponent<SlotHint>();
                 hint.hintText = items[i];
 
-                var item = CreateBox("Item_" + items[i], itemTray, new Color(1f, 0.82f, 0.32f), TrayPos(i, items.Length), new Vector2(260, 90), items[i]);
+                var item = CreateBox("Item_" + items[i], itemTray, BaliPalette.ItemColor(i), TrayPos(i, items.Length), new Vector2(260, 90), items[i]);
                 item.AddComponent<CanvasGroup>();
                 var drag = item.AddComponent<DraggableItem>();
                 drag.itemId = items[i];
@@ -179,6 +182,12 @@ namespace APBN
 
         public void BackToMenu() => SceneManager.LoadScene("MainMenu");
         public void RestartChapter() => LoadChapter(chapterIndex);
+
+        private void UpdateBgForLocation(string location)
+        {
+            if (bgImage != null)
+                bgImage.color = LocationPalette.BgColor(location);
+        }
         public void NextChapter()
         {
             var next = chapter.chapterId + 1;

@@ -1,0 +1,58 @@
+using UnityEngine;
+
+namespace APBN
+{
+    public static class LocationPalette
+    {
+        public static Color BgColor(string location) => location switch
+        {
+            "rumah lama Agus" => new Color(0.45f, 0.55f, 0.65f),
+            "depan rumah Nenek" => new Color(0.56f, 0.78f, 0.65f),
+            "kamar lama ayah" => new Color(0.55f, 0.52f, 0.48f),
+            "paon/dapur" => new Color(0.65f, 0.58f, 0.42f),
+            "natah rumah" => new Color(0.52f, 0.72f, 0.78f),
+            "pasar desa" => new Color(0.82f, 0.68f, 0.45f),
+            "bale banjar" => new Color(0.58f, 0.62f, 0.55f),
+            "natah sore hari" => new Color(0.75f, 0.52f, 0.38f),
+            "area banten" => new Color(0.62f, 0.48f, 0.68f),
+            "rumah tetangga" => new Color(0.68f, 0.62f, 0.55f),
+            "teras rumah" => new Color(0.52f, 0.72f, 0.82f),
+            "rumah Nenek + epilog" => new Color(0.92f, 0.75f, 0.48f),
+            _ => new Color(0.56f, 0.82f, 0.68f)
+        };
+
+        public static Color AccentColor(string location) => location switch
+        {
+            "rumah lama Agus" => new Color(0.35f, 0.4f, 0.55f),
+            "depan rumah Nenek" => new Color(0.25f, 0.52f, 0.45f),
+            "kamar lama ayah" => new Color(0.42f, 0.38f, 0.32f),
+            "paon/dapur" => new Color(0.48f, 0.38f, 0.22f),
+            "natah rumah" => new Color(0.28f, 0.52f, 0.6f),
+            "pasar desa" => new Color(0.62f, 0.45f, 0.25f),
+            "bale banjar" => new Color(0.32f, 0.42f, 0.35f),
+            "natah sore hari" => new Color(0.55f, 0.32f, 0.18f),
+            "area banten" => new Color(0.42f, 0.28f, 0.48f),
+            "rumah tetangga" => new Color(0.48f, 0.42f, 0.35f),
+            "teras rumah" => new Color(0.32f, 0.52f, 0.62f),
+            "rumah Nenek + epilog" => new Color(0.72f, 0.55f, 0.28f),
+            _ => new Color(0.25f, 0.52f, 0.45f)
+        };
+
+        public static string LocationLabel(string location) => location switch
+        {
+            "rumah lama Agus" => "Rumah Lama Agus",
+            "depan rumah Nenek" => "Depan Rumah Nenek",
+            "kamar lama ayah" => "Kamar Ayah",
+            "paon/dapur" => "Paon / Dapur",
+            "natah rumah" => "Natah — Halaman",
+            "pasar desa" => "Pasar Desa",
+            "bale banjar" => "Bale Banjar",
+            "natah sore hari" => "Natah — Sore Hari",
+            "area banten" => "Area Banten",
+            "rumah tetangga" => "Rumah Tetangga",
+            "teras rumah" => "Teras Rumah",
+            "rumah Nenek + epilog" => "Rumah Nenek",
+            _ => location
+        };
+    }
+}

@@ -3,16 +3,28 @@ using UnityEngine.EventSystems;
 
 namespace APBN
 {
-    public class RuntimeDropSlot : MonoBehaviour, IDropHandler
+    public class RuntimeDropSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
     {
         private ChapterRuntime runtime;
         private string expectedId;
         private bool filled;
+        private SlotGlow glow;
 
         public void Init(ChapterRuntime runtime, string expectedId)
         {
             this.runtime = runtime;
             this.expectedId = expectedId;
+            glow = GetComponent<SlotGlow>();
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            if (!filled) glow?.OnDragEnter();
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            if (!filled) glow?.OnDragExit();
         }
 
         public void OnDrop(PointerEventData eventData)

@@ -21,6 +21,7 @@ namespace APBN.EditorTools
             new GameObject("SfxBus", typeof(AudioSource), typeof(SfxBus));
 
             Panel("BG", canvasGo.transform, new Color(0.56f, 0.82f, 0.68f), Vector2.zero, new Vector2(1080, 1920));
+            var bg = canvasGo.transform.GetChild(canvasGo.transform.childCount - 1).GetComponent<Image>();
             var title = Label(canvasGo.transform, "Chapter", 40, new Vector2(0, 860), new Vector2(980, 80));
             var charRoot = new GameObject("Characters", typeof(RectTransform));
             charRoot.transform.SetParent(canvasGo.transform, false);
@@ -65,6 +66,7 @@ namespace APBN.EditorTools
             so.FindProperty("itemTray").objectReferenceValue = tray.transform;
             so.FindProperty("nextButton").objectReferenceValue = next.GetComponent<Button>();
             so.FindProperty("fadeOverlay").objectReferenceValue = fade.GetComponent<CanvasGroup>();
+            so.FindProperty("bgImage").objectReferenceValue = bg;
             var arr = so.FindProperty("chapterJsonFiles");
             arr.arraySize = 12;
             for (int i = 0; i < 12; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i+1:00}.json");
