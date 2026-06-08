@@ -74,6 +74,7 @@ namespace APBN.EditorTools
             SerializedObject dso = new SerializedObject(dc);
             dso.FindProperty("speakerText").objectReferenceValue = speaker;
             dso.FindProperty("bodyText").objectReferenceValue = body;
+            dso.FindProperty("dialogRoot").objectReferenceValue = dialogPanel;
             dso.FindProperty("puzzleRoot").objectReferenceValue = puzzleRoot;
             var lines = dso.FindProperty("lines");
             string[,] data = {

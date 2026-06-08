@@ -8,6 +8,7 @@ namespace APBN
     {
         [SerializeField] private TMP_Text speakerText;
         [SerializeField] private TMP_Text bodyText;
+        [SerializeField] private GameObject dialogRoot;
         [SerializeField] private GameObject puzzleRoot;
         [SerializeField] private List<DialogLine> lines = new();
 
@@ -25,7 +26,8 @@ namespace APBN
             if (index >= lines.Count)
             {
                 if (puzzleRoot != null) puzzleRoot.SetActive(true);
-                gameObject.SetActive(false);
+                if (dialogRoot != null) dialogRoot.SetActive(false);
+                else gameObject.SetActive(false);
                 return;
             }
             ShowLine(index);
