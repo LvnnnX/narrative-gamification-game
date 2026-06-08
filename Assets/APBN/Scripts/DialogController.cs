@@ -10,14 +10,24 @@ namespace APBN
         [SerializeField] private TMP_Text bodyText;
         [SerializeField] private GameObject dialogRoot;
         [SerializeField] private GameObject puzzleRoot;
+        [SerializeField] private TextAsset chapterJson;
         [SerializeField] private List<DialogLine> lines = new();
 
         private int index;
 
         private void Start()
         {
+            LoadChapterJsonIfAssigned();
             if (puzzleRoot != null) puzzleRoot.SetActive(false);
             ShowLine(0);
+        }
+
+        private void LoadChapterJsonIfAssigned()
+        {
+            if (chapterJson == null) return;
+            var data = JsonUtility.FromJson<ChapterJsonData>(chapterJson.text);
+            if (data?.introDialog == null) return;
+            lines = new List<DialogLine>(data.introDialog);
         }
 
         public void Next()

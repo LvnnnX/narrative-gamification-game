@@ -76,6 +76,8 @@ namespace APBN.EditorTools
             dso.FindProperty("bodyText").objectReferenceValue = body;
             dso.FindProperty("dialogRoot").objectReferenceValue = dialogPanel;
             dso.FindProperty("puzzleRoot").objectReferenceValue = puzzleRoot;
+            var chapterJson = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/APBN/Data/chapter_02_tiba_di_desa.json");
+            dso.FindProperty("chapterJson").objectReferenceValue = chapterJson;
             var lines = dso.FindProperty("lines");
             string[,] data = {
                 {"Nenek","Om swastyastu, Gus. Rauh sampun. Niki umah ragane.","warm"},
