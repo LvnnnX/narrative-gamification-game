@@ -30,6 +30,9 @@ namespace APBN.EditorTools
             var bg = Panel("BG_FrontHouse", canvasGo.transform, new Color(0.55f, 0.82f, 0.62f), new Vector2(0, 0), new Vector2(1080, 1920));
             Label(bg.transform, "Placeholder BG: Rumah Nenek Bali", 44, new Vector2(0, 600), new Vector2(900, 120));
 
+            var flowGo = new GameObject("SceneFlowController");
+            var flow = flowGo.AddComponent<SceneFlowController>();
+
             var puzzleRoot = Panel("PuzzleRoot", canvasGo.transform, new Color(0.95f, 0.9f, 0.75f), Vector2.zero, new Vector2(1080, 1920));
             var puzzle = puzzleRoot.AddComponent<PuzzleController>();
             puzzleRoot.SetActive(false);
@@ -56,8 +59,12 @@ namespace APBN.EditorTools
                 drag.itemId = ids[i];
             }
 
-            var complete = Panel("CompletePanel", puzzleRoot.transform, new Color(0.2f, 0.5f, 0.25f, 0.95f), Vector2.zero, new Vector2(900, 360));
-            var reward = Label(complete.transform, "Kosakata: kiwa = kiri, tengen = kanan, paon = dapur", 42, Vector2.zero, new Vector2(820, 250));
+            var complete = Panel("CompletePanel", puzzleRoot.transform, new Color(0.2f, 0.5f, 0.25f, 0.95f), Vector2.zero, new Vector2(900, 480));
+            var reward = Label(complete.transform, "Kosakata: kiwa = kiri, tengen = kanan, paon = dapur", 42, new Vector2(0, 90), new Vector2(820, 190));
+            var restartButton = Button("RestartButton", complete.transform, "Restart", new Vector2(-180, -130), new Vector2(260, 90));
+            var endButton = Button("EndButton", complete.transform, "End", new Vector2(180, -130), new Vector2(260, 90));
+            UnityEventTools.AddPersistentListener(restartButton.GetComponent<Button>().onClick, flow.RestartScene);
+            UnityEventTools.AddPersistentListener(endButton.GetComponent<Button>().onClick, flow.QuitGame);
             complete.SetActive(false);
             SerializedObject so = new SerializedObject(puzzle);
             so.FindProperty("slots").arraySize = slots.Count;
