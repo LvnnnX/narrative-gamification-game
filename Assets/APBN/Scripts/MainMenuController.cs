@@ -6,16 +6,19 @@ namespace APBN
 {
     public class MainMenuController : MonoBehaviour
     {
-        [SerializeField] private string chapterSceneName = "Chapter02";
+        [SerializeField] private string chapterSceneName = "ChapterRuntime";
         [SerializeField] private TMP_Text progressText;
 
-        private void Start()
-        {
-            RefreshProgressText();
-        }
+        private void Start() => RefreshProgressText();
 
         public void StartGame()
         {
+            SelectChapter(1);
+        }
+
+        public void SelectChapter(int chapterId)
+        {
+            GameProgress.SelectChapter(chapterId);
             SceneManager.LoadScene(chapterSceneName);
         }
 
@@ -28,9 +31,7 @@ namespace APBN
         private void RefreshProgressText()
         {
             if (progressText == null) return;
-            progressText.text = GameProgress.IsChapter2Complete
-                ? "Progress: Chapter 2 complete"
-                : "Progress: belum ada chapter selesai";
+            progressText.text = $"Progress: {GameProgress.CompletedCount()}/{GameProgress.TotalChapters} chapter selesai";
         }
 
         public void QuitGame()

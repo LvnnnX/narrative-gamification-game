@@ -1,0 +1,48 @@
+{
+  "chapterId": 7,
+  "title": "Kegiatan banjar",
+  "location": "bale banjar",
+  "puzzleType": "drag",
+  "puzzleId": "chapter_07_drag",
+  "vocab": [
+    "sareng/bersama",
+    "lugra/permisi",
+    "suksma/terima kasih",
+    "rauh/datang",
+    "lunga/pergi"
+  ],
+  "puzzleItems": [
+    "tikar",
+    "kursi",
+    "meja",
+    "wadah makanan",
+    "daftar tugas"
+  ],
+  "introDialog": [
+    {
+      "speaker": "Agus",
+      "text": "Aku yakin semua orang tahu aku bukan dari sini.",
+      "emotion": "nervous"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Itu bukan masalah kalau kamu sopan.",
+      "emotion": "calm"
+    },
+    {
+      "speaker": "Warga",
+      "text": "Gus, dadosang kursi ring ajeng meja.",
+      "emotion": "task"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Kursi... depan meja?",
+      "emotion": "trying"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Bertanya itu tanda mau belajar.",
+      "emotion": "warm"
+    }
+  ]
+}

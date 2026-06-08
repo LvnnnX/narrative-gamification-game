@@ -1,0 +1,105 @@
+using TMPro;
+using UnityEditor;
+using UnityEditor.Events;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace APBN.EditorTools
+{
+    public static class APBNRuntimeSceneBuilder
+    {
+        [MenuItem("APBN/Build Universal Chapter Scene")]
+        public static void Build()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var canvasGo = NewCanvas();
+            new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            new GameObject("SfxBus", typeof(AudioSource), typeof(SfxBus));
+
+            Panel("BG", canvasGo.transform, new Color(0.56f, 0.82f, 0.68f), Vector2.zero, new Vector2(1080, 1920));
+            var title = Label(canvasGo.transform, "Chapter", 40, new Vector2(0, 860), new Vector2(980, 80));
+            var charRoot = new GameObject("Characters", typeof(RectTransform));
+            charRoot.transform.SetParent(canvasGo.transform, false);
+            ((RectTransform)charRoot.transform).sizeDelta = new Vector2(1080, 600);
+            ((RectTransform)charRoot.transform).anchoredPosition = new Vector2(0, 250);
+
+            var puzzleRoot = Panel("PuzzleRoot", canvasGo.transform, new Color(0.92f, 0.84f, 0.66f), new Vector2(0, 0), new Vector2(1080, 1920));
+            var feedback = Label(puzzleRoot.transform, "Puzzle", 32, new Vector2(0, 790), new Vector2(980, 90));
+            var puzzleArea = Panel("PuzzleArea", puzzleRoot.transform, new Color(0.72f, 0.62f, 0.42f), new Vector2(0, 250), new Vector2(940, 860));
+            var tray = Panel("ItemTray", puzzleRoot.transform, new Color(0.35f, 0.28f, 0.22f), new Vector2(0, -600), new Vector2(980, 360));
+            var complete = Panel("CompleteRoot", puzzleRoot.transform, new Color(0.2f, 0.52f, 0.28f, 0.96f), Vector2.zero, new Vector2(920, 520));
+            var reward = Label(complete.transform, "Kosakata", 34, new Vector2(0, 110), new Vector2(850, 230));
+            var restart = Button("RestartButton", complete.transform, "Ulangi", new Vector2(-220, -150), new Vector2(260, 90));
+            var menu = Button("MenuButton", complete.transform, "Menu", new Vector2(220, -150), new Vector2(260, 90));
+            puzzleRoot.SetActive(false);
+            complete.SetActive(false);
+
+            var dialog = Panel("DialogRoot", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.92f), new Vector2(0, -690), new Vector2(1000, 420));
+            var speaker = Label(dialog.transform, "Speaker", 36, new Vector2(-350, 140), new Vector2(260, 70));
+            var body = Label(dialog.transform, "Text", 34, new Vector2(0, 20), new Vector2(880, 180));
+            var next = Button("NextButton", dialog.transform, "Next", new Vector2(350, -140), new Vector2(220, 80));
+
+            var runtimeGo = new GameObject("ChapterRuntime");
+            var runtime = runtimeGo.AddComponent<ChapterRuntime>();
+            var so = new SerializedObject(runtime);
+            so.FindProperty("titleText").objectReferenceValue = title;
+            so.FindProperty("speakerText").objectReferenceValue = speaker;
+            so.FindProperty("bodyText").objectReferenceValue = body;
+            so.FindProperty("feedbackText").objectReferenceValue = feedback;
+            so.FindProperty("rewardText").objectReferenceValue = reward;
+            so.FindProperty("dialogRoot").objectReferenceValue = dialog;
+            so.FindProperty("puzzleRoot").objectReferenceValue = puzzleRoot;
+            so.FindProperty("completeRoot").objectReferenceValue = complete;
+            so.FindProperty("characterRoot").objectReferenceValue = charRoot.transform;
+            so.FindProperty("puzzleArea").objectReferenceValue = puzzleArea.transform;
+            so.FindProperty("itemTray").objectReferenceValue = tray.transform;
+            so.FindProperty("nextButton").objectReferenceValue = next.GetComponent<Button>();
+            var arr = so.FindProperty("chapterJsonFiles");
+            arr.arraySize = 12;
+            for (int i = 0; i < 12; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i+1:00}.json");
+            so.ApplyModifiedProperties();
+            UnityEventTools.AddPersistentListener(next.GetComponent<Button>().onClick, runtime.NextDialog);
+            UnityEventTools.AddPersistentListener(restart.GetComponent<Button>().onClick, runtime.RestartChapter);
+            UnityEventTools.AddPersistentListener(menu.GetComponent<Button>().onClick, runtime.BackToMenu);
+
+            System.IO.Directory.CreateDirectory("Assets/APBN/Scenes");
+            EditorSceneManager.SaveScene(scene, "Assets/APBN/Scenes/ChapterRuntime.unity");
+            AssetDatabase.SaveAssets();
+            Debug.Log("Built Assets/APBN/Scenes/ChapterRuntime.unity");
+        }
+
+        static GameObject NewCanvas()
+        {
+            var go = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            go.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = go.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            scaler.matchWidthOrHeight = 0.5f;
+            return go;
+        }
+        static GameObject Panel(string name, Transform parent, Color color, Vector2 pos, Vector2 size)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform; rt.sizeDelta = size; rt.anchoredPosition = pos;
+            go.GetComponent<Image>().color = color; return go;
+        }
+        static TMP_Text Label(Transform parent, string text, int size, Vector2 pos, Vector2 wh)
+        {
+            var go = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform; rt.sizeDelta = wh; rt.anchoredPosition = pos;
+            var tmp = go.GetComponent<TextMeshProUGUI>(); tmp.text = text; tmp.fontSize = size; tmp.alignment = TextAlignmentOptions.Center; tmp.color = Color.black; return tmp;
+        }
+        static GameObject Button(string name, Transform parent, string text, Vector2 pos, Vector2 size)
+        {
+            var go = Panel(name, parent, new Color(1f, 0.78f, 0.28f), pos, size);
+            go.AddComponent<Button>(); Label(go.transform, text, 32, Vector2.zero, size); return go;
+        }
+    }
+}

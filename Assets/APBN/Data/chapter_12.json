@@ -1,0 +1,67 @@
+{
+  "chapterId": 12,
+  "title": "Restu",
+  "location": "rumah Nenek + epilog",
+  "puzzleType": "drag",
+  "puzzleId": "chapter_12_drag",
+  "vocab": [
+    "restu",
+    "keluarga",
+    "tresna/cinta",
+    "eling/ingat",
+    "suksma",
+    "rahayu"
+  ],
+  "puzzleItems": [
+    "surat ayah",
+    "rumah Nenek",
+    "canang",
+    "pasar",
+    "bale banjar",
+    "album ibu",
+    "Ayu",
+    "Nenek"
+  ],
+  "introDialog": [
+    {
+      "speaker": "Agus",
+      "text": "Nek, Agus ingin bicara tentang Ayu.",
+      "emotion": "nervous"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Nenek sudah menduga.",
+      "emotion": "tease"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Agus ingin meminta izin untuk dekat dengan Ayu dengan cara yang baik.",
+      "emotion": "honest"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Bukan janji manis, tapi niat yang sopan.",
+      "emotion": "wise"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Kalau kalian sama-sama mau belajar, Nenek restui.",
+      "emotion": "bless"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Matur suksma, Nek.",
+      "emotion": "happy"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Matur suksma, Nek.",
+      "emotion": "happy"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Jaga bahasa, jaga keluarga, jaga hati. Rahayu.",
+      "emotion": "ending"
+    }
+  ]
+}

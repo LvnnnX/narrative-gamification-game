@@ -1,0 +1,47 @@
+{
+  "chapterId": 10,
+  "title": "Agus mulai mengerti",
+  "location": "rumah tetangga",
+  "puzzleType": "match",
+  "puzzleId": "chapter_10_match",
+  "vocab": [
+    "rauh/datang",
+    "ngajeng/makan",
+    "sareng/bersama",
+    "keluarga",
+    "becik/baik"
+  ],
+  "puzzleItems": [
+    "rauh",
+    "ngajeng",
+    "sareng",
+    "becik"
+  ],
+  "introDialog": [
+    {
+      "speaker": "Ayu",
+      "text": "Kamu sekarang jarang panik kalau Nenek bicara.",
+      "emotion": "smile"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Masih panik. Cuma paniknya lebih rapi.",
+      "emotion": "joke"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Itu kemajuan. Aku juga bangga.",
+      "emotion": "proud"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Karena ada yang sabar mengajariku.",
+      "emotion": "soft"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Jangan lupa kata hari ini: becik.",
+      "emotion": "smile"
+    }
+  ]
+}

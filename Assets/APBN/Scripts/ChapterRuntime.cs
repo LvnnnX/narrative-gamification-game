@@ -1,0 +1,175 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace APBN
+{
+    public class ChapterRuntime : MonoBehaviour
+    {
+        [SerializeField] private TMP_Text titleText;
+        [SerializeField] private TMP_Text speakerText;
+        [SerializeField] private TMP_Text bodyText;
+        [SerializeField] private TMP_Text feedbackText;
+        [SerializeField] private TMP_Text rewardText;
+        [SerializeField] private GameObject dialogRoot;
+        [SerializeField] private GameObject puzzleRoot;
+        [SerializeField] private GameObject completeRoot;
+        [SerializeField] private Transform characterRoot;
+        [SerializeField] private Transform puzzleArea;
+        [SerializeField] private Transform itemTray;
+        [SerializeField] private TextAsset[] chapterJsonFiles;
+        [SerializeField] private Button nextButton;
+
+        private ChapterJsonData chapter;
+        private int dialogIndex;
+        private int filledCount;
+        private int chapterIndex;
+
+        private void Start()
+        {
+            chapterIndex = Mathf.Clamp(PlayerPrefs.GetInt("apbn_selected_chapter", 1), 1, chapterJsonFiles.Length) - 1;
+            LoadChapter(chapterIndex);
+        }
+
+        private void LoadChapter(int index)
+        {
+            chapter = JsonUtility.FromJson<ChapterJsonData>(chapterJsonFiles[index].text);
+            dialogIndex = 0;
+            filledCount = 0;
+            titleText.text = $"Chapter {chapter.chapterId} — {chapter.title}";
+            BuildCharacters();
+            BuildPuzzle();
+            dialogRoot.SetActive(true);
+            puzzleRoot.SetActive(false);
+            completeRoot.SetActive(false);
+            ShowDialog();
+        }
+
+        public void NextDialog()
+        {
+            SfxBus.Instance?.Click();
+            dialogIndex++;
+            if (dialogIndex >= chapter.introDialog.Length)
+            {
+                dialogRoot.SetActive(false);
+                puzzleRoot.SetActive(true);
+                feedbackText.text = PuzzleInstruction();
+                return;
+            }
+            ShowDialog();
+        }
+
+        private void ShowDialog()
+        {
+            var line = chapter.introDialog[dialogIndex];
+            speakerText.text = line.speaker;
+            bodyText.text = line.text;
+            foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
+                view.SetActiveSpeaker(view.characterName == line.speaker);
+        }
+
+        private void BuildCharacters()
+        {
+            Clear(characterRoot);
+            AddCharacter("Nenek", new Vector2(-320, -40), new Color(0.55f, 0.35f, 0.72f));
+            AddCharacter("Agus", new Vector2(0, -70), new Color(0.28f, 0.52f, 0.9f));
+            AddCharacter("Ayu", new Vector2(320, -50), new Color(0.95f, 0.45f, 0.55f));
+            AddCharacter("Paman", new Vector2(320, -50), new Color(0.55f, 0.55f, 0.55f));
+            AddCharacter("Warga", new Vector2(320, -50), new Color(0.45f, 0.7f, 0.55f));
+            AddCharacter("Pedagang", new Vector2(320, -50), new Color(0.8f, 0.65f, 0.35f));
+        }
+
+        private void BuildPuzzle()
+        {
+            Clear(puzzleArea);
+            Clear(itemTray);
+            var items = chapter.puzzleItems;
+            for (int i = 0; i < items.Length; i++)
+            {
+                var slot = CreateBox("Slot_" + items[i], puzzleArea, new Color(0.78f, 0.88f, 1f), GridPos(i, items.Length), new Vector2(300, 120), "?");
+                var drop = slot.AddComponent<RuntimeDropSlot>();
+                drop.Init(this, items[i]);
+                var hint = slot.AddComponent<SlotHint>();
+                hint.hintText = items[i];
+
+                var item = CreateBox("Item_" + items[i], itemTray, new Color(1f, 0.82f, 0.32f), TrayPos(i, items.Length), new Vector2(260, 90), items[i]);
+                item.AddComponent<CanvasGroup>();
+                var drag = item.AddComponent<DraggableItem>();
+                drag.itemId = items[i];
+            }
+        }
+
+        public void OnCorrectDrop(string id)
+        {
+            filledCount++;
+            SfxBus.Instance?.Correct();
+            feedbackText.text = chapter.puzzleType == "choice" ? "Becik. Pilihanmu tepat." : "Becik. Cocok.";
+            if (filledCount >= chapter.puzzleItems.Length) CompleteChapter();
+        }
+
+        public void OnWrongDrop()
+        {
+            SfxBus.Instance?.Wrong();
+            feedbackText.text = "Coba lagi. Dengarkan konteks cerita dan kosakata buku ayah.";
+        }
+
+        private void CompleteChapter()
+        {
+            GameProgress.MarkComplete(chapter.chapterId);
+            SfxBus.Instance?.Complete();
+            rewardText.text = "Kosakata: " + string.Join(" • ", chapter.vocab);
+            completeRoot.SetActive(true);
+        }
+
+        public void BackToMenu() => SceneManager.LoadScene("MainMenu");
+        public void RestartChapter() => LoadChapter(chapterIndex);
+
+        private string PuzzleInstruction() => chapter.puzzleType switch
+        {
+            "order" => "Susun urutan yang paling masuk akal menurut cerita.",
+            "choice" => "Pilih benda/kata yang tepat sesuai dialog.",
+            "match" => "Cocokkan kata Bali dengan maknanya.",
+            _ => "Seret item ke tempat yang cocok."
+        };
+
+        private Vector2 GridPos(int i, int total) => new(-300 + (i % 2) * 600, 340 - (i / 2) * 150);
+        private Vector2 TrayPos(int i, int total) => new(-340 + (i % 3) * 340, 80 - (i / 3) * 115);
+
+        private GameObject CreateBox(string name, Transform parent, Color color, Vector2 pos, Vector2 size, string label)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.sizeDelta = size; rt.anchoredPosition = pos;
+            go.GetComponent<Image>().color = color;
+            AddLabel(go.transform, label, 28, Vector2.zero, size);
+            return go;
+        }
+
+        private void AddCharacter(string name, Vector2 pos, Color color)
+        {
+            var root = new GameObject("Character_" + name, typeof(RectTransform));
+            root.transform.SetParent(characterRoot, false);
+            var rt = (RectTransform)root.transform; rt.sizeDelta = new Vector2(170, 330); rt.anchoredPosition = pos;
+            CreateBox("Body", root.transform, color, new Vector2(0, -50), new Vector2(135, 210), "");
+            CreateBox("Head", root.transform, new Color(0.96f, 0.78f, 0.62f), new Vector2(0, 100), new Vector2(100, 100), "");
+            AddLabel(root.transform, name, 24, new Vector2(0, -195), new Vector2(180, 50));
+            var view = root.AddComponent<CharacterView>(); view.characterName = name;
+        }
+
+        private TMP_Text AddLabel(Transform parent, string text, int size, Vector2 pos, Vector2 wh)
+        {
+            var go = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform; rt.sizeDelta = wh; rt.anchoredPosition = pos;
+            var tmp = go.GetComponent<TextMeshProUGUI>(); tmp.text = text; tmp.fontSize = size; tmp.alignment = TextAlignmentOptions.Center; tmp.color = Color.black;
+            return tmp;
+        }
+
+        private void Clear(Transform t)
+        {
+            for (int i = t.childCount - 1; i >= 0; i--) Destroy(t.GetChild(i).gameObject);
+        }
+    }
+}

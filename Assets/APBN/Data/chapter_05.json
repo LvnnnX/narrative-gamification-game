@@ -1,0 +1,48 @@
+{
+  "chapterId": 5,
+  "title": "Canang pertama",
+  "location": "natah rumah",
+  "puzzleType": "order",
+  "puzzleId": "chapter_05_order",
+  "vocab": [
+    "canang",
+    "banten",
+    "bunga",
+    "suksma",
+    "tulung",
+    "alon-alon"
+  ],
+  "puzzleItems": [
+    "ceper",
+    "porosan",
+    "bunga",
+    "rasa tulus"
+  ],
+  "introDialog": [
+    {
+      "speaker": "Agus",
+      "text": "Aku takut salah pegang.",
+      "emotion": "worried"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Takut karena hormat itu bagus.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Canang dibuat dengan rasa tulus. Sing perlu buru-buru.",
+      "emotion": "wise"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Baik. Aku tarik napas dulu.",
+      "emotion": "calm"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Alon-alon artinya pelan-pelan.",
+      "emotion": "smile"
+    }
+  ]
+}

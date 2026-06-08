@@ -1,0 +1,51 @@
+{
+  "chapterId": 6,
+  "title": "Ke pasar desa",
+  "location": "pasar desa",
+  "puzzleType": "match",
+  "puzzleId": "chapter_06_match",
+  "vocab": [
+    "tengen/kanan",
+    "kiwa/kiri",
+    "ajeng/depan",
+    "duri/belakang",
+    "pisan/satu",
+    "kalih/dua",
+    "pasar",
+    "tumbas/beli"
+  ],
+  "puzzleItems": [
+    "buah",
+    "beras",
+    "kanan",
+    "depan",
+    "kiri"
+  ],
+  "introDialog": [
+    {
+      "speaker": "Nenek",
+      "text": "Tumbas woh kalih beras. Yen sampun, mulih enggal.",
+      "emotion": "task"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku dengar woh, beras, dan... pulang?",
+      "emotion": "trying"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Bagus. Kita beli buah dan beras.",
+      "emotion": "proud"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Tengen sampai bale banjar, ajeng sedikit, lalu kiwa.",
+      "emotion": "guide"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Tengen kanan. Ajeng depan. Kiwa kiri.",
+      "emotion": "learn"
+    }
+  ]
+}

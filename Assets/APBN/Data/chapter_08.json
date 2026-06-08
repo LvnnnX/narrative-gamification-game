@@ -1,0 +1,49 @@
+{
+  "chapterId": 8,
+  "title": "Cerita tentang ibu",
+  "location": "natah sore hari",
+  "puzzleType": "drag",
+  "puzzleId": "chapter_08_drag",
+  "vocab": [
+    "tresna/cinta",
+    "keluarga",
+    "eling/ingat",
+    "lali/lupa",
+    "meme/ibu",
+    "anak"
+  ],
+  "puzzleItems": [
+    "foto ibu",
+    "foto ayah",
+    "rumah lama",
+    "canang",
+    "kain bayi"
+  ],
+  "introDialog": [
+    {
+      "speaker": "Agus",
+      "text": "Nek, Ibu seperti apa?",
+      "emotion": "soft"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Ibumu tidak banyak bicara, tapi kalau tersenyum rumah terasa terang.",
+      "emotion": "sad"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Nenek bilang ibumu dulu sering duduk di natah.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku terlambat, Nek.",
+      "emotion": "sad"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Tidak. Kamu datang sekarang. Itu cukup untuk mulai.",
+      "emotion": "warm"
+    }
+  ]
+}

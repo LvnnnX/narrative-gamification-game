@@ -1,0 +1,55 @@
+{
+  "chapterId": 1,
+  "title": "Surat terakhir ayah",
+  "location": "rumah lama Agus",
+  "puzzleType": "drag",
+  "puzzleId": "chapter_01_drag",
+  "vocab": [
+    "Om swastyastu",
+    "matur suksma",
+    "ajik/ayah",
+    "meme/ibu",
+    "dadong/nenek",
+    "umah/rumah"
+  ],
+  "puzzleItems": [
+    "surat wasiat",
+    "foto ayah",
+    "gelang tridatu",
+    "alamat Nenek",
+    "foto ibu",
+    "buku kosakata"
+  ],
+  "introDialog": [
+    {
+      "speaker": "Agus",
+      "text": "Ayah bahkan tidak pernah banyak cerita soal Bali. Kenapa sekarang aku harus ke sana?",
+      "emotion": "sad"
+    },
+    {
+      "speaker": "Paman",
+      "text": "Mungkin ada hal yang belum sempat ia perbaiki.",
+      "emotion": "calm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Ibu juga dari sana?",
+      "emotion": "curious"
+    },
+    {
+      "speaker": "Paman",
+      "text": "Ibumu pernah ingin kamu mengenal rumah keluarga.",
+      "emotion": "sad"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Jadi aku pulang ke tempat yang bahkan tidak aku ingat?",
+      "emotion": "confused"
+    },
+    {
+      "speaker": "Paman",
+      "text": "Kadang rumah adalah tempat yang menunggu kita dikenalkan kembali.",
+      "emotion": "warm"
+    }
+  ]
+}

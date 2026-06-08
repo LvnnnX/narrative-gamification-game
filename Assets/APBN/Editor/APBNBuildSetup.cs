@@ -22,7 +22,7 @@ namespace APBN.EditorTools
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene("Assets/APBN/Scenes/MainMenu.unity", true),
-                new EditorBuildSettingsScene("Assets/APBN/Scenes/Chapter02.unity", true)
+                new EditorBuildSettingsScene("Assets/APBN/Scenes/ChapterRuntime.unity", true)
             };
             AssetDatabase.SaveAssets();
             Debug.Log("APBN Android build settings applied.");

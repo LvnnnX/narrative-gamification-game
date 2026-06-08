@@ -1,0 +1,54 @@
+{
+  "chapterId": 11,
+  "title": "Bicara dengan Nenek",
+  "location": "teras rumah",
+  "puzzleType": "order",
+  "puzzleId": "chapter_11_order",
+  "vocab": [
+    "titiang/saya",
+    "matur suksma",
+    "ampura",
+    "tresna",
+    "sareng",
+    "keluarga"
+  ],
+  "puzzleItems": [
+    "salam",
+    "ampura",
+    "matur suksma",
+    "janji belajar",
+    "keluarga"
+  ],
+  "introDialog": [
+    {
+      "speaker": "Agus",
+      "text": "Ayu, aku mau bicara ke Nenek. Tapi aku takut salah.",
+      "emotion": "nervous"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Salah sedikit tidak apa-apa. Jangan terlalu rumit.",
+      "emotion": "support"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Nenek... titiang... matur suksma.",
+      "emotion": "brave"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Inggih, Gus. Lanjutkan.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Ampura, dulu Agus datang karena merasa terpaksa. Sekarang Agus senang di sini.",
+      "emotion": "honest"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Yang penting kamu tidak menutup telinga.",
+      "emotion": "wise"
+    }
+  ]
+}

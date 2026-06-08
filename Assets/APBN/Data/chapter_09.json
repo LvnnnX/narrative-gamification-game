@@ -1,0 +1,52 @@
+{
+  "chapterId": 9,
+  "title": "Salah paham",
+  "location": "area banten",
+  "puzzleType": "choice",
+  "puzzleId": "chapter_09_choice",
+  "vocab": [
+    "ampura/maaf",
+    "dados/boleh",
+    "ten/tidak",
+    "patut/tepat",
+    "salah",
+    "ulangi"
+  ],
+  "puzzleItems": [
+    "ampura",
+    "tanya dulu",
+    "ulang susunan"
+  ],
+  "introDialog": [
+    {
+      "speaker": "Ayu",
+      "text": "Gus, jangan taruh di situ.",
+      "emotion": "firm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku cuma mengikuti yang aku dengar.",
+      "emotion": "defensive"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kalau belum yakin, tanya. Ini bukan benda biasa.",
+      "emotion": "firm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Maaf. Aku kesal pada diriku sendiri, bukan padamu.",
+      "emotion": "sorry"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Nek, ampura. Agus salah taruh.",
+      "emotion": "humble"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Nah. Itu belajar.",
+      "emotion": "warm"
+    }
+  ]
+}
