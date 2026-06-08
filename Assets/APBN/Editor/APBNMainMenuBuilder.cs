@@ -23,15 +23,24 @@ namespace APBN.EditorTools
             var progress = Label(canvasGo.transform, "Progress", 30, new Vector2(0, 465), new Vector2(900, 70));
             var controllerGo = new GameObject("MainMenuController");
             var controller = controllerGo.AddComponent<MainMenuController>();
-            var so = new SerializedObject(controller); so.FindProperty("progressText").objectReferenceValue = progress; so.ApplyModifiedProperties();
-            var start = Button("StartButton", canvasGo.transform, "Mulai Chapter 1", new Vector2(0, 340), new Vector2(520, 90));
-            UnityEventTools.AddPersistentListener(start.GetComponent<Button>().onClick, controller.StartGame);
+            var so = new SerializedObject(controller);
+            so.FindProperty("progressText").objectReferenceValue = progress;
+            var labels = so.FindProperty("chapterLabels");
+            var butImgs = so.FindProperty("chapterButtons");
+            labels.arraySize = 12;
+            butImgs.arraySize = 12;
             for (int i = 1; i <= 12; i++)
             {
                 int ch = i;
                 var b = Button("Chapter_" + ch, canvasGo.transform, $"Ch {ch:00}", new Vector2(-330 + ((i-1)%3)*330, 190 - ((i-1)/3)*115), new Vector2(260, 78));
                 UnityEventTools.AddIntPersistentListener(b.GetComponent<Button>().onClick, controller.SelectChapter, ch);
+                var lbl = b.GetComponentInChildren<TMP_Text>();
+                labels.GetArrayElementAtIndex(i-1).objectReferenceValue = lbl;
+                butImgs.GetArrayElementAtIndex(i-1).objectReferenceValue = b.GetComponent<Image>();
             }
+            so.ApplyModifiedProperties();
+            var start = Button("StartButton", canvasGo.transform, "Mulai Chapter 1", new Vector2(0, 340), new Vector2(520, 90));
+            UnityEventTools.AddPersistentListener(start.GetComponent<Button>().onClick, controller.StartGame);
             var reset = Button("ResetButton", canvasGo.transform, "Reset Progress", new Vector2(-190, -360), new Vector2(330, 90));
             var quit = Button("QuitButton", canvasGo.transform, "Quit", new Vector2(190, -360), new Vector2(330, 90));
             UnityEventTools.AddPersistentListener(reset.GetComponent<Button>().onClick, controller.ResetProgress);

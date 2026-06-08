@@ -143,7 +143,15 @@ namespace APBN
                 item.AddComponent<CanvasGroup>();
                 var drag = item.AddComponent<DraggableItem>();
                 drag.itemId = items[i];
+                StartCoroutine(AnimateItemIn(item, i * 0.06f));
             }
+        }
+
+        private IEnumerator AnimateItemIn(GameObject item, float delay)
+        {
+            if (delay > 0f) yield return new WaitForSeconds(delay);
+            var drag = item.GetComponent<DraggableItem>();
+            if (drag != null) yield return drag.SpawnBounce();
         }
 
         public void OnCorrectDrop(string id)
