@@ -18,7 +18,7 @@ namespace APBN.EditorTools
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
             PlayerSettings.allowedAutorotateToLandscapeLeft = false;
             PlayerSettings.allowedAutorotateToLandscapeRight = false;
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel25;
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene("Assets/APBN/Scenes/MainMenu.unity", true),

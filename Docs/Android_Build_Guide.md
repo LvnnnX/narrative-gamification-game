@@ -29,7 +29,7 @@
 - Product: Adventure Paradise of Bali Nusantara
 - Package: `com.balinusantara.apbn`
 - Orientation: Portrait
-- Min SDK: Android 6.0 API 23
+- Min SDK: Android 7.1 API 25
 
 ## If input breaks on phone
 
