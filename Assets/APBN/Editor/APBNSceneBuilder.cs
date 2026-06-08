@@ -34,6 +34,8 @@ namespace APBN.EditorTools
             var puzzle = puzzleRoot.AddComponent<PuzzleController>();
             puzzleRoot.SetActive(false);
 
+            var feedback = Label(puzzleRoot.transform, "Susun denah rumah Nenek. Cocokkan item ke slot yang benar.", 34, new Vector2(0, 780), new Vector2(950, 90));
+
             string[] ids = { "merajan", "bale", "kamar", "paon", "natah", "lawang" };
             var slots = new List<DropSlot>();
             for (int i = 0; i < ids.Length; i++)
@@ -62,6 +64,7 @@ namespace APBN.EditorTools
             for (int i = 0; i < slots.Count; i++) so.FindProperty("slots").GetArrayElementAtIndex(i).objectReferenceValue = slots[i];
             so.FindProperty("completePanel").objectReferenceValue = complete;
             so.FindProperty("rewardText").objectReferenceValue = reward;
+            so.FindProperty("feedbackText").objectReferenceValue = feedback;
             so.ApplyModifiedProperties();
 
             var dialogPanel = Panel("DialogPanel", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.9f), new Vector2(0, -690), new Vector2(1000, 420));

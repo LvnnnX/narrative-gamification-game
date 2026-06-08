@@ -9,6 +9,7 @@ namespace APBN
         [SerializeField] private DropSlot[] slots;
         [SerializeField] private GameObject completePanel;
         [SerializeField] private TMP_Text rewardText;
+        [SerializeField] private TMP_Text feedbackText;
 
         private void Start()
         {
@@ -16,10 +17,16 @@ namespace APBN
             if (completePanel != null) completePanel.SetActive(false);
         }
 
+        public void ShowFeedback(string message)
+        {
+            if (feedbackText != null) feedbackText.text = message;
+        }
+
         public void CheckComplete()
         {
             if (slots.All(s => s.IsFilled))
             {
+                ShowFeedback("Bagus. Semua bagian rumah sudah tepat.");
                 if (rewardText != null) rewardText.text = "Kosakata: kiwa = kiri, tengen = kanan, paon = dapur";
                 if (completePanel != null) completePanel.SetActive(true);
             }

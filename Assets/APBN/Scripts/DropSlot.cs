@@ -12,8 +12,15 @@ namespace APBN
         {
             if (IsFilled) return;
             var item = eventData.pointerDrag?.GetComponent<DraggableItem>();
-            if (item == null || item.itemId != expectedId) return;
+            var puzzle = FindFirstObjectByType<PuzzleController>();
+            if (item == null) return;
+            if (item.itemId != expectedId)
+            {
+                puzzle?.ShowFeedback("Coba lagi. Dengarkan petunjuk Ayu pelan-pelan.");
+                return;
+            }
 
+            puzzle?.ShowFeedback("Becik. Itu tempat yang tepat.");
             item.LockTo(transform as RectTransform);
             IsFilled = true;
             FindFirstObjectByType<PuzzleController>()?.CheckComplete();
