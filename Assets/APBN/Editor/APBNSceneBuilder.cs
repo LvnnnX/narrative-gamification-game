@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEditor;
+using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -92,7 +93,8 @@ namespace APBN.EditorTools
                 e.FindPropertyRelative("emotion").stringValue = data[i,2];
             }
             dso.ApplyModifiedProperties();
-            buttonGo.GetComponent<Button>().onClick.AddListener(dc.Next);
+            UnityEventTools.AddPersistentListener(buttonGo.GetComponent<Button>().onClick, dc.Next);
+            EditorUtility.SetDirty(buttonGo);
 
             System.IO.Directory.CreateDirectory("Assets/APBN/Scenes");
             EditorSceneManager.SaveScene(scene, "Assets/APBN/Scenes/Chapter02.unity");
