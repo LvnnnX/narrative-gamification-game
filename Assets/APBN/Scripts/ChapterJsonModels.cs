@@ -7,6 +7,8 @@ namespace APBN
     {
         public int chapterId;
         public string title;
+        public string location;
+        public string puzzleType;
         public string puzzleId;
         public string[] vocab;
         public string[] puzzleItems;
