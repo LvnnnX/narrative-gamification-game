@@ -38,15 +38,23 @@ namespace APBN.EditorTools
             var puzzle = puzzleRoot.AddComponent<PuzzleController>();
             puzzleRoot.SetActive(false);
 
-            var feedback = Label(puzzleRoot.transform, "Susun denah rumah Nenek. Cocokkan item ke slot yang benar.", 34, new Vector2(0, 780), new Vector2(950, 90));
+            var feedback = Label(puzzleRoot.transform, "Susun denah rumah Nenek. Cocokkan item ke bagian pekarangan yang benar.", 32, new Vector2(0, 780), new Vector2(980, 90));
+            var map = Panel("BaliHouseMap", puzzleRoot.transform, new Color(0.78f, 0.64f, 0.42f), new Vector2(0, 170), new Vector2(900, 1050));
+            Label(map.transform, "Denah Rumah Nenek", 36, new Vector2(0, 470), new Vector2(700, 80));
+            AddLine(map.transform, "Path_Vertical", new Vector2(0, -420), new Vector2(0, 390), new Color(0.95f, 0.86f, 0.62f), 18f);
+            AddLine(map.transform, "Path_Horizontal", new Vector2(-360, 0), new Vector2(360, 0), new Color(0.95f, 0.86f, 0.62f), 18f);
+            Panel("GardenDecor_Left", map.transform, new Color(0.26f, 0.62f, 0.32f), new Vector2(-350, -390), new Vector2(110, 110));
+            Panel("GardenDecor_Right", map.transform, new Color(0.26f, 0.62f, 0.32f), new Vector2(350, -390), new Vector2(110, 110));
 
             string[] ids = { "merajan", "bale", "kamar", "paon", "natah", "lawang" };
             string[] hints = { "Tempat suci keluarga", "Bale tempat duduk", "Kamar ayah", "Paon / dapur", "Natah / halaman", "Lawang / pintu" };
+            Vector2[] slotPos = { new Vector2(-300, 300), new Vector2(300, 300), new Vector2(-300, 40), new Vector2(300, 40), new Vector2(0, -170), new Vector2(0, -390) };
+            Color[] slotColors = { new Color(0.85f,0.78f,1f), new Color(0.9f,0.75f,0.45f), new Color(0.7f,0.86f,1f), new Color(1f,0.75f,0.55f), new Color(0.7f,0.95f,0.65f), new Color(0.65f,0.45f,0.28f) };
             var slots = new List<DropSlot>();
             for (int i = 0; i < ids.Length; i++)
             {
-                var s = Panel("Slot_" + ids[i], puzzleRoot.transform, new Color(0.75f, 0.85f, 1f), new Vector2(-300 + (i % 2) * 600, 500 - (i / 2) * 220), new Vector2(280, 140));
-                var slotLabel = Label(s.transform, "?", 30, Vector2.zero, new Vector2(260, 100));
+                var s = Panel("Slot_" + ids[i], map.transform, slotColors[i], slotPos[i], new Vector2(280, 140));
+                var slotLabel = Label(s.transform, "?", 28, Vector2.zero, new Vector2(260, 100));
                 var hint = s.AddComponent<SlotHint>();
                 hint.hintText = hints[i];
                 var slot = s.AddComponent<DropSlot>();
@@ -145,6 +153,21 @@ namespace APBN.EditorTools
             var go = Panel(name, parent, new Color(0.9f, 0.75f, 0.25f), pos, size);
             go.AddComponent<Button>();
             Label(go.transform, text, 32, Vector2.zero, size);
+            return go;
+        }
+
+        static GameObject AddLine(Transform parent, string name, Vector2 start, Vector2 end, Color color, float thickness)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(UILine));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.sizeDelta = Vector2.zero;
+            rt.anchoredPosition = Vector2.zero;
+            var line = go.GetComponent<UILine>();
+            line.start = start;
+            line.end = end;
+            line.thickness = thickness;
+            line.color = color;
             return go;
         }
     }
