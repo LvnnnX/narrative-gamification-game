@@ -29,7 +29,15 @@ namespace APBN.EditorTools
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
 
             var bg = Panel("BG_FrontHouse", canvasGo.transform, new Color(0.55f, 0.82f, 0.62f), new Vector2(0, 0), new Vector2(1080, 1920));
-            Label(bg.transform, "Placeholder BG: Rumah Nenek Bali", 44, new Vector2(0, 600), new Vector2(900, 120));
+            Label(bg.transform, "Placeholder BG: Rumah Nenek Bali", 44, new Vector2(0, 720), new Vector2(900, 120));
+            Panel("HouseWall", bg.transform, new Color(0.86f, 0.62f, 0.38f), new Vector2(0, 260), new Vector2(840, 500));
+            Panel("HouseRoof", bg.transform, new Color(0.55f, 0.25f, 0.15f), new Vector2(0, 560), new Vector2(940, 130));
+            Panel("Door", bg.transform, new Color(0.32f, 0.18f, 0.09f), new Vector2(0, 80), new Vector2(170, 290));
+            Panel("PlantLeft", bg.transform, new Color(0.2f, 0.55f, 0.25f), new Vector2(-420, 40), new Vector2(140, 190));
+            Panel("PlantRight", bg.transform, new Color(0.2f, 0.55f, 0.25f), new Vector2(420, 40), new Vector2(140, 190));
+            AddCharacter(bg.transform, "Nenek", new Vector2(-320, -220), new Color(0.55f, 0.35f, 0.72f), "Nenek");
+            AddCharacter(bg.transform, "Agus", new Vector2(0, -250), new Color(0.28f, 0.52f, 0.9f), "Agus");
+            AddCharacter(bg.transform, "Ayu", new Vector2(320, -230), new Color(0.95f, 0.45f, 0.55f), "Ayu");
 
             var flowGo = new GameObject("SceneFlowController");
             var flow = flowGo.AddComponent<SceneFlowController>();
@@ -169,6 +177,20 @@ namespace APBN.EditorTools
             line.thickness = thickness;
             line.color = color;
             return go;
+        }
+
+        static GameObject AddCharacter(Transform parent, string name, Vector2 pos, Color color, string label)
+        {
+            var root = new GameObject("Character_" + name, typeof(RectTransform));
+            root.transform.SetParent(parent, false);
+            var rt = (RectTransform)root.transform;
+            rt.sizeDelta = new Vector2(180, 360);
+            rt.anchoredPosition = pos;
+            Panel("Body", root.transform, color, new Vector2(0, -50), new Vector2(150, 230));
+            Panel("Head", root.transform, new Color(0.96f, 0.78f, 0.62f), new Vector2(0, 110), new Vector2(110, 110));
+            Panel("Hair", root.transform, new Color(0.12f, 0.08f, 0.05f), new Vector2(0, 165), new Vector2(120, 45));
+            Label(root.transform, label, 26, new Vector2(0, -205), new Vector2(180, 50));
+            return root;
         }
     }
 }
