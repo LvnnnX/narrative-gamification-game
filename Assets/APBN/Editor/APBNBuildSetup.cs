@@ -21,6 +21,7 @@ namespace APBN.EditorTools
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
             EditorBuildSettings.scenes = new[]
             {
+                new EditorBuildSettingsScene("Assets/APBN/Scenes/MainMenu.unity", true),
                 new EditorBuildSettingsScene("Assets/APBN/Scenes/Chapter02.unity", true)
             };
             AssetDatabase.SaveAssets();
