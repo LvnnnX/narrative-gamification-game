@@ -6,9 +6,11 @@
   "puzzleId": "chapter_05_pick",
   "vocab": ["canang/persembahan", "banten/sesajen", "bunga/bunga", "tulung/tolong", "suksma/terima kasih", "alon-alon/pelan-pelan"],
   "puzzleItems": [],
+  "ayahNote": "Canang bukan mainan. Melipat janur ternyata lebih sulit daripada belajar huruf. Tapi Dadong bilang: niat lebih penting.",
   "prolog": [
     {"speaker": "", "text": "Sore di natah. Nenek duduk dengan daun kelapa dan bunga di pangkuannya.", "emotion": "narrate"},
     {"speaker": "", "text": "Tangannya terampil melipat janur. Agus memperhatikan dari kejauhan.", "emotion": "narrate"},
+    {"speaker": "", "text": "Ia ragu mendekat. Ini bukan sekadar benda — ini terkait adat dan kepercayaan.", "emotion": "narrate"},
     {"speaker": "", "text": "Ayu duduk di samping Nenek, membantu menyiapkan ceper dan porosan.", "emotion": "narrate"}
   ],
   "introDialog": [

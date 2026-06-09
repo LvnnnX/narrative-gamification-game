@@ -6,6 +6,7 @@
   "puzzleId": "chapter_11_dialog",
   "vocab": ["titiang/saya (halus)", "ampura/maaf", "matur suksma/terima kasih", "tresna/cinta", "melajah/belajar", "mulih/pulang"],
   "puzzleItems": [],
+  "ayahNote": "Malam ini aku bicara ke Dadong. Sendiri. Tanpa diterjemahkan. Bismillah.",
   "prolog": [
     {"speaker": "", "text": "Malam terakhir sebelum musim hujan. Lampu minyak di teras berkedip pelan.", "emotion": "narrate"},
     {"speaker": "", "text": "Agus duduk di depan Nenek. Tidak ada Ayu di sampingnya kali ini.", "emotion": "narrate"},

@@ -6,6 +6,7 @@
   "puzzleId": "chapter_00_fill",
   "vocab": ["madan/bernama", "tiang/saya"],
   "puzzleItems": [],
+  "ayahNote": "Pintu belajar dimulai dari satu kata. Satu kesalahan. Satu keberanian.",
   "prolog": [
     {"speaker": "", "text": "Selamat datang di cerita Agus.", "emotion": "narrate"},
     {"speaker": "", "text": "Agus adalah siswa SMA yang pulang ke Bali setelah ayahnya meninggal.", "emotion": "narrate"},

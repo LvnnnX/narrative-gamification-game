@@ -6,6 +6,7 @@
   "puzzleId": "chapter_10_dialog",
   "vocab": ["rauh/datang", "ngajeng/makan", "sareng/bersama", "becik/baik", "suksma/terima kasih", "keluarga"],
   "puzzleItems": [],
+  "ayahNote": "Ayu bilang aku mulai mendengar sebelum menjawab. Katanya itu pertanda aku berubah. Aku tidak sadar.",
   "prolog": [
     {"speaker": "", "text": "Pagi setelah konflik. Agus berjalan lebih pelan dari biasanya.", "emotion": "narrate"},
     {"speaker": "", "text": "Ayu memperhatikan dari samping. Agus tidak lagi buru-buru menjawab.", "emotion": "narrate"},

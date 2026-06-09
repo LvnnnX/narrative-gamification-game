@@ -21,14 +21,22 @@ namespace APBN
             PlayerPrefs.Save();
         }
 
+        /// <summary>
+        /// Returns the current relationship phase label, matching the vault story arc:
+        /// 0: Penerjemah (Ch1-3)   — Ayu helps because Nenek asked, keeps distance
+        /// 1: Teman Belajar (Ch4-6) — Ayu sees Agus is serious, starts to trust
+        /// 2: Saling Nyaman  (Ch7-9) — banter appears, Agus stops being defensive
+        /// 3: Kepercayaan    (Ch10-12) — Ayu trusts his respect for family & tradition
+        /// 4: Saling Jaga    (complete) — mutual care, restu earned
+        /// </summary>
         public static string AyuPhase()
         {
             int v = Ayu;
-            if (v >= 4) return "Ayu percaya penuh padamu.";
-            if (v >= 3) return "Ayu semakin dekat.";
-            if (v >= 2) return "Ayu mulai memahami Agus.";
-            if (v >= 1) return "Ayu mulai percaya.";
-            return "Ayu masih menjaga jarak.";
+            if (v >= 4) return "Fase 4: Saling Jaga — Restu telah diberikan.";
+            if (v >= 3) return "Fase 3: Kepercayaan — Ia menghormati Nenek dan adat.";
+            if (v >= 2) return "Fase 2: Saling Nyaman — Candaan muncul, jarak menipis.";
+            if (v >= 1) return "Fase 1: Teman Belajar — Ayu mulai percaya pada usahanya.";
+            return "Fase 0: Penerjemah — Ayu menjaga jarak, membantu karena Nenek.";
         }
     }
 }

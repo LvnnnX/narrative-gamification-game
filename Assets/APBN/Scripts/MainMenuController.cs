@@ -269,8 +269,9 @@ namespace APBN
             }
 
             var filter = q.Length > 0 ? $"Filter: {query} - {shownWords} hasil\n" : string.Empty;
+            var affinityLine = $"<b>{Affinity.AyuPhase()}</b>\n\n";
             var summary = $"<b>Total: {learnedWords}/{totalWords} kata dipelajari</b>\n{filter}\n";
-            return summary + (sb.Length > 0 ? sb.ToString().TrimEnd() : "Tidak ada kosakata yang cocok.");
+            return affinityLine + summary + (sb.Length > 0 ? sb.ToString().TrimEnd() : "Tidak ada kosakata yang cocok.");
         }
 
         // ---- Settings ----

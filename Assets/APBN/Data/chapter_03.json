@@ -6,10 +6,13 @@
   "puzzleId": "chapter_03_fill",
   "vocab": ["buku/buku", "meja/meja", "resik/bersihkan", "simpen/simpan", "jemak/ambil", "eling/ingat"],
   "puzzleItems": [],
+  "ayahNote": "Baris ke-3: dadong, salah. Baris ke-4: dadong, benar. Tapi aku belum berani mengucapkannya langsung.",
   "prolog": [
     {"speaker": "", "text": "Pagi pertama di rumah Nenek. Agus membuka pintu kamar ayah dengan hati-hati.", "emotion": "narrate"},
     {"speaker": "", "text": "Kamar kecil. Meja tulis di sudut. Debu tipis di atas buku-buku tua.", "emotion": "narrate"},
-    {"speaker": "", "text": "Di dinding ada foto ayah muda bersama seseorang yang tak Agus kenali.", "emotion": "narrate"}
+    {"speaker": "", "text": "Agus menyentuh meja. Kayunya dingin. Ayah pernah duduk di sini.", "emotion": "narrate"},
+    {"speaker": "", "text": "Di dinding: foto ayah muda bersama seseorang yang tak Agus kenali.", "emotion": "narrate"},
+    {"speaker": "", "text": "Buku catatan terbuka. Tulisan tangan ayah. Hurufnya mirip punya Agus.", "emotion": "narrate"}
   ],
   "introDialog": [
     {"speaker": "Nenek", "text": "Ajik ragane dumun ring kamar niki. Ipun taler melajah basa Bali saking awal.", "emotion": "warm"},

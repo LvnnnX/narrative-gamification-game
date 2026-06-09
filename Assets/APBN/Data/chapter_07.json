@@ -6,10 +6,13 @@
   "puzzleId": "chapter_07_pairs",
   "vocab": ["lugra/permisi", "sareng/bersama", "rauh/datang", "lunga/pergi", "suksma/terima kasih", "becik/baik"],
   "puzzleItems": [],
+  "ayahNote": "Tiga kata penyelamat: lugra, suksma, sareng tulung. Tiga kata. Seharian di banjar. Pulang. Selamat.",
   "prolog": [
     {"speaker": "", "text": "Suara kulkul terdengar dari bale banjar. Tanda ada kegiatan desa.", "emotion": "narrate"},
-    {"speaker": "", "text": "Ayu mengajak Agus ikut membantu. Agus ragu — warga mungkin menilai caranya bicara.", "emotion": "narrate"},
-    {"speaker": "", "text": "Tapi Nenek hanya berpesan tiga kata. Agus menggenggamnya erat-erat.", "emotion": "narrate"}
+    {"speaker": "", "text": "Ayu mengajak Agus ikut membantu. Agus ragu — bagaimana kalau warga menilai caranya bicara?", "emotion": "narrate"},
+    {"speaker": "", "text": "Ia belum siap. Tapi sopan santun, kata Ayu, tidak selalu butuh kefasihan.", "emotion": "narrate"},
+    {"speaker": "", "text": "Nenek hanya berpesan tiga kata. Agus menggenggamnya erat-erat.", "emotion": "narrate"},
+    {"speaker": "", "text": "Hari ini ia akan diuji. Bukan oleh guru. Oleh desa.", "emotion": "narrate"}
   ],
   "introDialog": [
     {"speaker": "Nenek", "text": "Ring banjar, Gus, ragane cukup eling telung perkara: lugra, suksma, sareng tulung.", "emotion": "wise"},

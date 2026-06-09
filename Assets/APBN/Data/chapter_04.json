@@ -6,6 +6,7 @@
   "puzzleId": "chapter_04_pick",
   "vocab": ["yeh/air", "ajengan/makanan", "piring/piring", "gelas/gelas", "nasi/nasi", "woh/buah"],
   "puzzleItems": [],
+  "ayahNote": "Yeh = air. BUKAN garam. Aku nyaris bikin masakan Dadong jadi bencana. Dicatat supaya tidak lupa.",
   "prolog": [
     {"speaker": "", "text": "Pagi di rumah Nenek. Aroma nasi hangat dari paon.", "emotion": "narrate"},
     {"speaker": "", "text": "Ayu datang membawa buah tangan. Ia sudah biasa membantu Nenek di dapur.", "emotion": "narrate"},

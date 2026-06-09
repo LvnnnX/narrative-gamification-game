@@ -6,6 +6,7 @@
   "puzzleId": "chapter_09_pairs",
   "vocab": ["ampura/maaf", "salah/salah", "patut/benar/seharusnya", "ten/tidak", "dados/boleh", "malih/lagi"],
   "puzzleItems": [],
+  "ayahNote": "Salah. Sok tahu. Hampir merusak banten. Dadong tidak marah. Tapi diamnya lebih keras dari bentakan.",
   "prolog": [
     {"speaker": "", "text": "Agus sudah dua minggu di rumah Nenek. Ia mulai percaya diri.", "emotion": "narrate"},
     {"speaker": "", "text": "Hari ini Nenek menyuruhnya menata perlengkapan banten di area suci.", "emotion": "narrate"},

@@ -6,10 +6,12 @@
   "puzzleId": "chapter_08_pairs",
   "vocab": ["meme/ibu", "tresna/cinta", "eling/ingat", "lali/lupa", "pianak/anak", "keluarga"],
   "puzzleItems": [],
+  "ayahNote": "Hari ini aku menangis. Bukan karena sedih. Tapi karena baru sadar: Agus punya Ibu. Dan Ibu ingin Agus mengenal rumah.",
   "prolog": [
     {"speaker": "", "text": "Sore turun pelan di natah. Angin membawa aroma bunga dari merajan.", "emotion": "narrate"},
     {"speaker": "", "text": "Nenek duduk di bale bambu. Di pangkuannya ada kotak kayu berisi foto-foto tua.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus duduk di sampingnya. Ia belum tahu cerita apa yang akan dibuka sore ini.", "emotion": "narrate"}
+    {"speaker": "", "text": "Agus duduk di sampingnya. Ia belum tahu cerita apa yang akan dibuka sore ini.", "emotion": "narrate"},
+    {"speaker": "", "text": "Sore ini bukan tentang kata. Ini tentang mendengar.", "emotion": "narrate"}
   ],
   "introDialog": [
     {"speaker": "Nenek", "text": "Yen sore kadi mangkin, meme ragane sering malinggih ring natah niki.", "emotion": "gentle"},

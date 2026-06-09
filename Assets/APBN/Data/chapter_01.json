@@ -6,11 +6,13 @@
   "puzzleId": "chapter_01_fill",
   "vocab": ["om swastyastu/salam damai", "matur suksma/terima kasih", "ajik/ayah", "meme/ibu", "dadong/nenek", "umah/rumah"],
   "puzzleItems": [],
+  "ayahNote": "Gus, pulanglah. Ada rumah yang masih menunggu. Ada bahasa yang belum sempat Ayah ajarkan.",
   "prolog": [
-    {"speaker": "", "text": "Hari itu hujan turun pelan setelah pemakaman ayah Agus.", "emotion": "narrate"},
-    {"speaker": "", "text": "Rumah terasa terlalu luas. Agus berdiri sendiri di ruang tengah.", "emotion": "narrate"},
+    {"speaker": "", "text": "Hujan turun pelan setelah pemakaman ayah Agus.", "emotion": "narrate"},
+    {"speaker": "", "text": "Rumah terasa terlalu luas. Sepi menggantung di setiap sudut ruang.", "emotion": "narrate"},
     {"speaker": "", "text": "Laci kayu di meja kerja ayah masih setengah terbuka.", "emotion": "narrate"},
-    {"speaker": "", "text": "Di dalamnya ada amplop usang dengan tulisan tangan: 'Untuk Agus.'", "emotion": "narrate"}
+    {"speaker": "", "text": "Di dalamnya: amplop usang. Tulisan tangan ayah.", "emotion": "narrate"},
+    {"speaker": "", "text": "\"Untuk Agus.\"", "emotion": "letter"}
   ],
   "introDialog": [
     {"speaker": "Agus", "text": "Rumah ini tiba-tiba terlalu luas sejak Ayah tidak ada.", "emotion": "sad"},

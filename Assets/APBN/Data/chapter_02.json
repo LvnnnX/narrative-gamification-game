@@ -6,10 +6,13 @@
   "puzzleId": "chapter_02_fill",
   "vocab": ["natah/halaman tengah", "paon/dapur", "lawang/pintu", "kiwa/kiri", "tengen/kanan", "merajan/pura keluarga"],
   "puzzleItems": [],
+  "ayahNote": "Hari pertama di rumah Dadong: kiwa kiri, tengen kanan. Aku menabrak lawang dapur. Dadong tertawa.",
   "prolog": [
-    {"speaker": "", "text": "Bus berhenti di ujung jalan desa. Agus turun dengan koper dan buku ayah.", "emotion": "narrate"},
+    {"speaker": "", "text": "Bus berhenti di ujung jalan desa. Suara ayam berkokok di kejauhan.", "emotion": "narrate"},
+    {"speaker": "", "text": "Agus turun dengan koper dan buku ayah. Udara desa terasa berbeda — lebih hangat, lebih pelan.", "emotion": "narrate"},
     {"speaker": "", "text": "Di depan rumah bercat putih, seorang nenek berdiri. Matanya berkaca-kaca.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus belum pernah bertemu Nenek secara langsung. Ia hanya tahu dari cerita ayah.", "emotion": "narrate"}
+    {"speaker": "", "text": "Agus belum pernah bertemu Nenek secara langsung. Ia hanya tahu dari cerita ayah.", "emotion": "narrate"},
+    {"speaker": "", "text": "Pelukan Nenek terasa hangat. Tapi sapaan pertama dalam bahasa Bali membuat Agus canggung.", "emotion": "narrate"}
   ],
   "introDialog": [
     {"speaker": "Nenek", "text": "Om swastyastu, Gus. Sampun rauh, Nak. Niki umah ragane.", "emotion": "warm"},

@@ -6,10 +6,12 @@
   "puzzleId": "chapter_06_pick",
   "vocab": ["pasar/pasar", "tumbas/beli", "woh/buah", "baas/beras", "mulih/pulang", "ajeng/depan"],
   "puzzleItems": [],
+  "ayahNote": "Pasar desa. Beli woh dan baas sendiri. Pedagangnya senyum. Katanya: 'Anak kota sudah bisa basa Bali.'",
   "prolog": [
     {"speaker": "", "text": "Pagi cerah. Ayam berkokok di kejauhan. Jalan desa mulai ramai.", "emotion": "narrate"},
     {"speaker": "", "text": "Nenek menyuruh Agus dan Ayu ke pasar. Ini pertama kali Agus keluar rumah Nenek.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus gugup. Di luar rumah, orang akan bicara bahasa Bali. Dan ia harus menjawab.", "emotion": "narrate"}
+    {"speaker": "", "text": "Agus gugup. Di luar rumah, orang akan bicara bahasa Bali. Dan ia harus menjawab.", "emotion": "narrate"},
+    {"speaker": "", "text": "Tidak ada Nenek yang akan mengerti kalau ia salah. Tidak ada terjemahan instan.", "emotion": "narrate"}
   ],
   "introDialog": [
     {"speaker": "Nenek", "text": "Gus, sareng Ayu ka pasar. Tumbas woh kalih baas. Yen sampun puput, mulih enggal, nggih.", "emotion": "warm"},

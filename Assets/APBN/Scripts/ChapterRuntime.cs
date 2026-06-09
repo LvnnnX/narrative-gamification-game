@@ -37,7 +37,7 @@ namespace APBN
         private int dialogIndex;
         private int filledCount;
         private int chapterIndex;
-        private enum Phase { Prolog, Title, Dialog, Puzzle, Epilog, Complete }
+        private enum Phase { Prolog, AyahNote, Title, Dialog, Puzzle, Epilog, Complete }
         private Phase phase;
 
         private void Start()
@@ -91,10 +91,28 @@ namespace APBN
                 dialogIndex++;
                 if (dialogIndex >= (chapter.prolog?.Length ?? 0))
                 {
+                    // Show ayahNote if present before title card
+                    if (!string.IsNullOrWhiteSpace(chapter.ayahNote))
+                    {
+                        phase = Phase.AyahNote;
+                        speakerText.text = "";
+                        currentFullText = chapter.ayahNote;
+                        if (typeRoutine != null) StopCoroutine(typeRoutine);
+                        typeRoutine = StartCoroutine(TypeText(currentFullText));
+                        foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
+                            view.SetActiveSpeaker(false);
+                        return;
+                    }
                     StartCoroutine(ShowTitleCardThenDialog());
                     return;
                 }
                 ShowPrologLine();
+                return;
+            }
+
+            if (phase == Phase.AyahNote)
+            {
+                StartCoroutine(ShowTitleCardThenDialog());
                 return;
             }
 
