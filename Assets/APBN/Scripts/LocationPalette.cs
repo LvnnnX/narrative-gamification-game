@@ -21,6 +21,28 @@ namespace APBN
             _ => new Color(0.56f, 0.82f, 0.68f)
         };
 
+        public static Sprite BackgroundSprite(string location)
+        {
+            var slug = location switch
+            {
+                "rumah lama Agus" => "rumah_lama_agus",
+                "depan rumah Nenek" => "depan_rumah_nenek",
+                "kamar lama ayah" => "kamar_lama_ayah",
+                "paon/dapur" => "paon_dapur",
+                "natah rumah" => "natah_rumah",
+                "pasar desa" => "pasar_desa",
+                "bale banjar" => "bale_banjar",
+                "natah sore hari" => "natah_sore_hari",
+                "area banten" => "area_banten",
+                "rumah tetangga" => "rumah_tetangga",
+                "teras rumah" => "teras_rumah",
+                "rumah Nenek + epilog" => "rumah_nenek_epilog",
+                _ => null
+            };
+            var tex = string.IsNullOrEmpty(slug) ? null : Resources.Load<Texture2D>($"APBN/Backgrounds/bg_{slug}");
+            return tex == null ? null : Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+        }
+
         public static Color AccentColor(string location) => location switch
         {
             "rumah lama Agus" => new Color(0.35f, 0.4f, 0.55f),

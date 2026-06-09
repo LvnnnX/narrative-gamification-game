@@ -333,8 +333,11 @@ namespace APBN
 
         private void UpdateBgForLocation(string location)
         {
-            if (bgImage != null)
-                bgImage.color = LocationPalette.BgColor(location);
+            if (bgImage == null) return;
+            var sprite = LocationPalette.BackgroundSprite(location);
+            bgImage.sprite = sprite;
+            bgImage.color = sprite != null ? Color.white : LocationPalette.BgColor(location);
+            bgImage.preserveAspect = true;
         }
         public void NextChapter()
         {
