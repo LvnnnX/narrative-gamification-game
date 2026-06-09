@@ -89,10 +89,12 @@ namespace APBN
         private IEnumerator TypeText(string text)
         {
             bodyText.text = "";
-            foreach (var c in text)
+            if (string.IsNullOrEmpty(text)) yield break;
+            var wait = new WaitForSeconds(0.012f);
+            for (int i = 1; i <= text.Length; i++)
             {
-                bodyText.text += c;
-                yield return new WaitForSeconds(0.012f);
+                bodyText.text = text.Substring(0, i);
+                yield return wait;
             }
         }
 
@@ -154,15 +156,45 @@ namespace APBN
             fadeOverlay.blocksRaycasts = target > 0.5f;
         }
 
+        private static readonly System.Collections.Generic.Dictionary<string, Color> CharacterColors = new()
+        {
+            { "Nenek", new Color(0.55f, 0.35f, 0.72f) },
+            { "Agus", new Color(0.28f, 0.52f, 0.9f) },
+            { "Ayu", new Color(0.95f, 0.45f, 0.55f) },
+            { "Paman", new Color(0.55f, 0.55f, 0.55f) },
+            { "Warga", new Color(0.45f, 0.7f, 0.55f) },
+            { "Pedagang", new Color(0.8f, 0.65f, 0.35f) },
+        };
+
+        private static Color CharacterColor(string name) =>
+            CharacterColors.TryGetValue(name, out var c) ? c : new Color(0.5f, 0.5f, 0.5f);
+
         private void BuildCharacters()
         {
             Clear(characterRoot);
-            AddCharacter("Nenek", new Vector2(-320, -40), new Color(0.55f, 0.35f, 0.72f));
-            AddCharacter("Agus", new Vector2(0, -70), new Color(0.28f, 0.52f, 0.9f));
-            AddCharacter("Ayu", new Vector2(320, -50), new Color(0.95f, 0.45f, 0.55f));
-            AddCharacter("Paman", new Vector2(320, -50), new Color(0.55f, 0.55f, 0.55f));
-            AddCharacter("Warga", new Vector2(320, -50), new Color(0.45f, 0.7f, 0.55f));
-            AddCharacter("Pedagang", new Vector2(320, -50), new Color(0.8f, 0.65f, 0.35f));
+
+            // Only show characters who actually speak in this chapter, in first-appearance order.
+            var speakers = new System.Collections.Generic.List<string>();
+            if (chapter.introDialog != null)
+            {
+                foreach (var line in chapter.introDialog)
+                {
+                    if (!string.IsNullOrEmpty(line.speaker) && !speakers.Contains(line.speaker))
+                        speakers.Add(line.speaker);
+                }
+            }
+            if (speakers.Count == 0) return;
+
+            // Spread evenly across stage width based on how many speakers there are.
+            const float spread = 360f;
+            float step = speakers.Count > 1 ? (spread * 2f) / (speakers.Count - 1) : 0f;
+            float startX = speakers.Count > 1 ? -spread : 0f;
+            for (int i = 0; i < speakers.Count; i++)
+            {
+                float x = startX + step * i;
+                float y = (i % 2 == 0) ? -40f : -70f; // slight stagger so heads don't align flat
+                AddCharacter(speakers[i], new Vector2(x, y), CharacterColor(speakers[i]));
+            }
         }
 
         private void BuildPuzzle()
