@@ -1,54 +1,28 @@
 {
   "chapterId": 11,
   "title": "Bicara dengan Nenek",
-  "location": "teras rumah",
-  "puzzleType": "order",
-  "puzzleId": "chapter_11_order",
-  "vocab": [
-    "titiang/saya",
-    "matur suksma",
-    "ampura",
-    "tresna",
-    "sareng",
-    "keluarga"
-  ],
-  "puzzleItems": [
-    "salam",
-    "ampura",
-    "matur suksma",
-    "janji belajar",
-    "keluarga"
-  ],
+  "location": "natah malam",
+  "puzzleType": "dialog",
+  "puzzleId": "chapter_11_dialog",
+  "vocab": ["titiang/saya (halus)", "matur suksma/terima kasih", "suksma/terima kasih", "rahayu/selamat/sejahtera"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Agus",
-      "text": "Ayu, aku mau bicara ke Nenek. Tapi aku takut salah.",
-      "emotion": "nervous"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Salah sedikit tidak apa-apa. Jangan terlalu rumit.",
-      "emotion": "support"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Nenek... titiang... matur suksma.",
-      "emotion": "brave"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Inggih, Gus. Lanjutkan.",
-      "emotion": "warm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Ampura, dulu Agus datang karena merasa terpaksa. Sekarang Agus senang di sini.",
-      "emotion": "honest"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Yang penting kamu tidak menutup telinga.",
-      "emotion": "wise"
-    }
-  ]
+    {"speaker": "Nenek", "text": "Malam ini Nenek mau bicara serius.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Ada apa, Nek?", "emotion": "curious"},
+    {"speaker": "Nenek", "text": "Kamu sudah dua minggu di sini. Apa yang kamu rasakan?", "emotion": "wise"},
+    {"speaker": "Agus", "text": "Saya... merasa lebih dekat dengan ayah. Dan dengan Nenek.", "emotion": "soft"},
+    {"speaker": "Nenek", "text": "Bahasa ini bukan cuma kata-kata. Ini jembatan ke leluhurmu.", "emotion": "wise"},
+    {"speaker": "Agus", "text": "Titiang ngerti, Nek. Saya mengerti.", "emotion": "grateful"},
+    {"speaker": "Nenek", "text": "Rahayu, Gus. Selamat. Sejahtera.", "emotion": "warm"}
+  ],
+  "puzzleData": {
+    "dialogueLine": "Nenek: 'Bahasa ini jembatan ke leluhurmu. Apa yang ingin kamu katakan?'",
+    "dialogueOptions": ["Titiang matur suksma, Nek. Saya berterima kasih.", "Saya tidak tahu.", "Bahasa Bali susah, Nek."],
+    "dialogueCorrect": 0,
+    "dialogueFeedback": [
+      "Sempurna. Agus sudah bisa berbahasa Bali halus dengan hormat.",
+      "Agus sudah belajar banyak. Dia pasti punya perasaan yang ingin diungkapkan.",
+      "Memang susah. Tapi Agus sudah membuktikan dia bisa."
+    ]
+  }
 }

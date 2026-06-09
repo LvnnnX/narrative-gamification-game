@@ -2,54 +2,22 @@
   "chapterId": 3,
   "title": "Kamar ayah",
   "location": "kamar lama ayah",
-  "puzzleType": "drag",
-  "puzzleId": "chapter_03_drag",
-  "vocab": [
-    "buku",
-    "meja",
-    "kain",
-    "foto",
-    "bersih",
-    "simpan",
-    "ambil"
-  ],
-  "puzzleItems": [
-    "buku catatan",
-    "foto keluarga",
-    "jam lama",
-    "kain",
-    "kotak kayu"
-  ],
+  "puzzleType": "fill",
+  "puzzleId": "chapter_03_fill",
+  "vocab": ["buku", "ayah", "surat", "meme/ibu", "dijaba/luar", "nak/canang"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Nenek",
-      "text": "Ajikmu dulu tidur di kamar ini. Ia juga dulu sering salah dengar seperti kamu.",
-      "emotion": "soft"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Ayah juga tidak lancar bahasa Bali?",
-      "emotion": "curious"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Lancar, tapi tidak langsung. Ia belajar dari salah.",
-      "emotion": "warm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Aku takut salah terus, Nek.",
-      "emotion": "worried"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Kalau takut salah, kamu tidak akan mulai.",
-      "emotion": "wise"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Aku mulai dari buku ini dulu.",
-      "emotion": "resolve"
-    }
-  ]
+    {"speaker": "Nenek", "text": "Di kamar ini ayahmu dulu tidur.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Kecil sekali.", "emotion": "soft"},
+    {"speaker": "Nenek", "text": "Tapi penuh cerita. Ada meja tulis di sudut sana.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Boleh saya lihat?", "emotion": "curious"},
+    {"speaker": "Nenek", "text": "Silakan. Mungkin ada yang ingin ia sampaikan.", "emotion": "wise"},
+    {"speaker": "Agus", "text": "Ada buku kosakata... sudah tua sekali.", "emotion": "soft"},
+    {"speaker": "Nenek", "text": "Buku itu peninggalan paling berharga di rumah ini, Gus.", "emotion": "warm"}
+  ],
+  "puzzleData": {
+    "fillText": "Di kamar ayah, Agus menemukan ___ kosakata di meja tulis.",
+    "fillAnswer": "buku",
+    "fillHint": "Benda peninggalan yang Nenek sebut 'paling berharga'"
+  }
 }

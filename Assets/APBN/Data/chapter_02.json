@@ -2,54 +2,21 @@
   "chapterId": 2,
   "title": "Tiba di desa",
   "location": "depan rumah Nenek",
-  "puzzleType": "drag",
-  "puzzleId": "chapter_02_drag",
-  "vocab": [
-    "paon/dapur",
-    "lawang/pintu",
-    "natah/halaman",
-    "kamar",
-    "tengen/kanan",
-    "kiwa/kiri"
-  ],
-  "puzzleItems": [
-    "merajan",
-    "bale",
-    "kamar",
-    "paon",
-    "natah",
-    "lawang"
-  ],
+  "puzzleType": "fill",
+  "puzzleId": "chapter_02_fill",
+  "vocab": ["yeh/air", "paon/dapur", "tiang/saya", "rahajeng/selamat", "sira/siapa", "becik/baik"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Nenek",
-      "text": "Om swastyastu, Gus. Rauh sampun. Niki umah ragane.",
-      "emotion": "warm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Om swastyastu, Nek. Maaf... Agus cuma paham salamnya.",
-      "emotion": "awkward"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Tidak apa-apa. Pelan-pelan. Ini rumahmu juga.",
-      "emotion": "gentle"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Kopermu taruh di kamar sebelah kiwa.",
-      "emotion": "neutral"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Kiwa itu kanan?",
-      "emotion": "confused"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Kiwa itu kiri, Gus. Tengen itu kanan.",
-      "emotion": "helpful"
-    }
-  ]
+    {"speaker": "Agus", "text": "Permisi, Nek. Saya Agus.", "emotion": "nervous"},
+    {"speaker": "Nenek", "text": "Agus? Cucu Nenek? Rahajeng rawuh, Gus. Selamat datang.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Iya, Nek. Ayah menyuruh saya ke sini.", "emotion": "soft"},
+    {"speaker": "Nenek", "text": "Sudah lama Nenek menunggu. Masuklah. Ini rumahmu juga.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Rumahnya... berbeda dari yang saya bayangkan.", "emotion": "curious"},
+    {"speaker": "Nenek", "text": "Tentu saja. Kamu sudah lama tidak ke sini. Mau yeh? Air?", "emotion": "gentle"}
+  ],
+  "puzzleData": {
+    "fillText": "Nenek menyambut Agus dengan kata 'Selamat datang'. Dalam bahasa Bali: ___ ___",
+    "fillAnswer": "rahajeng rawuh",
+    "fillHint": "Kata-kata pertama yang Nenek ucapkan ke Agus"
+  }
 }

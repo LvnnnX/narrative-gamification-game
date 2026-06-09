@@ -1,52 +1,22 @@
 {
   "chapterId": 9,
   "title": "Salah paham",
-  "location": "area banten",
-  "puzzleType": "choice",
-  "puzzleId": "chapter_09_choice",
-  "vocab": [
-    "ampura/maaf",
-    "dados/boleh/jadi",
-    "ten/tidak",
-    "patut/tepat",
-    "salah",
-    "ulangi"
-  ],
-  "puzzleItems": [
-    "ampura",
-    "tanya dulu",
-    "ulang susunan"
-  ],
+  "location": "sungai",
+  "puzzleType": "pairs",
+  "puzzleId": "chapter_09_pairs",
+  "vocab": ["ampura/maaf", "dados/boleh/jadi", "ten/tidak", "saja/biasa"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Ayu",
-      "text": "Gus, jangan taruh di situ.",
-      "emotion": "firm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Aku cuma mengikuti yang aku dengar.",
-      "emotion": "defensive"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Kalau belum yakin, tanya. Ini bukan benda biasa.",
-      "emotion": "firm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Maaf. Aku kesal pada diriku sendiri, bukan padamu.",
-      "emotion": "sorry"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Nek, ampura. Agus salah taruh.",
-      "emotion": "humble"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Nah. Itu belajar.",
-      "emotion": "warm"
-    }
-  ]
+    {"speaker": "Ayu", "text": "Kamu kenapa diam saja? Ada yang salah?", "emotion": "worried"},
+    {"speaker": "Agus", "text": "Saya... merasa tidak pantas di sini. Bukan orang Bali.", "emotion": "sad"},
+    {"speaker": "Ayu", "text": "Itu tidak benar. Kamu bagian dari keluarga ini.", "emotion": "firm"},
+    {"speaker": "Agus", "text": "Tapi saya tidak ngerti bahasanya. Selalu salah.", "emotion": "frustrated"},
+    {"speaker": "Ayu", "text": "Ampura artinya maaf. Dan Nenek tidak pernah memintamu sempurna.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Ampura. Saya cuma...", "emotion": "soft"},
+    {"speaker": "Ayu", "text": "Ten kenapa-kenapa. Tidak apa-apa.", "emotion": "warm"}
+  ],
+  "puzzleData": {
+    "matchLeft": ["ampura", "dados", "ten", "saja"],
+    "matchRight": ["maaf", "boleh", "tidak", "biasa"]
+  }
 }

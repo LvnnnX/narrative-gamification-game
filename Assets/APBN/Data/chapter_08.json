@@ -1,49 +1,22 @@
 {
   "chapterId": 8,
   "title": "Cerita tentang ibu",
-  "location": "natah sore hari",
-  "puzzleType": "drag",
-  "puzzleId": "chapter_08_drag",
-  "vocab": [
-    "tresna/cinta",
-    "keluarga",
-    "eling/ingat",
-    "lali/lupa",
-    "meme/ibu",
-    "anak"
-  ],
-  "puzzleItems": [
-    "foto ibu",
-    "foto ayah",
-    "rumah lama",
-    "canang",
-    "kain bayi"
-  ],
+  "location": "natah",
+  "puzzleType": "pairs",
+  "puzzleId": "chapter_08_pairs",
+  "vocab": ["meme/ibu", "bapa/ayah", "tresna/cinta", "kenangan", "nak/canang"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Agus",
-      "text": "Nek, Ibu seperti apa?",
-      "emotion": "soft"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Ibumu tidak banyak bicara, tapi kalau tersenyum rumah terasa terang.",
-      "emotion": "sad"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Nenek bilang ibumu dulu sering duduk di natah.",
-      "emotion": "gentle"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Aku terlambat, Nek.",
-      "emotion": "sad"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Tidak. Kamu datang sekarang. Itu cukup untuk mulai.",
-      "emotion": "warm"
-    }
-  ]
+    {"speaker": "Nenek", "text": "Sore ini Nenek mau cerita soal ibumu.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Saya hampir tidak ingat wajahnya, Nek.", "emotion": "sad"},
+    {"speaker": "Nenek", "text": "Ibumu pintar membuat canang. Tangannya halus.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Dia sering ke sini?", "emotion": "curious"},
+    {"speaker": "Nenek", "text": "Setiap sore. Di natah ini. Sambil ngajar ayahmu bahasa Bali.", "emotion": "nostalgic"},
+    {"speaker": "Agus", "text": "Tresna artinya cinta ya, Nek?", "emotion": "soft"},
+    {"speaker": "Nenek", "text": "Iya. Dan ibumu penuh tresna.", "emotion": "warm"}
+  ],
+  "puzzleData": {
+    "matchLeft": ["meme", "bapa", "tresna", "natah", "canang"],
+    "matchRight": ["ibu", "ayah", "cinta", "halaman tengah", "persembahan"]
+  }
 }

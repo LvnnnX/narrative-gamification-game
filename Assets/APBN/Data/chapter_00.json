@@ -1,0 +1,20 @@
+{
+  "chapterId": 0,
+  "title": "Belajar dengan Nenek",
+  "location": "rumah lama Agus",
+  "puzzleType": "fill",
+  "puzzleId": "chapter_00_fill",
+  "vocab": ["madan/bernama", "tiang/saya"],
+  "puzzleItems": [],
+  "introDialog": [
+    { "speaker": "Nenek", "text": "Sebelum cerita Agus dimulai, Nenek akan mengajarimu dulu.", "emotion": "warm" },
+    { "speaker": "Nenek", "text": "Di game ini, kamu akan belajar bahasa dan budaya Bali.", "emotion": "teach" },
+    { "speaker": "Nenek", "text": "Kita akan coba permainan pertama: isi titik-titik.", "emotion": "warm" },
+    { "speaker": "Nenek", "text": "Ketik jawabanmu di kotak, lalu tekan Periksa.", "emotion": "teach" }
+  ],
+  "puzzleData": {
+    "fillText": "Napi aran ragane? ___ Agus.",
+    "fillAnswer": "madan",
+    "fillHint": "Kata Bali untuk 'bernama'"
+  }
+}

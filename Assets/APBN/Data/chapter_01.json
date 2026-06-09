@@ -2,101 +2,32 @@
   "chapterId": 1,
   "title": "Surat terakhir ayah",
   "location": "rumah lama Agus",
-  "puzzleType": "drag",
-  "puzzleId": "chapter_01_drag",
-  "vocab": [
-    "Om swastyastu",
-    "matur suksma",
-    "ajik/ayah",
-    "meme/ibu",
-    "dadong/nenek",
-    "umah/rumah"
-  ],
-  "puzzleItems": [
-    "surat wasiat",
-    "foto ayah",
-    "gelang tridatu",
-    "alamat Nenek",
-    "foto ibu",
-    "buku kosakata"
-  ],
+  "puzzleType": "fill",
+  "puzzleId": "chapter_01_fill",
+  "vocab": ["madan/bernama", "tiang/saya", "ajeng/depan", "tengen/kanan", "kiwa/kiri", "pulang"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Agus",
-      "text": "Ayah bahkan tidak pernah banyak cerita soal Bali. Kenapa sekarang aku harus ke sana?",
-      "emotion": "sad"
-    },
-    {
-      "speaker": "Paman",
-      "text": "Mungkin ada hal yang belum sempat ia perbaiki.",
-      "emotion": "calm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Ibu juga dari sana?",
-      "emotion": "curious"
-    },
-    {
-      "speaker": "Paman",
-      "text": "Ibumu pernah ingin kamu mengenal rumah keluarga.",
-      "emotion": "sad"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Jadi aku pulang ke tempat yang bahkan tidak aku ingat?",
-      "emotion": "confused"
-    },
-    {
-      "speaker": "Paman",
-      "text": "Kadang rumah adalah tempat yang menunggu kita dikenalkan kembali.",
-      "emotion": "warm"
-    }
+    {"speaker": "Agus", "text": "Ayah bahkan tidak pernah banyak cerita soal Bali. Kenapa sekarang aku harus ke sana?", "emotion": "sad"},
+    {"speaker": "Paman", "text": "Mungkin ada hal yang belum sempat ia perbaiki.", "emotion": "calm"},
+    {"speaker": "Agus", "text": "Ibu juga dari sana?", "emotion": "curious"},
+    {"speaker": "Paman", "text": "Ibumu pernah ingin kamu mengenal rumah keluarga.", "emotion": "sad"},
+    {"speaker": "Agus", "text": "Jadi aku pulang ke tempat yang bahkan tidak aku ingat?", "emotion": "confused"},
+    {"speaker": "Paman", "text": "Kadang rumah adalah tempat yang menunggu kita dikenalkan kembali.", "emotion": "warm"}
   ],
   "prolog": [
-    {
-      "speaker": "",
-      "text": "Hari itu hujan turun pelan di pemakaman ayah Agus.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Agus berdiri sendiri. Tidak banyak yang bisa ia katakan.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "Paman",
-      "text": "Ayahmu meninggalkan surat untukmu, Gus. Sebaiknya kamu baca sendiri.",
-      "emotion": "gentle"
-    },
-    {
-      "speaker": "",
-      "text": "Agus membuka amplop usang. Tulisan tangan ayahnya.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "\"Gus, pulanglah ke Bali. Tinggallah dengan Nenek. Ada hal yang harus kamu temukan sendiri.\"",
-      "emotion": "letter"
-    },
-    {
-      "speaker": "",
-      "text": "Di dalam amplop, ada alamat rumah Nenek dan sebuah buku kecil.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "\"Buku kosakata Bali. Dulu ayahmu belajar dari sini. Sekarang giliranmu.\"",
-      "emotion": "letter"
-    },
-    {
-      "speaker": "",
-      "text": "Agus menatap buku itu lama. Ia belum tahu apa yang menunggu di Bali.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Tapi ia berangkat. Dengan koper, wasiat ayah, dan hati yang belum pulih.",
-      "emotion": "narrate"
-    }
-  ]
+    {"speaker": "", "text": "Hari itu hujan turun pelan di pemakaman ayah Agus.", "emotion": "narrate"},
+    {"speaker": "", "text": "Agus berdiri sendiri. Tidak banyak yang bisa ia katakan.", "emotion": "narrate"},
+    {"speaker": "Paman", "text": "Ayahmu meninggalkan surat untukmu, Gus. Sebaiknya kamu baca sendiri.", "emotion": "gentle"},
+    {"speaker": "", "text": "Agus membuka amplop usang. Tulisan tangan ayahnya.", "emotion": "narrate"},
+    {"speaker": "", "text": "\"Gus, pulanglah ke Bali. Tinggallah dengan Nenek. Ada hal yang harus kamu temukan sendiri.\"", "emotion": "letter"},
+    {"speaker": "", "text": "Di dalam amplop, ada alamat rumah Nenek dan sebuah buku kecil.", "emotion": "narrate"},
+    {"speaker": "", "text": "\"Buku kosakata Bali. Dulu ayahmu belajar dari sini. Sekarang giliranmu.\"", "emotion": "letter"},
+    {"speaker": "", "text": "Agus menatap buku itu lama. Ia belum tahu apa yang menunggu di Bali.", "emotion": "narrate"},
+    {"speaker": "", "text": "Tapi ia berangkat. Dengan koper, wasiat ayah, dan hati yang belum pulih.", "emotion": "narrate"}
+  ],
+  "puzzleData": {
+    "fillText": "Agus pergi ke Bali untuk ___ bersama Nenek.",
+    "fillAnswer": "tinggal",
+    "fillHint": "Ayah berpesan: 'Tinggallah dengan Nenek'"
+  }
 }

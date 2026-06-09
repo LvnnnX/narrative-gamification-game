@@ -1,48 +1,22 @@
 {
   "chapterId": 5,
   "title": "Canang pertama",
-  "location": "natah rumah",
-  "puzzleType": "order",
-  "puzzleId": "chapter_05_order",
-  "vocab": [
-    "canang",
-    "banten",
-    "bunga",
-    "suksma",
-    "tulung",
-    "alon-alon"
-  ],
-  "puzzleItems": [
-    "ceper",
-    "porosan",
-    "bunga",
-    "rasa tulus"
-  ],
+  "location": "pura desa",
+  "puzzleType": "pick",
+  "puzzleId": "chapter_05_pick",
+  "vocab": ["nak/canang", "meme/ibu", "pura/tempat suci", "sembahyang", "dijaba/luar"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Agus",
-      "text": "Aku takut salah pegang.",
-      "emotion": "worried"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Takut karena hormat itu bagus.",
-      "emotion": "gentle"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Canang dibuat dengan rasa tulus. Sing perlu buru-buru.",
-      "emotion": "wise"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Baik. Aku tarik napas dulu.",
-      "emotion": "calm"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Alon-alon artinya pelan-pelan.",
-      "emotion": "smile"
-    }
-  ]
+    {"speaker": "Nenek", "text": "Hari ini kita membuat canang, Gus.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Canang? Apa itu, Nek?", "emotion": "curious"},
+    {"speaker": "Nenek", "text": "Persembahan kecil. Dibuat dari daun kelapa dan bunga.", "emotion": "teach"},
+    {"speaker": "Agus", "text": "Ayah dulu juga membuat ini?", "emotion": "soft"},
+    {"speaker": "Nenek", "text": "Setiap hari. Itu caranya ngobrol sama leluhur.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Saya mau belajar.", "emotion": "determined"}
+  ],
+  "puzzleData": {
+    "pickQuestion": "Canang adalah...",
+    "pickOptions": ["Makanan khas Bali", "Persembahan dari daun dan bunga", "Tarian tradisional", "Nama pura"],
+    "pickCorrect": 1
+  }
 }

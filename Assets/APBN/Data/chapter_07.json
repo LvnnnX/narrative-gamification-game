@@ -1,48 +1,21 @@
 {
   "chapterId": 7,
   "title": "Kegiatan banjar",
-  "location": "bale banjar",
-  "puzzleType": "drag",
-  "puzzleId": "chapter_07_drag",
-  "vocab": [
-    "sareng/bersama",
-    "lugra/permisi",
-    "suksma/terima kasih",
-    "rauh/datang",
-    "lunga/pergi"
-  ],
-  "puzzleItems": [
-    "tikar",
-    "kursi",
-    "meja",
-    "wadah makanan",
-    "daftar tugas"
-  ],
+  "location": "banjar",
+  "puzzleType": "pairs",
+  "puzzleId": "chapter_07_pairs",
+  "vocab": ["banjar/komunitas", "kulkul/kentongan", "ngayah/kerja bakti", "sekaa/kelompok", "pura/tempat suci"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Agus",
-      "text": "Aku yakin semua orang tahu aku bukan dari sini.",
-      "emotion": "nervous"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Itu bukan masalah kalau kamu sopan.",
-      "emotion": "calm"
-    },
-    {
-      "speaker": "Warga",
-      "text": "Gus, dadosang kursi ring ajeng meja.",
-      "emotion": "task"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Kursi... depan meja?",
-      "emotion": "trying"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Bertanya itu tanda mau belajar.",
-      "emotion": "warm"
-    }
-  ]
+    {"speaker": "Warga", "text": "Selamat datang di banjar kami, Agus.", "emotion": "friendly"},
+    {"speaker": "Agus", "text": "Banjar itu apa?", "emotion": "curious"},
+    {"speaker": "Ayu", "text": "Banjar itu komunitas desa. Semua warga di sini keluarga.", "emotion": "teach"},
+    {"speaker": "Warga", "text": "Ayo ikut ngayah. Kerja bakti bersama.", "emotion": "invite"},
+    {"speaker": "Agus", "text": "Ngayah. Kerja bakti. Saya ingat.", "emotion": "learn"},
+    {"speaker": "Ayu", "text": "Nanti kalau kulkul bunyi, artinya ada pengumuman.", "emotion": "teach"}
+  ],
+  "puzzleData": {
+    "matchLeft": ["banjar", "kulkul", "ngayah", "sekaa", "pura"],
+    "matchRight": ["komunitas", "kentongan", "kerja bakti", "kelompok", "tempat suci"]
+  }
 }

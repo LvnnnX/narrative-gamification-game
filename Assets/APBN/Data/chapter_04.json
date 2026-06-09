@@ -1,48 +1,23 @@
 {
   "chapterId": 4,
   "title": "Ayu datang membantu",
-  "location": "paon/dapur",
-  "puzzleType": "choice",
-  "puzzleId": "chapter_04_choice",
-  "vocab": [
-    "ajengan/makanan",
-    "yeh/air",
-    "nasi",
-    "gelas",
-    "piring",
-    "woh/buah"
-  ],
-  "puzzleItems": [
-    "yeh",
-    "garam",
-    "nasi",
-    "piring"
-  ],
+  "location": "halaman rumah",
+  "puzzleType": "pick",
+  "puzzleId": "chapter_04_pick",
+  "vocab": ["yeh/air", "paon/dapur", "napi/apa", "orta/kabar", "meme/ibu", "ajeng/depan"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Nenek",
-      "text": "Gus, tulung ambil yeh di paon.",
-      "emotion": "ask"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Yeh... itu garam?",
-      "emotion": "confused"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Yeh itu air. Jangan ambil garam lagi.",
-      "emotion": "tease"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Aku serius. Aku cuma terlambat mulai.",
-      "emotion": "honest"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Kalau begitu kita mulai dari air. Yeh.",
-      "emotion": "helpful"
-    }
-  ]
+    {"speaker": "Ayu", "text": "Permisi. Saya Ayu. Nenek bilang ada tamu dari kota.", "emotion": "curious"},
+    {"speaker": "Agus", "text": "Oh, iya. Saya Agus.", "emotion": "surprised"},
+    {"speaker": "Ayu", "text": "Napi orta? Itu artinya apa kabar.", "emotion": "teach"},
+    {"speaker": "Agus", "text": "Tiang becik-becik. Tadi Nenek ajarin.", "emotion": "proud"},
+    {"speaker": "Ayu", "text": "Wah, cepat belajar. Nanti saya bantu ya.", "emotion": "smile"},
+    {"speaker": "Nenek", "text": "Ayu sering ke sini. Dia mengerti bahasa Bali dengan baik.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Terima kasih. Saya masih banyak yang belum tahu.", "emotion": "grateful"}
+  ],
+  "puzzleData": {
+    "pickQuestion": "Apa jawaban yang tepat untuk 'Napi orta'?",
+    "pickOptions": ["Tiang becik-becik", "Saya dari Jakarta", "Matur suksma", "Rahajeng semeng"],
+    "pickCorrect": 0
+  }
 }

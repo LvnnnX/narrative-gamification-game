@@ -1,62 +1,28 @@
 {
   "chapterId": 10,
   "title": "Agus mulai mengerti",
-  "location": "rumah tetangga",
-  "puzzleType": "match",
-  "puzzleId": "chapter_10_match",
-  "vocab": [
-    "rauh/datang",
-    "ngajeng/makan",
-    "sareng/bersama",
-    "keluarga",
-    "becik/baik"
-  ],
-  "puzzleItems": [
-    "rauh",
-    "ngajeng",
-    "sareng",
-    "becik"
-  ],
+  "location": "dapur",
+  "puzzleType": "dialog",
+  "puzzleId": "chapter_10_dialog",
+  "vocab": ["becik/baik", "sampun/sudah", "titiang/saya (halus)", "matur suksma/terima kasih"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Ayu",
-      "text": "Kamu sekarang jarang panik kalau Nenek bicara.",
-      "emotion": "smile"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Masih panik. Cuma paniknya lebih rapi.",
-      "emotion": "joke"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Itu kemajuan. Aku juga bangga.",
-      "emotion": "proud"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Karena ada yang sabar mengajariku.",
-      "emotion": "soft"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Jangan lupa kata hari ini: becik.",
-      "emotion": "smile"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Becik artinya baik.",
-      "emotion": "learn"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Bagus. Kamu becik hari ini.",
-      "emotion": "smile"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Itu sudah cukup untuk hari ini.",
-      "emotion": "warm"
-    }
-  ]
+    {"speaker": "Ayu", "text": "Hari ini kamu kelihatan lebih tenang.", "emotion": "smile"},
+    {"speaker": "Agus", "text": "Saya mulai ngerti. Becik artinya baik.", "emotion": "proud"},
+    {"speaker": "Ayu", "text": "Jangan lupa kata hari ini: becik.", "emotion": "smile"},
+    {"speaker": "Agus", "text": "Becik artinya baik.", "emotion": "learn"},
+    {"speaker": "Nenek", "text": "Sampun becik, Gus. Sudah baik. Kamu sudah mulai paham.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Matur suksma, Nek. Terima kasih.", "emotion": "grateful"},
+    {"speaker": "Nenek", "text": "Bahasa bukan cuma kata-kata. Bahasa adalah cara kita menghormati.", "emotion": "wise"}
+  ],
+  "puzzleData": {
+    "dialogueLine": "Nenek: 'Sampun becik, Gus. Kamu sudah mulai paham.'",
+    "dialogueOptions": ["Matur suksma, Nek.", "Iya, biasa saja.", "Saya masih belum ngerti."],
+    "dialogueCorrect": 0,
+    "dialogueFeedback": [
+      "Tepat! Jawaban sopan dan penuh rasa terima kasih.",
+      "Kurang sopan. Agus sudah belajar menghormati Nenek.",
+      "Agus sebenarnya sudah mulai mengerti. Jawaban ini tidak pantas."
+    ]
+  }
 }

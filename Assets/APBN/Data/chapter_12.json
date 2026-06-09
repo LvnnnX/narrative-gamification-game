@@ -1,114 +1,33 @@
 {
   "chapterId": 12,
   "title": "Restu",
-  "location": "rumah Nenek + epilog",
-  "puzzleType": "drag",
-  "puzzleId": "chapter_12_drag",
-  "vocab": [
-    "restu",
-    "keluarga",
-    "tresna/cinta",
-    "eling/ingat",
-    "suksma",
-    "rahayu"
-  ],
-  "puzzleItems": [
-    "surat ayah",
-    "rumah Nenek",
-    "canang",
-    "pasar",
-    "bale banjar",
-    "album ibu",
-    "Ayu",
-    "Nenek"
-  ],
+  "location": "pura desa",
+  "puzzleType": "scramble",
+  "puzzleId": "chapter_12_scramble",
+  "vocab": ["tresna/cinta", "keluarga", "rahayu/sejahtera", "pulang", "bahasa"],
+  "puzzleItems": [],
   "introDialog": [
-    {
-      "speaker": "Agus",
-      "text": "Nek, Agus ingin bicara tentang Ayu.",
-      "emotion": "nervous"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Nenek sudah menduga.",
-      "emotion": "tease"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Agus ingin meminta izin untuk dekat dengan Ayu dengan cara yang baik.",
-      "emotion": "honest"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Bukan janji manis, tapi niat yang sopan.",
-      "emotion": "wise"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Kalau kalian sama-sama mau belajar, Nenek restui.",
-      "emotion": "bless"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Matur suksma, Nek.",
-      "emotion": "happy"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Matur suksma, Nek.",
-      "emotion": "happy"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Jaga bahasa, jaga keluarga, jaga hati. Rahayu.",
-      "emotion": "ending"
-    }
+    {"speaker": "Nenek", "text": "Hari ini istimewa. Kamu akan dapat restu.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Restu untuk apa, Nek?", "emotion": "curious"},
+    {"speaker": "Nenek", "text": "Untuk melanjutkan apa yang ayahmu mulai.", "emotion": "wise"},
+    {"speaker": "Ayu", "text": "Aku juga mau ikut.", "emotion": "smile"},
+    {"speaker": "Nenek", "text": "Kata terakhir yang harus kamu susun: rahayu.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Rahayu. Selamat dan sejahtera.", "emotion": "determined"},
+    {"speaker": "Nenek", "text": "Jaga bahasa, jaga keluarga, jaga hati. Rahayu.", "emotion": "ending"}
   ],
   "epilog": [
-    {
-      "speaker": "",
-      "text": "Beberapa tahun kemudian.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Agus dan Ayu menikah dalam upacara keluarga Bali yang hangat.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Nek, matur suksma. Karena Nenek, Agus tidak hanya belajar bahasa. Agus belajar pulang.",
-      "emotion": "happy"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Rahayu, Gus. Jaga Ayu, jaga keluarga, jaga bahasa.",
-      "emotion": "bless"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Kamu masih gugup?",
-      "emotion": "tease"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Sedikit.",
-      "emotion": "soft"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Bagus. Berarti kamu masih manusia.",
-      "emotion": "smile"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Kalau aku salah ucap nanti?",
-      "emotion": "joke"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Aku koreksi pelan-pelan. Seperti dulu.",
-      "emotion": "warm"
-    }
-  ]
+    {"speaker": "", "text": "Beberapa tahun kemudian.", "emotion": "narrate"},
+    {"speaker": "", "text": "Agus berdiri di pura yang sama. Kali ini mengenakan pakaian adat Bali.", "emotion": "narrate"},
+    {"speaker": "Nenek", "text": "Hari ini kamu menikah, Gus. Ayah dan ibumu pasti bangga.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Dulu saya datang sebagai orang asing. Sekarang ini rumah.", "emotion": "soft"},
+    {"speaker": "Ayu", "text": "Kamu tidak pernah jadi orang asing. Cuma butuh waktu untuk ingat.", "emotion": "smile"},
+    {"speaker": "Agus", "text": "Buku Ayah. Halaman terakhir: Rahayu. Saya sudah pulang.", "emotion": "ending"},
+    {"speaker": "", "text": "Agus belajar bahwa bahasa bukan sekadar kata.", "emotion": "narrate"},
+    {"speaker": "", "text": "Bahasa adalah cara mengenal diri sendiri.", "emotion": "narrate"},
+    {"speaker": "", "text": "Terima kasih sudah menemani perjalanan Agus. Rahayu.", "emotion": "narrate"}
+  ],
+  "puzzleData": {
+    "scrambleAnswer": "rahayu",
+    "scrambleHint": "Selamat dan sejahtera"
+  }
 }

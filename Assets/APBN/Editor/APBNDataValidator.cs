@@ -11,44 +11,84 @@ namespace APBN.EditorTools
         public static void ValidateChapterData()
         {
             var issues = new List<string>();
-            var files = Directory.GetFiles("Assets/APBN/Data", "chapter_??.json");
+            var files = Directory.GetFiles("Assets/APBN/Data", "chapter_*.json");
             System.Array.Sort(files);
 
-            if (files.Length != GameProgress.TotalChapters)
-                issues.Add($"Expected {GameProgress.TotalChapters} chapter_??.json files, found {files.Length}.");
+            if (files.Length < 12)
+                issues.Add($"Expected at least 12 chapter files, found {files.Length}.");
 
-            for (int i = 0; i < files.Length; i++)
+            var seenIds = new HashSet<int>();
+
+            foreach (var path in files)
             {
-                var path = files[i];
                 var json = File.ReadAllText(path);
                 var chapter = JsonUtility.FromJson<ChapterJsonData>(json);
-                var expectedId = i + 1;
+                if (chapter == null) { issues.Add($"{path}: JSON parse returned null."); continue; }
 
-                if (chapter == null)
-                {
-                    issues.Add($"{path}: JSON parse returned null.");
-                    continue;
-                }
+                var cid = chapter.chapterId;
 
-                if (chapter.chapterId != expectedId)
-                    issues.Add($"{path}: chapterId {chapter.chapterId} != expected {expectedId}.");
+                if (cid < 0 || cid > 12) issues.Add($"{path}: chapterId {cid} out of range 0-12.");
+                if (!seenIds.Add(cid)) issues.Add($"{path}: duplicate chapterId {cid}.");
                 if (string.IsNullOrWhiteSpace(chapter.title)) issues.Add($"{path}: empty title.");
                 if (string.IsNullOrWhiteSpace(chapter.location)) issues.Add($"{path}: empty location.");
                 if (chapter.introDialog == null || chapter.introDialog.Length == 0) issues.Add($"{path}: introDialog empty.");
                 else CheckDialogAssets(path, chapter.introDialog, issues);
-                if (chapter.puzzleItems == null || chapter.puzzleItems.Length < 2) issues.Add($"{path}: puzzleItems needs at least 2 items.");
                 if (chapter.vocab == null || chapter.vocab.Length == 0) issues.Add($"{path}: vocab empty.");
+
                 CheckLocationBackground(path, chapter.location, issues);
-                CheckDuplicate(path, "puzzleItems", chapter.puzzleItems, issues);
                 CheckDuplicate(path, "vocab", chapter.vocab, issues);
                 if (chapter.prolog != null) CheckDialogAssets(path, chapter.prolog, issues);
                 if (chapter.epilog != null) CheckDialogAssets(path, chapter.epilog, issues);
+                ValidatePuzzleData(path, chapter, issues);
             }
 
             if (issues.Count == 0)
                 Debug.Log($"APBN chapter data OK. Checked {files.Length} chapters.");
             else
                 Debug.LogError("APBN chapter data issues:\n" + string.Join("\n", issues));
+        }
+
+        private static void ValidatePuzzleData(string path, ChapterJsonData chapter, List<string> issues)
+        {
+            var pt = chapter.puzzleType;
+            var pd = chapter.puzzleData;
+
+            switch (pt)
+            {
+                case "fill":
+                    if (string.IsNullOrWhiteSpace(pd.fillText)) issues.Add($"{path}: puzzleData.fillText empty.");
+                    if (string.IsNullOrWhiteSpace(pd.fillAnswer)) issues.Add($"{path}: puzzleData.fillAnswer empty.");
+                    break;
+                case "pick":
+                    if (string.IsNullOrWhiteSpace(pd.pickQuestion)) issues.Add($"{path}: puzzleData.pickQuestion empty.");
+                    if (pd.pickOptions == null || pd.pickOptions.Length < 3) issues.Add($"{path}: puzzleData.pickOptions needs >= 3.");
+                    if (pd.pickCorrect < 0 || pd.pickCorrect >= (pd.pickOptions?.Length ?? 0)) issues.Add($"{path}: pickCorrect out of range.");
+                    break;
+                case "pairs":
+                    if (pd.matchLeft == null || pd.matchLeft.Length < 2) issues.Add($"{path}: puzzleData.matchLeft needs >= 2.");
+                    if (pd.matchRight == null || pd.matchRight.Length < 2) issues.Add($"{path}: puzzleData.matchRight needs >= 2.");
+                    if (pd.matchLeft?.Length != pd.matchRight?.Length) issues.Add($"{path}: matchLeft/matchRight length mismatch.");
+                    break;
+                case "dialog":
+                    if (string.IsNullOrWhiteSpace(pd.dialogueLine)) issues.Add($"{path}: puzzleData.dialogueLine empty.");
+                    if (pd.dialogueOptions == null || pd.dialogueOptions.Length < 2) issues.Add($"{path}: puzzleData.dialogueOptions needs >= 2.");
+                    if (pd.dialogueCorrect < 0 || pd.dialogueCorrect >= (pd.dialogueOptions?.Length ?? 0)) issues.Add($"{path}: dialogueCorrect out of range.");
+                    break;
+                case "scramble":
+                    if (string.IsNullOrWhiteSpace(pd.scrambleAnswer)) issues.Add($"{path}: puzzleData.scrambleAnswer empty.");
+                    if (pd.scrambleAnswer?.Length < 2) issues.Add($"{path}: scrambleAnswer too short.");
+                    break;
+                case "order":
+                case "choice":
+                case "match":
+                    // Legacy drag-drop types
+                    if (chapter.puzzleItems == null || chapter.puzzleItems.Length < 2)
+                        issues.Add($"{path}: legacy puzzleItems needs >= 2.");
+                    break;
+                default:
+                    issues.Add($"{path}: unknown puzzleType '{pt}'.");
+                    break;
+            }
         }
 
         private static void CheckLocationBackground(string path, string location, List<string> issues)
@@ -58,15 +98,14 @@ namespace APBN.EditorTools
                 "rumah lama Agus" => "rumah_lama_agus",
                 "depan rumah Nenek" => "depan_rumah_nenek",
                 "kamar lama ayah" => "kamar_lama_ayah",
-                "paon/dapur" => "paon_dapur",
-                "natah rumah" => "natah_rumah",
+                "halaman rumah" => "halaman_rumah",
+                "pura desa" => "pura_desa",
                 "pasar desa" => "pasar_desa",
-                "bale banjar" => "bale_banjar",
-                "natah sore hari" => "natah_sore_hari",
-                "area banten" => "area_banten",
-                "rumah tetangga" => "rumah_tetangga",
-                "teras rumah" => "teras_rumah",
-                "rumah Nenek + epilog" => "rumah_nenek_epilog",
+                "banjar" => "banjar",
+                "natah" => "natah",
+                "sungai" => "sungai",
+                "dapur" => "dapur",
+                "natah malam" => "natah_malam",
                 _ => string.Empty
             };
 
@@ -77,7 +116,8 @@ namespace APBN.EditorTools
             }
 
             var assetPath = $"Assets/Resources/APBN/Backgrounds/bg_{slug}.png";
-            if (!File.Exists(assetPath)) issues.Add($"{path}: missing background {assetPath}.");
+            if (!File.Exists(assetPath))
+                issues.Add($"{path}: missing background {assetPath}.");
         }
 
         private static void CheckDialogAssets(string path, DialogLine[] lines, List<string> issues)
@@ -86,7 +126,8 @@ namespace APBN.EditorTools
             {
                 if (line == null || string.IsNullOrWhiteSpace(line.speaker)) continue;
                 var assetPath = $"Assets/Resources/APBN/Characters/char_{line.speaker.ToLowerInvariant()}.png";
-                if (!File.Exists(assetPath)) issues.Add($"{path}: missing portrait {assetPath}.");
+                if (!File.Exists(assetPath))
+                    issues.Add($"{path}: missing portrait {assetPath}.");
             }
         }
 
