@@ -55,11 +55,16 @@ namespace APBN
 
         private int ResumeChapter()
         {
-            // Prefer the last chapter the player opened; otherwise the first unfinished one.
-            int last = PlayerPrefs.GetInt("apbn_selected_chapter", 0);
-            if (last >= 1 && last <= GameProgress.TotalChapters) return last;
-            int next = GameProgress.CompletedCount() + 1;
-            return Mathf.Clamp(next, 1, GameProgress.TotalChapters);
+            int selected = PlayerPrefs.GetInt("apbn_selected_chapter", 0);
+            if (selected >= 1 && selected <= GameProgress.TotalChapters && !GameProgress.IsComplete(selected))
+                return selected;
+
+            for (int chapterId = 1; chapterId <= GameProgress.TotalChapters; chapterId++)
+            {
+                if (!GameProgress.IsComplete(chapterId)) return chapterId;
+            }
+
+            return Mathf.Clamp(selected, 1, GameProgress.TotalChapters);
         }
 
         private bool HasProgress()
