@@ -202,6 +202,13 @@ namespace APBN
             Clear(puzzleArea);
             Clear(itemTray);
             var items = chapter.puzzleItems;
+
+            // Slots stay in narrative order; tray items get a shuffled layout so the
+            // puzzle can't be solved by dragging tray[i] -> slot[i] top to bottom.
+            var trayOrder = new int[items.Length];
+            for (int i = 0; i < items.Length; i++) trayOrder[i] = i;
+            Shuffle(trayOrder);
+
             for (int i = 0; i < items.Length; i++)
             {
                 var slot = CreateBox("Slot_" + items[i], puzzleArea, BaliPalette.SlotColor, GridPos(i, items.Length), new Vector2(300, 120), "?");
@@ -210,12 +217,25 @@ namespace APBN
                 drop.Init(this, items[i]);
                 var hint = slot.AddComponent<SlotHint>();
                 hint.hintText = items[i];
+            }
 
-                var item = CreateBox("Item_" + items[i], itemTray, BaliPalette.ItemColor(i), TrayPos(i, items.Length), new Vector2(260, 90), items[i]);
+            for (int pos = 0; pos < trayOrder.Length; pos++)
+            {
+                int idx = trayOrder[pos];
+                var item = CreateBox("Item_" + items[idx], itemTray, BaliPalette.ItemColor(idx), TrayPos(pos, items.Length), new Vector2(260, 90), items[idx]);
                 item.AddComponent<CanvasGroup>();
                 var drag = item.AddComponent<DraggableItem>();
-                drag.itemId = items[i];
-                StartCoroutine(AnimateItemIn(item, i * 0.06f));
+                drag.itemId = items[idx];
+                StartCoroutine(AnimateItemIn(item, pos * 0.06f));
+            }
+        }
+
+        private static void Shuffle(int[] array)
+        {
+            for (int i = array.Length - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                (array[i], array[j]) = (array[j], array[i]);
             }
         }
 
