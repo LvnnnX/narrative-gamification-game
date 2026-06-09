@@ -16,11 +16,8 @@ namespace APBN
         public static readonly Color RiceGreen = new(0.62f, 0.78f, 0.38f);     // #9EC761
         public static readonly Color Stone = new(0.55f, 0.52f, 0.45f);         // #8C8573
 
-        public static Color ItemColor(int i) => (i % 6) switch
-        {
-            0 => AmberGold, 1 => Terracotta, 2 => DeepGreen,
-            3 => OceanBlue, 4 => BrickRed, _ => Stone
-        };
+        private static readonly Color[] ItemColors = { AmberGold, Terracotta, DeepGreen, OceanBlue, BrickRed, Stone };
+        public static Color ItemColor(int i) => ItemColors[Mathf.Abs(i) % ItemColors.Length];
 
         public static Color SlotColor => new(0.45f, 0.62f, 0.48f, 0.65f);
 
