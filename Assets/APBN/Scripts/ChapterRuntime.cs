@@ -270,6 +270,103 @@ namespace APBN
 
         private void BuildPuzzle()
         {
+            // Legacy drag-drop types get the old behavior
+            switch (chapter.puzzleType)
+            {
+                case "fill":
+                    FillPuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
+                case "pick":
+                    PickPuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
+                case "pairs":
+                    PairsPuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
+                case "dialog":
+                    DialogPuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
+                case "scramble":
+                    ScramblePuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
+                default:
+                    BuildDragPuzzle();
+                    break;
+            }
+        }
+
+        // ---- Public API for puzzle modules ----
+        public void ClearPuzzleArea() => Clear(puzzleArea);
+        public void ClearTray() => Clear(itemTray);
+
+        public void ShowFeedback(string message, Color flash)
+        {
+            if (feedbackText == null) return;
+            if (!feedbackBaseCaptured)
+            {
+                feedbackBaseColor = feedbackText.color;
+                feedbackBaseCaptured = true;
+            }
+            feedbackText.text = message;
+            if (feedbackRoutine != null) StopCoroutine(feedbackRoutine);
+            feedbackRoutine = StartCoroutine(FlashFeedback(flash));
+        }
+
+        public void SetInteractable(GameObject root, bool enabled)
+        {
+            foreach (var btn in root.GetComponentsInChildren<Button>(true))
+                btn.interactable = enabled;
+        }
+
+        public IEnumerator CompleteChapterDelayed(float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            CompleteChapter();
+        }
+
+        public GameObject Panel(string n, Transform p, Color c, Vector2 pos, Vector2 size)
+        {
+            var go = new GameObject(n, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.transform.SetParent(p, false);
+            var rt = (RectTransform)go.transform;
+            rt.sizeDelta = size; rt.anchoredPosition = pos;
+            go.GetComponent<Image>().color = c;
+            return go;
+        }
+
+        public GameObject Box(string n, Transform p, Color c, Vector2 pos, Vector2 size, string text)
+        {
+            return CreateBox(n, p, c, pos, size, text);
+        }
+
+        public GameObject Button(string n, Transform p, string text, Vector2 pos, Vector2 size)
+        {
+            // Shadow
+            var shadow = new GameObject(n + "_Shadow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            shadow.transform.SetParent(p, false);
+            var shadowRt = (RectTransform)shadow.transform;
+            shadowRt.sizeDelta = size;
+            shadowRt.anchoredPosition = pos + new Vector2(0, -6);
+            shadow.GetComponent<Image>().color = new Color(0.05f, 0.03f, 0.02f, 0.35f);
+
+            var go = new GameObject(n, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            go.transform.SetParent(p, false);
+            var rt = (RectTransform)go.transform;
+            rt.sizeDelta = size; rt.anchoredPosition = pos;
+            go.GetComponent<Image>().color = new Color(1f, 0.78f, 0.28f);
+            var label = AddLabel(go.transform, text, 28, Vector2.zero, size);
+            label.fontStyle = FontStyles.Bold;
+            label.color = new Color(0.16f, 0.09f, 0.03f);
+            return go;
+        }
+
+        public TMP_Text Label(Transform p, string text, int s, Vector2 pos, Vector2 wh)
+        {
+            return AddLabel(p, text, s, pos, wh);
+        }
+
+        // ---- Legacy drag puzzle (order/choice/match) ----
+        private void BuildDragPuzzle()
+        {
             Clear(puzzleArea);
             Clear(itemTray);
             var items = chapter.puzzleItems;
@@ -335,19 +432,6 @@ namespace APBN
         private Coroutine feedbackRoutine;
         private Color feedbackBaseColor;
         private bool feedbackBaseCaptured;
-
-        private void ShowFeedback(string message, Color flash)
-        {
-            if (feedbackText == null) return;
-            if (!feedbackBaseCaptured)
-            {
-                feedbackBaseColor = feedbackText.color;
-                feedbackBaseCaptured = true;
-            }
-            feedbackText.text = message;
-            if (feedbackRoutine != null) StopCoroutine(feedbackRoutine);
-            feedbackRoutine = StartCoroutine(FlashFeedback(flash));
-        }
 
         private IEnumerator FlashFeedback(Color flash)
         {
