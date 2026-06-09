@@ -12,8 +12,8 @@ namespace APBN.EditorTools
         public static void ValidateSceneWiring()
         {
             var issues = new List<string>();
-            var menu = Object.FindObjectOfType<MainMenuController>(true);
-            var runtime = Object.FindObjectOfType<ChapterRuntime>(true);
+            var menu = Object.FindFirstObjectByType<MainMenuController>(FindObjectsInactive.Include);
+            var runtime = Object.FindFirstObjectByType<ChapterRuntime>(FindObjectsInactive.Include);
 
             if (menu == null && runtime == null)
                 issues.Add("No MainMenuController or ChapterRuntime found in open scene.");
@@ -82,7 +82,7 @@ namespace APBN.EditorTools
 
         private static GameObject FindSceneGameObject(string name)
         {
-            foreach (var t in Object.FindObjectsOfType<Transform>(true))
+            foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (t.name == name) return t.gameObject;
             }
