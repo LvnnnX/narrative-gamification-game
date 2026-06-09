@@ -30,17 +30,15 @@ namespace APBN
             // Input field
             var inputGo = rt.Box("AnswerInput", card.transform, Color.white, new Vector2(0, -80), new Vector2(500, 80), "");
             var input = inputGo.AddComponent<TMP_InputField>();
-            input.textComponent = inputGo.GetComponentInChildren<TMP_Text>();
-            if (input.textComponent != null)
-            {
-                input.textComponent.fontSize = 32;
-                input.textComponent.alignment = TextAlignmentOptions.Center;
-            }
-            var placeholder = inputGo.AddComponent<TextMeshProUGUI>();
-            placeholder.fontSize = 28;
+
+            var answerText = rt.Label(inputGo.transform, "", 32, Vector2.zero, new Vector2(460, 70));
+            answerText.alignment = TextAlignmentOptions.Center;
+            answerText.color = Color.black;
+            input.textComponent = answerText;
+
+            var placeholder = rt.Label(inputGo.transform, "ketik jawaban...", 28, Vector2.zero, new Vector2(460, 70));
             placeholder.color = new Color(0.5f, 0.5f, 0.5f);
             placeholder.alignment = TextAlignmentOptions.Center;
-            placeholder.text = "ketik jawaban...";
             input.placeholder = placeholder;
 
             // Hint
