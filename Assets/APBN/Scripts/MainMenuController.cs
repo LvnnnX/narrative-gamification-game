@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -29,6 +30,7 @@ namespace APBN
         [SerializeField] private TMP_Text resetButtonLabel;
 
         private bool resetArmed;
+        private Coroutine resetFeedbackRoutine;
 
         private const string MuteKey = "apbn_sfx_muted";
         private const string VolumeKey = "apbn_sfx_volume";
@@ -139,6 +141,11 @@ namespace APBN
         public void OpenSettings()
         {
             resetArmed = false;
+            if (resetFeedbackRoutine != null)
+            {
+                StopCoroutine(resetFeedbackRoutine);
+                resetFeedbackRoutine = null;
+            }
             UpdateResetButtonLabel();
             RefreshProgressText();
             RefreshSfxControls();
@@ -181,7 +188,13 @@ namespace APBN
         public void CloseSettings()
         {
             resetArmed = false;
+            if (resetFeedbackRoutine != null)
+            {
+                StopCoroutine(resetFeedbackRoutine);
+                resetFeedbackRoutine = null;
+            }
             UpdateResetButtonLabel();
+            RefreshProgressText();
             if (settingsPanel != null) settingsPanel.SetActive(false);
         }
 
@@ -197,14 +210,28 @@ namespace APBN
             GameProgress.ResetAll();
             resetArmed = false;
             UpdateResetButtonLabel();
-            RefreshProgressText();
             RefreshContinueState();
+            ShowResetFeedback();
         }
 
         private void UpdateResetButtonLabel()
         {
             if (resetButtonLabel != null)
                 resetButtonLabel.text = resetArmed ? "Tap Again to Reset" : "Reset Progress";
+        }
+
+        private void ShowResetFeedback()
+        {
+            if (resetFeedbackRoutine != null) StopCoroutine(resetFeedbackRoutine);
+            resetFeedbackRoutine = StartCoroutine(ResetFeedback());
+        }
+
+        private IEnumerator ResetFeedback()
+        {
+            if (progressText != null) progressText.text = "Progress reset.";
+            yield return new WaitForSeconds(1.2f);
+            RefreshProgressText();
+            resetFeedbackRoutine = null;
         }
 
         private void RefreshProgressText()
