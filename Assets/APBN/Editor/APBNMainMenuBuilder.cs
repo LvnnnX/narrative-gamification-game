@@ -60,6 +60,10 @@ namespace APBN.EditorTools
             UnityEventTools.AddPersistentListener(buku.GetComponent<Button>().onClick, controller.OpenBukuKosakata);
             y -= gap;
 
+            var chapters = Button("ChaptersButton", canvasGo.transform, "Chapters", new Vector2(0, y), btnSize);
+            UnityEventTools.AddPersistentListener(chapters.GetComponent<Button>().onClick, controller.OpenChapterGrid);
+            y -= gap;
+
             var settings = Button("SettingsButton", canvasGo.transform, "Settings", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(settings.GetComponent<Button>().onClick, controller.OpenSettings);
             y -= gap;
@@ -77,6 +81,41 @@ namespace APBN.EditorTools
             so.FindProperty("bukuKosakataPanel").objectReferenceValue = bukuPanel;
             so.FindProperty("vocabText").objectReferenceValue = vocabText;
             WireChapterJson(so.FindProperty("chapterJsonFiles"));
+
+            // ---- Chapter Grid overlay ----
+            var chapterGridPanel = Panel("ChapterGridPanel", canvasGo.transform, PanelBg, Vector2.zero, new Vector2(1080, 1920));
+            Label(chapterGridPanel.transform, "Pilih Chapter", 52, new Vector2(0, 760), new Vector2(900, 90)).color = new Color(1f, 0.86f, 0.38f);
+            var gridViewport = Panel("ChapterViewport", chapterGridPanel.transform, new Color(0.96f, 0.92f, 0.82f, 0.92f), new Vector2(0, -30), new Vector2(960, 1400));
+            var mask = gridViewport.AddComponent<Mask>();
+            mask.showMaskGraphic = true;
+            var gridContent = new GameObject("GridContent", typeof(RectTransform), typeof(GridLayoutGroup));
+            gridContent.transform.SetParent(gridViewport.transform, false);
+            var gcRt = (RectTransform)gridContent.transform;
+            gcRt.anchoredPosition = new Vector2(0, -30);
+            gcRt.sizeDelta = new Vector2(920, 3800);
+            var grid = gridContent.GetComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(280, 180);
+            grid.spacing = new Vector2(20, 20);
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 3;
+            grid.childAlignment = TextAnchor.UpperCenter;
+
+            // Chapter button prefab
+            var chapterBtnPrefab = new GameObject("ChapterButtonPrefab", typeof(RectTransform), typeof(Image), typeof(Button));
+            var cbpRt = (RectTransform)chapterBtnPrefab.transform;
+            cbpRt.sizeDelta = new Vector2(280, 180);
+            chapterBtnPrefab.GetComponent<Image>().color = new Color(0.96f, 0.92f, 0.82f);
+            var cbpLabel = Label(chapterBtnPrefab.transform, "Ch 01", 26, Vector2.zero, new Vector2(260, 160));
+            cbpLabel.alignment = TextAlignmentOptions.Center;
+            cbpLabel.color = new Color(0.12f, 0.08f, 0.04f);
+            chapterBtnPrefab.transform.SetParent(gridContent.transform, false);
+            chapterBtnPrefab.SetActive(false);
+
+            var closeGrid = Button("CloseChapterGridButton", chapterGridPanel.transform, "Tutup", new Vector2(0, -830), new Vector2(360, 100));
+            UnityEventTools.AddPersistentListener(closeGrid.GetComponent<Button>().onClick, controller.CloseChapterGrid);
+            so.FindProperty("chapterGridPanel").objectReferenceValue = chapterGridPanel;
+            so.FindProperty("chapterGridContainer").objectReferenceValue = gridContent;
+            so.FindProperty("chapterButtonPrefab").objectReferenceValue = chapterBtnPrefab;
 
             // ---- Settings overlay ----
             var settingsPanel = Panel("SettingsPanel", canvasGo.transform, PanelBg, Vector2.zero, new Vector2(1080, 1920));

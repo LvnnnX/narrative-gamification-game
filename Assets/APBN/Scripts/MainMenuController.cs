@@ -16,6 +16,11 @@ namespace APBN
         [SerializeField] private TMP_Text continueLabel;
         [SerializeField] private TMP_Text progressSummaryLabel;
 
+        [Header("Chapter Replay")]
+        [SerializeField] private GameObject chapterGridPanel;
+        [SerializeField] private Transform chapterGridContainer;
+        [SerializeField] private GameObject chapterButtonPrefab;
+
         [Header("Buku Kosakata")]
         [SerializeField] private GameObject bukuKosakataPanel;
         [SerializeField] private TMP_Text vocabText;
@@ -119,11 +124,60 @@ namespace APBN
             if (bukuKosakataPanel != null) bukuKosakataPanel.SetActive(false);
         }
 
+        // ---- Chapter Replay ----
+        public void OpenChapterGrid()
+        {
+            if (chapterGridPanel == null || chapterGridContainer == null) return;
+            foreach (Transform child in chapterGridContainer) Destroy(child.gameObject);
+
+            for (int i = 0; i < chapterJsonFiles.Length; i++)
+            {
+                var asset = chapterJsonFiles[i];
+                if (asset == null) continue;
+                ChapterJsonData data;
+                try { data = JsonUtility.FromJson<ChapterJsonData>(asset.text); }
+                catch { continue; }
+                if (data == null || data.chapterId == 0) continue; // skip tutorial
+                int cid = data.chapterId;
+                bool done = GameProgress.IsComplete(cid);
+
+                var btnGo = Instantiate(chapterButtonPrefab, chapterGridContainer);
+                var btn = btnGo.GetComponent<Button>();
+                var label = btnGo.GetComponentInChildren<TMP_Text>();
+                if (label != null)
+                {
+                    label.text = $"Ch {cid:00} {(done ? "✓" : "○")}\n{data.title}";
+                    label.color = done ? new Color(0.32f, 0.72f, 0.42f) : new Color(0.12f, 0.08f, 0.04f);
+                }
+                if (btn != null)
+                {
+                    btn.interactable = done;
+                    int chapterId = cid;
+                    btn.onClick.AddListener(() => ReplayChapter(chapterId));
+                }
+            }
+            chapterGridPanel.SetActive(true);
+        }
+
+        public void CloseChapterGrid()
+        {
+            if (chapterGridPanel != null) chapterGridPanel.SetActive(false);
+        }
+
+        public void ReplayChapter(int chapterId)
+        {
+            GameProgress.SelectChapter(chapterId);
+            SceneManager.LoadScene(chapterSceneName);
+        }
+
         private string BuildVocabText()
         {
             if (chapterJsonFiles == null || chapterJsonFiles.Length == 0)
                 return "Kosakata belum tersedia.";
             var sb = new StringBuilder();
+            int totalWords = 0;
+            int learnedWords = 0;
+
             foreach (var asset in chapterJsonFiles)
             {
                 if (asset == null) continue;
@@ -131,14 +185,23 @@ namespace APBN
                 try { data = JsonUtility.FromJson<ChapterJsonData>(asset.text); }
                 catch { continue; }
                 if (data == null || data.vocab == null || data.vocab.Length == 0) continue;
-                sb.Append("<b>Chapter ").Append(data.chapterId).Append(" - ").Append(data.title).Append("</b>\n");
+                if (data.chapterId == 0) continue;
+
+                bool done = GameProgress.IsComplete(data.chapterId);
+                totalWords += data.vocab.Length;
+                if (done) learnedWords += data.vocab.Length;
+
+                sb.Append("<b>Chapter ").Append(data.chapterId).Append(" - ").Append(data.title);
+                sb.Append(done ? " ✓</b>\n" : "</b>\n");
                 foreach (var word in data.vocab)
                 {
                     if (!string.IsNullOrWhiteSpace(word)) sb.Append("- ").Append(word).Append('\n');
                 }
                 sb.Append('\n');
             }
-            return sb.Length > 0 ? sb.ToString().TrimEnd() : "Kosakata belum tersedia.";
+
+            var summary = $"<b>Total: {learnedWords}/{totalWords} kata dipelajari</b>\n\n";
+            return summary + (sb.Length > 0 ? sb.ToString().TrimEnd() : "Kosakata belum tersedia.");
         }
 
         // ---- Settings ----
