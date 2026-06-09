@@ -308,6 +308,9 @@ namespace APBN
             { "Paman", new Color(0.55f, 0.55f, 0.55f) },
             { "Warga", new Color(0.45f, 0.7f, 0.55f) },
             { "Pedagang", new Color(0.8f, 0.65f, 0.35f) },
+            { "Ayah (VO)", new Color(0.35f, 0.35f, 0.55f) },
+            { "Anak", new Color(0.7f, 0.85f, 0.7f) },
+            { "Pak Made", new Color(0.6f, 0.5f, 0.4f) },
         };
 
         private static Color CharacterColor(string name) =>
