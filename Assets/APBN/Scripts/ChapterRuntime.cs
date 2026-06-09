@@ -38,6 +38,7 @@ namespace APBN
 
         private void Start()
         {
+            ButtonFeel.AttachToAll(transform.root);
             chapterIndex = Mathf.Clamp(PlayerPrefs.GetInt("apbn_selected_chapter", 1), 1, chapterJsonFiles.Length) - 1;
             LoadChapter(chapterIndex);
         }
