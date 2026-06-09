@@ -18,7 +18,15 @@ namespace APBN.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var canvasGo = NewCanvas();
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
-            new GameObject("SfxBus", typeof(AudioSource), typeof(SfxBus));
+            var sfxGo = new GameObject("SfxBus", typeof(AudioSource), typeof(SfxBus));
+            var sfx = sfxGo.GetComponent<SfxBus>();
+            var sfxSo = new SerializedObject(sfx);
+            sfxSo.FindProperty("source").objectReferenceValue = sfxGo.GetComponent<AudioSource>();
+            sfxSo.FindProperty("click").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/click.wav");
+            sfxSo.FindProperty("correct").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/correct.wav");
+            sfxSo.FindProperty("wrong").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/wrong.wav");
+            sfxSo.FindProperty("complete").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/complete.wav");
+            sfxSo.ApplyModifiedProperties();
 
             Panel("BG", canvasGo.transform, new Color(0.56f, 0.82f, 0.68f), Vector2.zero, new Vector2(1080, 1920));
             var bg = canvasGo.transform.GetChild(canvasGo.transform.childCount - 1).GetComponent<Image>();

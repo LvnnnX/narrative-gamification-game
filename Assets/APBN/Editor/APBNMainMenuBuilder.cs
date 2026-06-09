@@ -77,12 +77,12 @@ namespace APBN.EditorTools
             sfxLabel.color = PanelCard;
             sfxLabel.alignment = TextAlignmentOptions.Left;
             var sfxToggle = BuildToggle(settingsPanel.transform, "SfxToggle", new Vector2(260, 380));
-            UnityEventTools.AddBoolPersistentListener(sfxToggle.onValueChanged, controller.OnSfxToggleChanged, true);
+            UnityEventTools.AddPersistentListener(sfxToggle.onValueChanged, controller.OnSfxToggleChanged);
 
             // Volume slider
             Label(settingsPanel.transform, "Volume", 36, new Vector2(-150, 240), new Vector2(360, 70)).color = PanelCard;
             var volSlider = BuildSlider(settingsPanel.transform, "VolumeSlider", new Vector2(200, 240));
-            UnityEventTools.AddFloatPersistentListener(volSlider.onValueChanged, controller.OnVolumeChanged, 1f);
+            UnityEventTools.AddPersistentListener(volSlider.onValueChanged, controller.OnVolumeChanged);
 
             var resetBtn = Button("ResetButton", settingsPanel.transform, "Reset Progress", new Vector2(0, 60), new Vector2(420, 100));
             UnityEventTools.AddPersistentListener(resetBtn.GetComponent<Button>().onClick, controller.ResetProgress);
