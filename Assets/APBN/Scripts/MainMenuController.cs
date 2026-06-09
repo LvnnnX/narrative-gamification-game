@@ -22,6 +22,12 @@ namespace APBN
         [Header("Settings")]
         [SerializeField] private GameObject settingsPanel;
         [SerializeField] private TMP_Text progressText;
+        [SerializeField] private Toggle sfxToggle;
+        [SerializeField] private TMP_Text sfxToggleLabel;
+        [SerializeField] private Slider volumeSlider;
+
+        private const string MuteKey = "apbn_sfx_muted";
+        private const string VolumeKey = "apbn_sfx_volume";
 
         private void Start()
         {
@@ -110,7 +116,41 @@ namespace APBN
         public void OpenSettings()
         {
             RefreshProgressText();
+            RefreshSfxControls();
             if (settingsPanel != null) settingsPanel.SetActive(true);
+        }
+
+        private void RefreshSfxControls()
+        {
+            bool muted = PlayerPrefs.GetInt(MuteKey, 0) == 1;
+            float vol = PlayerPrefs.GetFloat(VolumeKey, 1f);
+            // set without firing onValueChanged so we don't write back redundantly
+            if (sfxToggle != null) sfxToggle.SetIsOnWithoutNotify(!muted);
+            if (volumeSlider != null) volumeSlider.SetValueWithoutNotify(vol);
+            UpdateSfxLabel(!muted);
+        }
+
+        // Toggle is "SFX On" -> isOn == true means NOT muted
+        public void OnSfxToggleChanged(bool sfxOn)
+        {
+            PlayerPrefs.SetInt(MuteKey, sfxOn ? 0 : 1);
+            PlayerPrefs.Save();
+            if (SfxBus.Instance != null) SfxBus.Instance.SetMuted(!sfxOn);
+            UpdateSfxLabel(sfxOn);
+            if (sfxOn) SfxBus.Instance?.Click();
+        }
+
+        public void OnVolumeChanged(float value)
+        {
+            float v = Mathf.Clamp01(value);
+            PlayerPrefs.SetFloat(VolumeKey, v);
+            PlayerPrefs.Save();
+            if (SfxBus.Instance != null) SfxBus.Instance.SetVolume(v);
+        }
+
+        private void UpdateSfxLabel(bool sfxOn)
+        {
+            if (sfxToggleLabel != null) sfxToggleLabel.text = sfxOn ? "SFX: On" : "SFX: Off";
         }
 
         public void CloseSettings()

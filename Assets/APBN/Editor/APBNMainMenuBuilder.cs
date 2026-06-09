@@ -69,14 +69,30 @@ namespace APBN.EditorTools
             // ---- Settings overlay ----
             var settingsPanel = Panel("SettingsPanel", canvasGo.transform, PanelBg, Vector2.zero, new Vector2(1080, 1920));
             Label(settingsPanel.transform, "Settings", 52, new Vector2(0, 720), new Vector2(900, 90)).color = PanelCard;
-            var progress = Label(settingsPanel.transform, "Progress", 34, new Vector2(0, 540), new Vector2(900, 80));
+            var progress = Label(settingsPanel.transform, "Progress", 34, new Vector2(0, 560), new Vector2(900, 80));
             progress.color = PanelCard;
-            var resetBtn = Button("ResetButton", settingsPanel.transform, "Reset Progress", new Vector2(0, 360), new Vector2(420, 100));
+
+            // SFX on/off toggle (label + Toggle control)
+            var sfxLabel = Label(settingsPanel.transform, "SFX: On", 36, new Vector2(-150, 380), new Vector2(360, 70));
+            sfxLabel.color = PanelCard;
+            sfxLabel.alignment = TextAlignmentOptions.Left;
+            var sfxToggle = BuildToggle(settingsPanel.transform, "SfxToggle", new Vector2(260, 380));
+            UnityEventTools.AddBoolPersistentListener(sfxToggle.onValueChanged, controller.OnSfxToggleChanged, true);
+
+            // Volume slider
+            Label(settingsPanel.transform, "Volume", 36, new Vector2(-150, 240), new Vector2(360, 70)).color = PanelCard;
+            var volSlider = BuildSlider(settingsPanel.transform, "VolumeSlider", new Vector2(200, 240));
+            UnityEventTools.AddFloatPersistentListener(volSlider.onValueChanged, controller.OnVolumeChanged, 1f);
+
+            var resetBtn = Button("ResetButton", settingsPanel.transform, "Reset Progress", new Vector2(0, 60), new Vector2(420, 100));
             UnityEventTools.AddPersistentListener(resetBtn.GetComponent<Button>().onClick, controller.ResetProgress);
             var closeSettings = Button("CloseSettingsButton", settingsPanel.transform, "Tutup", new Vector2(0, -700), new Vector2(360, 100));
             UnityEventTools.AddPersistentListener(closeSettings.GetComponent<Button>().onClick, controller.CloseSettings);
             so.FindProperty("settingsPanel").objectReferenceValue = settingsPanel;
             so.FindProperty("progressText").objectReferenceValue = progress;
+            so.FindProperty("sfxToggle").objectReferenceValue = sfxToggle;
+            so.FindProperty("sfxToggleLabel").objectReferenceValue = sfxLabel;
+            so.FindProperty("volumeSlider").objectReferenceValue = volSlider;
 
             so.ApplyModifiedProperties();
 
@@ -125,5 +141,58 @@ namespace APBN.EditorTools
         static GameObject Panel(string n,Transform p,Color c,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;go.GetComponent<Image>().color=c;return go;}
         static TMP_Text Label(Transform p,string text,int size,Vector2 pos,Vector2 wh){var go=new GameObject("Label",typeof(RectTransform),typeof(CanvasRenderer),typeof(TextMeshProUGUI));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=wh;rt.anchoredPosition=pos;var tmp=go.GetComponent<TextMeshProUGUI>();tmp.text=text;tmp.fontSize=size;tmp.alignment=TextAlignmentOptions.Center;tmp.color=Color.black;return tmp;}
         static GameObject Button(string n,Transform p,string text,Vector2 pos,Vector2 size){var go=Panel(n,p,ButtonGold,pos,size);go.AddComponent<Button>();Label(go.transform,text,30,Vector2.zero,size);return go;}
+
+        static Toggle BuildToggle(Transform parent, string name, Vector2 pos)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Toggle));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.sizeDelta = new Vector2(90, 90);
+            rt.anchoredPosition = pos;
+
+            var bg = Panel("Background", go.transform, new Color(0.96f, 0.92f, 0.82f), Vector2.zero, new Vector2(90, 90));
+            var check = Panel("Checkmark", bg.transform, new Color(0.22f, 0.62f, 0.35f), Vector2.zero, new Vector2(64, 64));
+
+            var toggle = go.GetComponent<Toggle>();
+            toggle.targetGraphic = bg.GetComponent<Image>();
+            toggle.graphic = check.GetComponent<Image>();
+            toggle.isOn = true;
+            return toggle;
+        }
+
+        static Slider BuildSlider(Transform parent, string name, Vector2 pos)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Slider));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.sizeDelta = new Vector2(420, 60);
+            rt.anchoredPosition = pos;
+
+            var bg = Panel("Background", go.transform, new Color(0.3f, 0.24f, 0.16f), Vector2.zero, new Vector2(420, 24));
+            var fillArea = new GameObject("Fill Area", typeof(RectTransform));
+            fillArea.transform.SetParent(go.transform, false);
+            var faRt = (RectTransform)fillArea.transform;
+            faRt.anchorMin = new Vector2(0f, 0.5f); faRt.anchorMax = new Vector2(1f, 0.5f);
+            faRt.sizeDelta = new Vector2(-30, 24); faRt.anchoredPosition = Vector2.zero;
+            var fill = Panel("Fill", fillArea.transform, ButtonGold, Vector2.zero, new Vector2(20, 24));
+            var fillRt = (RectTransform)fill.transform;
+            fillRt.anchorMin = new Vector2(0f, 0f); fillRt.anchorMax = new Vector2(1f, 1f);
+            fillRt.sizeDelta = new Vector2(10, 0);
+
+            var handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
+            handleArea.transform.SetParent(go.transform, false);
+            var haRt = (RectTransform)handleArea.transform;
+            haRt.anchorMin = new Vector2(0f, 0f); haRt.anchorMax = new Vector2(1f, 1f);
+            haRt.sizeDelta = new Vector2(-30, 0); haRt.anchoredPosition = Vector2.zero;
+            var handle = Panel("Handle", handleArea.transform, new Color(0.98f, 0.96f, 0.9f), Vector2.zero, new Vector2(48, 48));
+
+            var slider = go.GetComponent<Slider>();
+            slider.fillRect = fillRt;
+            slider.handleRect = (RectTransform)handle.transform;
+            slider.targetGraphic = handle.GetComponent<Image>();
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f; slider.maxValue = 1f; slider.value = 1f;
+            return slider;
+        }
     }
 }
