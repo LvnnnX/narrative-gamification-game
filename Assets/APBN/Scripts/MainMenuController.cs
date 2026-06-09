@@ -106,8 +106,11 @@ namespace APBN
                 catch { continue; }
                 if (data == null || data.vocab == null || data.vocab.Length == 0) continue;
                 sb.Append("<b>Chapter ").Append(data.chapterId).Append(" - ").Append(data.title).Append("</b>\n");
-                sb.Append(string.Join("\n", data.vocab));
-                sb.Append("\n\n");
+                foreach (var word in data.vocab)
+                {
+                    if (!string.IsNullOrWhiteSpace(word)) sb.Append("- ").Append(word).Append('\n');
+                }
+                sb.Append('\n');
             }
             return sb.Length > 0 ? sb.ToString().TrimEnd() : "Kosakata belum tersedia.";
         }

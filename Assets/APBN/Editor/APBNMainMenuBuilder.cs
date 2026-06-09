@@ -111,10 +111,30 @@ namespace APBN.EditorTools
         {
             var panel = Panel(name, parent, PanelBg, Vector2.zero, new Vector2(1080, 1920));
             Label(panel.transform, title, 52, new Vector2(0, 800), new Vector2(900, 90)).color = PanelCard;
-            // simple long text block (no scroll rect to keep it dependency-free; sized generously)
-            contentText = Label(panel.transform, "", 30, new Vector2(0, 40), new Vector2(900, 1300));
+            var viewport = Panel("Viewport", panel.transform, new Color(0.96f, 0.92f, 0.82f, 0.92f), new Vector2(0, 20), new Vector2(900, 1320));
+            var mask = viewport.AddComponent<Mask>();
+            mask.showMaskGraphic = true;
+
+            var content = new GameObject("Content", typeof(RectTransform));
+            content.transform.SetParent(viewport.transform, false);
+            var contentRt = (RectTransform)content.transform;
+            contentRt.anchorMin = new Vector2(0, 1);
+            contentRt.anchorMax = new Vector2(1, 1);
+            contentRt.pivot = new Vector2(0.5f, 1);
+            contentRt.anchoredPosition = Vector2.zero;
+            contentRt.sizeDelta = new Vector2(-50, 4200);
+
+            contentText = Label(content.transform, "", 30, new Vector2(0, -20), new Vector2(820, 4160));
             contentText.alignment = TextAlignmentOptions.TopLeft;
-            contentText.color = PanelCard;
+            contentText.color = new Color(0.12f, 0.08f, 0.04f);
+
+            var scroll = panel.AddComponent<ScrollRect>();
+            scroll.viewport = (RectTransform)viewport.transform;
+            scroll.content = contentRt;
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+
             var close = Button("CloseButton", panel.transform, "Tutup", new Vector2(0, -780), new Vector2(360, 100));
             // closeMethod is wired by caller via reflection-free explicit switch
             if (closeMethod == "CloseBukuKosakata")
