@@ -214,7 +214,7 @@ namespace APBN
 
             for (int i = 0; i < items.Length; i++)
             {
-                var slot = CreateBox("Slot_" + items[i], puzzleArea, BaliPalette.SlotColor, GridPos(i, items.Length), new Vector2(300, 120), "?");
+                var slot = CreatePuzzleCard("Slot_" + items[i], puzzleArea, BaliPalette.SlotColor, GridPos(i, items.Length), new Vector2(320, 130), "?", true);
                 slot.AddComponent<SlotGlow>();
                 var drop = slot.AddComponent<RuntimeDropSlot>();
                 drop.Init(this, items[i]);
@@ -225,7 +225,7 @@ namespace APBN
             for (int pos = 0; pos < trayOrder.Length; pos++)
             {
                 int idx = trayOrder[pos];
-                var item = CreateBox("Item_" + items[idx], itemTray, BaliPalette.ItemColor(idx), TrayPos(pos, items.Length), new Vector2(260, 90), items[idx]);
+                var item = CreatePuzzleCard("Item_" + items[idx], itemTray, BaliPalette.ItemColor(idx), TrayPos(pos, items.Length), new Vector2(280, 96), items[idx], false);
                 item.AddComponent<CanvasGroup>();
                 var drag = item.AddComponent<DraggableItem>();
                 drag.itemId = items[idx];
@@ -379,6 +379,40 @@ namespace APBN
             rt.sizeDelta = size; rt.anchoredPosition = pos;
             go.GetComponent<Image>().color = color;
             AddLabel(go.transform, label, 28, Vector2.zero, size);
+            return go;
+        }
+
+        private GameObject CreatePuzzleCard(string name, Transform parent, Color color, Vector2 pos, Vector2 size, string label, bool slot)
+        {
+            var shadow = new GameObject(name + "_Shadow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            shadow.transform.SetParent(parent, false);
+            var shadowRt = (RectTransform)shadow.transform;
+            shadowRt.sizeDelta = size + new Vector2(10, 10);
+            shadowRt.anchoredPosition = pos + new Vector2(0, -7);
+            var shadowImg = shadow.GetComponent<Image>();
+            shadowImg.color = new Color(0f, 0f, 0f, 0.22f);
+            shadowImg.raycastTarget = false;
+
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            rt.sizeDelta = size; rt.anchoredPosition = pos;
+            var bg = go.GetComponent<Image>();
+            bg.color = color;
+
+            var accent = new GameObject("Accent", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            accent.transform.SetParent(go.transform, false);
+            var accentRt = (RectTransform)accent.transform;
+            accentRt.sizeDelta = new Vector2(size.x - 24f, 8f);
+            accentRt.anchoredPosition = new Vector2(0, size.y * 0.5f - 15f);
+            var accentImg = accent.GetComponent<Image>();
+            accentImg.color = slot ? new Color(1f, 0.92f, 0.58f, 0.85f) : new Color(1f, 1f, 1f, 0.55f);
+            accentImg.raycastTarget = false;
+
+            var text = AddLabel(go.transform, label, slot ? 34 : 26, Vector2.zero, size - new Vector2(18, 12));
+            text.fontStyle = slot ? FontStyles.Bold : FontStyles.Normal;
+            text.color = slot ? new Color(0.18f, 0.12f, 0.08f) : Color.black;
+            text.raycastTarget = false;
             return go;
         }
 
