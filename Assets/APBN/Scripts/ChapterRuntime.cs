@@ -308,6 +308,8 @@ namespace APBN
                 feedbackBaseCaptured = true;
             }
             feedbackText.text = message;
+            if (flash.r > flash.g) FeedbackPolish.Wrong(feedbackText);
+            else FeedbackPolish.Correct(feedbackText);
             if (feedbackRoutine != null) StopCoroutine(feedbackRoutine);
             feedbackRoutine = StartCoroutine(FlashFeedback(flash));
         }
