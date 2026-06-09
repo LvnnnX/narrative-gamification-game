@@ -72,23 +72,27 @@ namespace APBN.EditorTools
 
             // ---- Settings overlay ----
             var settingsPanel = Panel("SettingsPanel", canvasGo.transform, PanelBg, Vector2.zero, new Vector2(1080, 1920));
-            Label(settingsPanel.transform, "Settings", 52, new Vector2(0, 720), new Vector2(900, 90)).color = PanelCard;
-            var progress = Label(settingsPanel.transform, "Progress", 34, new Vector2(0, 560), new Vector2(900, 80));
-            progress.color = PanelCard;
+            Label(settingsPanel.transform, "Settings", 54, new Vector2(0, 760), new Vector2(900, 90)).color = new Color(1f, 0.86f, 0.38f);
+            var settingsCard = Panel("SettingsCard", settingsPanel.transform, new Color(0.96f, 0.92f, 0.82f, 0.96f), new Vector2(0, 130), new Vector2(860, 820));
+            Label(settingsCard.transform, "Audio & Progress", 34, new Vector2(0, 320), new Vector2(760, 70)).color = new Color(0.22f, 0.14f, 0.06f);
+            var progress = Label(settingsCard.transform, "Progress", 32, new Vector2(0, 230), new Vector2(760, 70));
+            progress.color = new Color(0.12f, 0.08f, 0.04f);
 
             // SFX on/off toggle (label + Toggle control)
-            var sfxLabel = Label(settingsPanel.transform, "SFX: On", 36, new Vector2(-150, 380), new Vector2(360, 70));
-            sfxLabel.color = PanelCard;
+            var sfxLabel = Label(settingsCard.transform, "SFX: On", 34, new Vector2(-170, 100), new Vector2(360, 70));
+            sfxLabel.color = new Color(0.12f, 0.08f, 0.04f);
             sfxLabel.alignment = TextAlignmentOptions.Left;
-            var sfxToggle = BuildToggle(settingsPanel.transform, "SfxToggle", new Vector2(260, 380));
+            var sfxToggle = BuildToggle(settingsCard.transform, "SfxToggle", new Vector2(260, 100));
             UnityEventTools.AddPersistentListener(sfxToggle.onValueChanged, controller.OnSfxToggleChanged);
 
             // Volume slider
-            Label(settingsPanel.transform, "Volume", 36, new Vector2(-150, 240), new Vector2(360, 70)).color = PanelCard;
-            var volSlider = BuildSlider(settingsPanel.transform, "VolumeSlider", new Vector2(200, 240));
+            var volumeLabel = Label(settingsCard.transform, "Volume", 34, new Vector2(-170, -60), new Vector2(360, 70));
+            volumeLabel.color = new Color(0.12f, 0.08f, 0.04f);
+            volumeLabel.alignment = TextAlignmentOptions.Left;
+            var volSlider = BuildSlider(settingsCard.transform, "VolumeSlider", new Vector2(200, -60));
             UnityEventTools.AddPersistentListener(volSlider.onValueChanged, controller.OnVolumeChanged);
 
-            var resetBtn = Button("ResetButton", settingsPanel.transform, "Reset Progress", new Vector2(0, 60), new Vector2(420, 100));
+            var resetBtn = Button("ResetButton", settingsCard.transform, "Reset Progress", new Vector2(0, -260), new Vector2(430, 100));
             UnityEventTools.AddPersistentListener(resetBtn.GetComponent<Button>().onClick, controller.ResetProgress);
             var closeSettings = Button("CloseSettingsButton", settingsPanel.transform, "Tutup", new Vector2(0, -700), new Vector2(360, 100));
             UnityEventTools.AddPersistentListener(closeSettings.GetComponent<Button>().onClick, controller.CloseSettings);
