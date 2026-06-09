@@ -29,6 +29,9 @@ namespace APBN
         [SerializeField] private Slider volumeSlider;
         [SerializeField] private TMP_Text resetButtonLabel;
 
+        [Header("Buku Ayah Tracker")]
+        [SerializeField] private BukuAyahTracker bukuAyahTracker;
+
         private bool resetArmed;
         private Coroutine resetFeedbackRoutine;
 
@@ -41,6 +44,7 @@ namespace APBN
             if (settingsPanel != null) settingsPanel.SetActive(false);
             RefreshContinueState();
             RefreshProgressText();
+            if (bukuAyahTracker != null) bukuAyahTracker.Refresh();
             ButtonFeel.AttachToAll(transform.root);
         }
 

@@ -34,6 +34,9 @@ namespace APBN.EditorTools
             subtitle.color = new Color(1f, 0.86f, 0.52f);
             Panel("MenuCard", canvasGo.transform, new Color(0.08f, 0.05f, 0.03f, 0.64f), new Vector2(0, -120), new Vector2(720, 850));
 
+            // ---- Buku Ayah page tracker (12 small circles in a row) ----
+            var tracker = BuildBukuAyahTracker(canvasGo.transform, new Vector2(0, 240));
+
             var controllerGo = new GameObject("MainMenuController");
             var controller = controllerGo.AddComponent<MainMenuController>();
             var so = new SerializedObject(controller);
@@ -107,6 +110,7 @@ namespace APBN.EditorTools
             so.FindProperty("sfxToggle").objectReferenceValue = sfxToggle;
             so.FindProperty("sfxToggleLabel").objectReferenceValue = sfxLabel;
             so.FindProperty("volumeSlider").objectReferenceValue = volSlider;
+            so.FindProperty("bukuAyahTracker").objectReferenceValue = tracker;
 
             so.ApplyModifiedProperties();
 
@@ -114,6 +118,48 @@ namespace APBN.EditorTools
             EditorSceneManager.SaveScene(scene, "Assets/APBN/Scenes/MainMenu.unity");
             AssetDatabase.SaveAssets();
             Debug.Log("APBN: MainMenu scene rebuilt (New Game / Continue / Buku Kosakata / Settings / Exit).");
+        }
+
+        static BukuAyahTracker BuildBukuAyahTracker(Transform parent, Vector2 pos)
+        {
+            var root = new GameObject("BukuAyahTracker");
+            var rootRt = root.AddComponent<RectTransform>();
+            rootRt.SetParent(parent, false);
+            rootRt.sizeDelta = new Vector2(900, 130);
+            rootRt.anchoredPosition = pos;
+
+            var container = new GameObject("Pages", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+            var containerRt = (RectTransform)container.transform;
+            containerRt.SetParent(rootRt, false);
+            containerRt.anchorMin = new Vector2(0.5f, 0.5f);
+            containerRt.anchorMax = new Vector2(0.5f, 0.5f);
+            containerRt.sizeDelta = new Vector2(780, 100);
+            containerRt.anchoredPosition = Vector2.zero;
+            var layout = container.GetComponent<HorizontalLayoutGroup>();
+            layout.spacing = 18f;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = false;
+
+            // Page prefab: small circle + number label
+            var pagePrefab = new GameObject("PagePrefab", typeof(RectTransform), typeof(Image));
+            var pageRt = (RectTransform)pagePrefab.transform;
+            pageRt.sizeDelta = new Vector2(58, 58);
+            pagePrefab.GetComponent<Image>().color = new Color(0.78f, 0.74f, 0.68f, 0.45f);
+            var pageLabel = Label(pagePrefab.transform, "1", 22, Vector2.zero, new Vector2(58, 58));
+            pageLabel.color = new Color(0.12f, 0.08f, 0.04f);
+            pagePrefab.transform.SetParent(rootRt, false);
+            pagePrefab.SetActive(false);
+
+            var tracker = root.AddComponent<BukuAyahTracker>();
+            var trackerSo = new SerializedObject(tracker);
+            trackerSo.FindProperty("pagePrefab").objectReferenceValue = pagePrefab;
+            trackerSo.FindProperty("container").objectReferenceValue = container;
+            trackerSo.ApplyModifiedProperties();
+
+            return tracker;
         }
 
         static GameObject BuildScrollPanel(Transform parent, string name, string title,
