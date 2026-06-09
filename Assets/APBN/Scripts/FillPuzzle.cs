@@ -42,9 +42,7 @@ namespace APBN
             input.placeholder = placeholder;
 
             // Hint
-            if (!string.IsNullOrEmpty(data.fillHint))
-                rt.Label(card.transform, $"Petunjuk: {data.fillHint}", 22, new Vector2(0, -180), new Vector2(700, 50))
-                   .color = new Color(0.3f, 0.3f, 0.3f);
+            PuzzleHints.Add(rt, card.transform, chapter, new Vector2(0, -180), new Vector2(700, 50));
 
             // Submit button
             var submit = rt.Button("SubmitButton", card.transform, "Periksa", new Vector2(0, -280), new Vector2(300, 90));

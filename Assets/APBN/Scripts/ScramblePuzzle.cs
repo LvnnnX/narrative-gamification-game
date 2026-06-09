@@ -20,8 +20,9 @@ namespace APBN
             var card = rt.Panel("ScrambleCard", puzzleArea, new Color(0.94f, 0.88f, 0.68f), new Vector2(0, 0), new Vector2(860, 600));
 
             // Hint
-            rt.Label(card.transform, $"Susun kata Bali yang artinya: {data.scrambleHint}", 28, new Vector2(0, 220), new Vector2(760, 60))
+            rt.Label(card.transform, "Susun huruf menjadi kata Bali:", 28, new Vector2(0, 245), new Vector2(760, 50))
                .color = new Color(0.1f, 0.06f, 0.03f);
+            PuzzleHints.Add(rt, card.transform, chapter, new Vector2(0, 200), new Vector2(760, 50));
 
             // Answer display area
             var answerArea = rt.Panel("AnswerArea", card.transform,

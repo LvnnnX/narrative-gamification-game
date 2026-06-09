@@ -21,6 +21,7 @@ namespace APBN
 
             rt.Label(puzzleArea, "Cocokkan kata Bali dengan artinya:", 28, new Vector2(0, 450), new Vector2(800, 60))
                .color = new Color(0.15f, 0.1f, 0.05f);
+            PuzzleHints.Add(rt, puzzleArea, chapter, new Vector2(0, 405), new Vector2(820, 45), 20);
 
             var matched = new HashSet<int>();
             int selectedIndex = -1;

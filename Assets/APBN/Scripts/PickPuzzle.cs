@@ -19,10 +19,11 @@ namespace APBN
             var card = rt.Panel("PickCard", puzzleArea, new Color(0.94f, 0.88f, 0.68f), new Vector2(0, 0), new Vector2(860, 700));
 
             // Question
-            rt.Label(card.transform, data.pickQuestion, 34, new Vector2(0, 240), new Vector2(760, 120))
+            rt.Label(card.transform, data.pickQuestion, 34, new Vector2(0, 250), new Vector2(760, 110))
                .color = new Color(0.1f, 0.06f, 0.03f);
+            PuzzleHints.Add(rt, card.transform, chapter, new Vector2(0, 170), new Vector2(720, 50));
 
-            float y = 100f;
+            float y = 70f;
             const float gap = 110f;
 
             for (int i = 0; i < data.pickOptions.Length; i++)

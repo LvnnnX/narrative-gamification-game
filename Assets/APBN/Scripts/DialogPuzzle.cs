@@ -30,8 +30,9 @@ namespace APBN
             // Instruction
             rt.Label(card.transform, "Pilih jawaban yang tepat:", 26, new Vector2(0, 130), new Vector2(700, 50))
                .color = new Color(0.15f, 0.1f, 0.05f);
+            PuzzleHints.Add(rt, card.transform, chapter, new Vector2(0, 85), new Vector2(720, 45), 20);
 
-            float y = 40f;
+            float y = 20f;
             const float gap = 100f;
 
             for (int i = 0; i < data.dialogueOptions.Length; i++)
