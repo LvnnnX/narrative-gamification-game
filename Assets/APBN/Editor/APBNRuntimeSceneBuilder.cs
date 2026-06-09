@@ -48,7 +48,10 @@ namespace APBN.EditorTools
             ((RectTransform)charRoot.transform).anchoredPosition = new Vector2(0, 250);
 
             var puzzleRoot = Panel("PuzzleRoot", canvasGo.transform, new Color(0.92f, 0.84f, 0.66f), new Vector2(0, 0), new Vector2(1080, 1920));
-            var feedback = Label(puzzleRoot.transform, "Puzzle", 32, new Vector2(0, 790), new Vector2(980, 90));
+            Panel("PuzzleFeedbackShadow", puzzleRoot.transform, new Color(0.05f, 0.03f, 0.01f, 0.35f), new Vector2(0, 782), new Vector2(980, 126));
+            var feedbackCard = Panel("PuzzleFeedbackCard", puzzleRoot.transform, new Color(0.98f, 0.93f, 0.78f, 0.96f), new Vector2(0, 792), new Vector2(980, 126));
+            var feedback = Label(feedbackCard.transform, "Puzzle", 30, Vector2.zero, new Vector2(910, 96));
+            feedback.color = new Color(0.16f, 0.10f, 0.04f);
             var puzzleArea = Panel("PuzzleArea", puzzleRoot.transform, new Color(0.72f, 0.62f, 0.42f), new Vector2(0, 250), new Vector2(940, 860));
             var tray = Panel("ItemTray", puzzleRoot.transform, new Color(0.35f, 0.28f, 0.22f), new Vector2(0, -600), new Vector2(980, 360));
             var complete = Panel("CompleteRoot", puzzleRoot.transform, new Color(0.16f, 0.42f, 0.24f, 0.97f), Vector2.zero, new Vector2(940, 720));
