@@ -459,7 +459,6 @@ namespace APBN
             GameProgress.MarkComplete(chapter.chapterId);
             SfxBus.Instance?.Complete();
             CheckAchievements();
-            TransitionPolish.Pulse(completeRoot);
             
             // Show epilog if this chapter has one
             if (chapter.epilog != null && chapter.epilog.Length > 0)
@@ -556,6 +555,7 @@ namespace APBN
                 rewardText.text = "Kamu sudah siap! Saatnya cerita Agus dimulai.";
                 if (nextChapterLabel != null) nextChapterLabel.text = "Mulai Cerita";
                 completeRoot.SetActive(true);
+                TransitionPolish.Pulse(completeRoot);
                 StartCoroutine(RevealComplete());
                 return;
             }
@@ -567,6 +567,7 @@ namespace APBN
                 : stats + "\n\n" + (chapter.vocab == null ? "-" : string.Join("\n", chapter.vocab));
             if (nextChapterLabel != null) nextChapterLabel.text = finalChapter ? "Menu" : "Next";
             completeRoot.SetActive(true);
+            TransitionPolish.Pulse(completeRoot);
             StartCoroutine(RevealComplete());
         }
 

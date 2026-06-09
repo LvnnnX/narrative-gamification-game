@@ -20,6 +20,7 @@ namespace APBN
 
         public void Play()
         {
+            if (!isActiveAndEnabled || !gameObject.activeInHierarchy) return;
             if (routine != null) StopCoroutine(routine);
             routine = StartCoroutine(PulseRoutine());
         }
