@@ -42,6 +42,10 @@ namespace APBN.EditorTools
             Label(titleCard.transform, "*  *  *", 42, new Vector2(0, -210), new Vector2(700, 70)).color = new Color(1f, 0.86f, 0.38f);
             titleCard.SetActive(false);
 
+            var progressBadge = Panel("ChapterProgressBadge", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.82f), new Vector2(0, 875), new Vector2(760, 70));
+            var chapterProgress = Label(progressBadge.transform, "Chapter 0/12", 28, Vector2.zero, new Vector2(720, 58));
+            chapterProgress.color = new Color(1f, 0.88f, 0.58f);
+
             var charRoot = new GameObject("Characters", typeof(RectTransform));
             charRoot.transform.SetParent(canvasGo.transform, false);
             ((RectTransform)charRoot.transform).sizeDelta = new Vector2(1080, 600);
@@ -138,6 +142,7 @@ namespace APBN.EditorTools
             so.FindProperty("fadeOverlay").objectReferenceValue = fade.GetComponent<CanvasGroup>();
             so.FindProperty("bgImage").objectReferenceValue = bg;
             so.FindProperty("locationLabel").objectReferenceValue = locLabel;
+            so.FindProperty("chapterProgressLabel").objectReferenceValue = chapterProgress;
             so.FindProperty("titleCard").objectReferenceValue = titleCard;
             so.FindProperty("tutorialOverlay").objectReferenceValue = tutorial;
             var arr = so.FindProperty("chapterJsonFiles");

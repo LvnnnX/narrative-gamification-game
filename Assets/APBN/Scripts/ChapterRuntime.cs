@@ -25,6 +25,7 @@ namespace APBN
         [SerializeField] private CanvasGroup fadeOverlay;
         [SerializeField] private Image bgImage;
         [SerializeField] private TMP_Text locationLabel;
+        [SerializeField] private TMP_Text chapterProgressLabel;
         [SerializeField] private GameObject titleCard;
         [SerializeField] private TutorialOverlay tutorialOverlay;
         [SerializeField] private float transitionDuration = 0.22f;
@@ -53,6 +54,7 @@ namespace APBN
             dialogIndex = 0;
             filledCount = 0;
             titleText.text = $"Chapter {chapter.chapterId} — {chapter.title}";
+            UpdateChapterProgressLabel();
             if (locationLabel != null)
                 locationLabel.text = LocationPalette.LocationLabel(chapter.location);
             UpdateBgForLocation(chapter.location);
@@ -468,6 +470,23 @@ namespace APBN
             ShowCompletePanel();
         }
 
+        private void UpdateChapterProgressLabel()
+        {
+            if (chapterProgressLabel == null || chapterJsonFiles == null || chapterJsonFiles.Length == 0) return;
+            int storyTotal = Mathf.Max(1, chapterJsonFiles.Length - 1);
+            if (chapter.chapterId <= 0)
+                chapterProgressLabel.text = "Tutorial";
+            else
+                chapterProgressLabel.text = $"Chapter {chapter.chapterId}/{storyTotal} - {GameProgress.CompletedCount()}/{storyTotal} done";
+        }
+
+        private string CompletionStatsLine()
+        {
+            int storyTotal = Mathf.Max(1, chapterJsonFiles == null ? 12 : chapterJsonFiles.Length - 1);
+            int done = Mathf.Clamp(GameProgress.CompletedCount(), 0, storyTotal);
+            return $"Progress: {done}/{storyTotal} chapters complete";
+        }
+
         private void CheckAchievements()
         {
             var bus = AchievementBus.Instance;
@@ -541,9 +560,10 @@ namespace APBN
             }
 
             bool finalChapter = chapter.chapterId >= 12;
+            string stats = CompletionStatsLine();
             rewardText.text = finalChapter
-                ? "Semua chapter selesai. Terima kasih sudah belajar bersama Agus.\n\n" + Affinity.AyuPhase()
-                : (chapter.vocab == null ? "-" : string.Join("\n", chapter.vocab));
+                ? "Semua chapter selesai. Terima kasih sudah belajar bersama Agus.\n" + stats + "\n\n" + Affinity.AyuPhase()
+                : stats + "\n\n" + (chapter.vocab == null ? "-" : string.Join("\n", chapter.vocab));
             if (nextChapterLabel != null) nextChapterLabel.text = finalChapter ? "Menu" : "Next";
             completeRoot.SetActive(true);
             StartCoroutine(RevealComplete());

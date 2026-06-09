@@ -21,6 +21,7 @@ namespace APBN.EditorTools
             CheckResources(sb, issues);
             CheckGlyphs(sb, issues);
             CheckCoverage(sb, issues);
+            CheckPlayerPrefsKeys(sb);
             sb.AppendLine();
             sb.AppendLine(issues.Count == 0 ? "RESULT: OK" : "RESULT: ISSUES");
             foreach (var issue in issues) sb.AppendLine("- " + issue);
@@ -150,6 +151,26 @@ namespace APBN.EditorTools
                     if (text.Contains(glyph)) issues.Add("Unsafe glyph " + glyph + " in " + file);
             }
             sb.AppendLine("unsafe glyph scan: OK if no issue listed");
+        }
+
+        private static void CheckPlayerPrefsKeys(StringBuilder sb)
+        {
+            sb.AppendLine();
+            sb.AppendLine("PLAYERPREFS KEYS");
+            string[] fixedKeys =
+            {
+                "apbn_selected_chapter",
+                "apbn_sfx_muted",
+                "apbn_sfx_volume",
+                "apbn_tutorial_seen",
+                "apbn_affinity_ayu"
+            };
+            foreach (var key in fixedKeys) sb.AppendLine("- " + key);
+            for (int i = 1; i <= 12; i++) sb.AppendLine("- apbn_chapter_" + i + "_complete");
+            string[] achievements = { "first_step", "pair_keeper", "rahayu_story" };
+            foreach (var id in achievements) sb.AppendLine("- apbn_achievement_" + id);
+            string[] tips = { "fill", "pick", "pairs", "dialog", "scramble", "legacy" };
+            foreach (var type in tips) sb.AppendLine("- apbn_tip_seen_" + type);
         }
 
         private static void CheckCoverage(StringBuilder sb, List<string> issues)

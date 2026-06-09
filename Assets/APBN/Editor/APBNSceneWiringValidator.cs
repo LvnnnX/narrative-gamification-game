@@ -43,7 +43,7 @@ namespace APBN.EditorTools
 
         private static void CheckRuntime(ChapterRuntime runtime, List<string> issues)
         {
-            CheckRefs(runtime, issues, "speakerText", "bodyText", "feedbackText", "rewardText", "dialogRoot", "puzzleRoot", "completeRoot", "characterRoot", "puzzleArea", "itemTray", "chapterJsonFiles", "nextButton", "nextChapterLabel", "fadeOverlay", "bgImage", "locationLabel", "titleText", "titleCard", "tutorialOverlay");
+            CheckRefs(runtime, issues, "speakerText", "bodyText", "feedbackText", "rewardText", "dialogRoot", "puzzleRoot", "completeRoot", "characterRoot", "puzzleArea", "itemTray", "chapterJsonFiles", "nextButton", "nextChapterLabel", "fadeOverlay", "bgImage", "locationLabel", "chapterProgressLabel", "titleText", "titleCard", "tutorialOverlay");
             Require<GameObject>("DialogRoot", issues);
             Require<GameObject>("PuzzleRoot", issues);
             Require<GameObject>("CompleteRoot", issues);
