@@ -116,7 +116,10 @@ namespace APBN.EditorTools
             var gridContent = new GameObject("GridContent", typeof(RectTransform), typeof(GridLayoutGroup));
             gridContent.transform.SetParent(gridViewport.transform, false);
             var gcRt = (RectTransform)gridContent.transform;
-            gcRt.anchoredPosition = new Vector2(0, -30);
+            gcRt.anchorMin = new Vector2(0.5f, 1f);
+            gcRt.anchorMax = new Vector2(0.5f, 1f);
+            gcRt.pivot = new Vector2(0.5f, 1f);
+            gcRt.anchoredPosition = new Vector2(0, -20);
             gcRt.sizeDelta = new Vector2(920, 3800);
             var grid = gridContent.GetComponent<GridLayoutGroup>();
             grid.cellSize = new Vector2(280, 180);
