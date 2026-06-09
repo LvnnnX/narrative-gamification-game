@@ -28,6 +28,7 @@ namespace APBN
         [SerializeField] private TMP_Text chapterProgressLabel;
         [SerializeField] private GameObject titleCard;
         [SerializeField] private TutorialOverlay tutorialOverlay;
+        [SerializeField] private GameObject pauseOverlay;
         [SerializeField] private float transitionDuration = 0.22f;
 
         private Coroutine typeRoutine;
@@ -595,8 +596,23 @@ namespace APBN
             if (rt != null) rt.localScale = Vector3.one;
         }
 
-        public void BackToMenu() => SceneManager.LoadScene("MainMenu");
-        public void RestartChapter() => StartCoroutine(TransitionToChapter(chapterIndex));
+        public void BackToMenu() { Time.timeScale = 1f; SceneManager.LoadScene("MainMenu"); }
+        public void RestartChapter() { Time.timeScale = 1f; StartCoroutine(TransitionToChapter(chapterIndex)); }
+
+        public void TogglePause()
+        {
+            if (pauseOverlay == null) return;
+            bool show = !pauseOverlay.activeSelf;
+            pauseOverlay.SetActive(show);
+            Time.timeScale = show ? 0f : 1f;
+        }
+
+        public void ClosePause()
+        {
+            if (pauseOverlay == null) return;
+            pauseOverlay.SetActive(false);
+            Time.timeScale = 1f;
+        }
 
         private void UpdateBgForLocation(string location)
         {

@@ -44,8 +44,12 @@ namespace APBN.EditorTools
             titleCard.SetActive(false);
 
             var progressBadge = Panel("ChapterProgressBadge", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.82f), new Vector2(0, 875), new Vector2(760, 70));
-            var chapterProgress = Label(progressBadge.transform, "Chapter 0/12", 28, Vector2.zero, new Vector2(720, 58));
+            var chapterProgress = Label(progressBadge.transform, "Chapter 0/12", 28, Vector2.zero, new Vector2(560, 58));
             chapterProgress.color = new Color(1f, 0.88f, 0.58f);
+            chapterProgress.alignment = TextAlignmentOptions.Left;
+
+            var pauseBtn = Button("PauseButton", progressBadge.transform, "II", new Vector2(345, 0), new Vector2(70, 58));
+            pauseBtn.GetComponentInChildren<TMP_Text>().fontSize = 36;
 
             var charRoot = new GameObject("Characters", typeof(RectTransform));
             charRoot.transform.SetParent(canvasGo.transform, false);
@@ -133,6 +137,19 @@ namespace APBN.EditorTools
             achievementRoot.transform.SetAsLastSibling();
             achievementRoot.SetActive(false);
 
+            // ---- Pause Overlay ----
+            var pauseRoot = Panel("PauseOverlay", canvasGo.transform, new Color(0.06f, 0.04f, 0.02f, 0.96f), Vector2.zero, new Vector2(1080, 1920));
+            AddBaliFrame(pauseRoot.transform, Vector2.zero, new Vector2(980, 740));
+            var pauseCard = Panel("PauseCard", pauseRoot.transform, new Color(0.14f, 0.08f, 0.04f, 0.95f), Vector2.zero, new Vector2(860, 620));
+            AddBaliFrame(pauseCard.transform, Vector2.zero, new Vector2(880, 640));
+            Label(pauseCard.transform, "Jeda", 56, new Vector2(0, 200), new Vector2(780, 90)).color = new Color(1f, 0.86f, 0.38f);
+            AddBaliMotif(pauseCard.transform, new Vector2(0, 120), 720);
+            var resumeBtn = Button("PauseResumeButton", pauseCard.transform, "Lanjutkan", new Vector2(0, 30), new Vector2(460, 110));
+            var pauseRestart = Button("PauseRestartButton", pauseCard.transform, "Ulangi Chapter", new Vector2(0, -120), new Vector2(460, 110));
+            var pauseMenu = Button("PauseMenuButton", pauseCard.transform, "Menu Utama", new Vector2(0, -270), new Vector2(460, 110));
+            pauseRoot.transform.SetAsLastSibling();
+            pauseRoot.SetActive(false);
+
             var runtimeGo = new GameObject("ChapterRuntime");
             var runtime = runtimeGo.AddComponent<ChapterRuntime>();
             var so = new SerializedObject(runtime);
@@ -155,6 +172,7 @@ namespace APBN.EditorTools
             so.FindProperty("chapterProgressLabel").objectReferenceValue = chapterProgress;
             so.FindProperty("titleCard").objectReferenceValue = titleCard;
             so.FindProperty("tutorialOverlay").objectReferenceValue = tutorial;
+            so.FindProperty("pauseOverlay").objectReferenceValue = pauseRoot;
             var arr = so.FindProperty("chapterJsonFiles");
             arr.arraySize = 13;
             for (int i = 0; i < 13; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i:00}.json");
@@ -163,6 +181,11 @@ namespace APBN.EditorTools
             UnityEventTools.AddPersistentListener(restart.GetComponent<Button>().onClick, runtime.RestartChapter);
             UnityEventTools.AddPersistentListener(nextChapter.GetComponent<Button>().onClick, runtime.NextChapter);
             UnityEventTools.AddPersistentListener(menu.GetComponent<Button>().onClick, runtime.BackToMenu);
+
+            UnityEventTools.AddPersistentListener(pauseBtn.GetComponent<Button>().onClick, runtime.TogglePause);
+            UnityEventTools.AddPersistentListener(resumeBtn.GetComponent<Button>().onClick, runtime.ClosePause);
+            UnityEventTools.AddPersistentListener(pauseRestart.GetComponent<Button>().onClick, runtime.RestartChapter);
+            UnityEventTools.AddPersistentListener(pauseMenu.GetComponent<Button>().onClick, runtime.BackToMenu);
 
             System.IO.Directory.CreateDirectory("Assets/APBN/Scenes");
             EditorSceneManager.SaveScene(scene, "Assets/APBN/Scenes/ChapterRuntime.unity");
