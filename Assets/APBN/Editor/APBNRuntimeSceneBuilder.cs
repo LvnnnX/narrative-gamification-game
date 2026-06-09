@@ -92,6 +92,9 @@ namespace APBN.EditorTools
             var body = Label(textCard.transform, "Text", 32, Vector2.zero, new Vector2(840, 170));
             body.color = new Color(0.12f, 0.08f, 0.04f);
             body.alignment = TextAlignmentOptions.MidlineLeft;
+            var skipHint = Label(dialog.transform, "Tap Next to skip typing", 22, new Vector2(-230, -145), new Vector2(420, 60));
+            skipHint.color = new Color(0.96f, 0.82f, 0.50f, 0.78f);
+            skipHint.alignment = TextAlignmentOptions.Left;
             var next = Button("NextButton", dialog.transform, "Next", new Vector2(350, -145), new Vector2(230, 86));
             fade.transform.SetAsLastSibling();
 

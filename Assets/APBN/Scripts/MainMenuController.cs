@@ -39,6 +39,8 @@ namespace APBN
         [SerializeField] private TMP_Text sfxToggleLabel;
         [SerializeField] private Slider volumeSlider;
         [SerializeField] private TMP_Text volumeValueLabel;
+        [SerializeField] private Slider textSpeedSlider;
+        [SerializeField] private TMP_Text textSpeedValueLabel;
         [SerializeField] private TMP_Text resetButtonLabel;
 
         [Header("Buku Ayah Tracker")]
@@ -49,6 +51,7 @@ namespace APBN
 
         private const string MuteKey = "apbn_sfx_muted";
         private const string VolumeKey = "apbn_sfx_volume";
+        public const string TextSpeedKey = "apbn_text_speed";
 
         private void Start()
         {
@@ -289,11 +292,14 @@ namespace APBN
         {
             bool muted = PlayerPrefs.GetInt(MuteKey, 0) == 1;
             float vol = PlayerPrefs.GetFloat(VolumeKey, 1f);
+            float textSpeed = PlayerPrefs.GetFloat(TextSpeedKey, 1f);
             // set without firing onValueChanged so we don't write back redundantly
             if (sfxToggle != null) sfxToggle.SetIsOnWithoutNotify(!muted);
             if (volumeSlider != null) volumeSlider.SetValueWithoutNotify(vol);
+            if (textSpeedSlider != null) textSpeedSlider.SetValueWithoutNotify(textSpeed);
             UpdateSfxLabel(!muted);
             UpdateVolumeLabel(vol);
+            UpdateTextSpeedLabel(textSpeed);
         }
 
         // Toggle is "SFX On" -> isOn == true means NOT muted
@@ -318,6 +324,19 @@ namespace APBN
         public void TestSfx()
         {
             SfxBus.Instance?.Correct();
+        }
+
+        public void OnTextSpeedChanged(float value)
+        {
+            float v = Mathf.Clamp(value, 0.5f, 2f);
+            PlayerPrefs.SetFloat(TextSpeedKey, v);
+            PlayerPrefs.Save();
+            UpdateTextSpeedLabel(v);
+        }
+
+        private void UpdateTextSpeedLabel(float value)
+        {
+            if (textSpeedValueLabel != null) textSpeedValueLabel.text = Mathf.RoundToInt(Mathf.Clamp(value, 0.5f, 2f) * 100f) + "%";
         }
 
         private void UpdateVolumeLabel(float value)

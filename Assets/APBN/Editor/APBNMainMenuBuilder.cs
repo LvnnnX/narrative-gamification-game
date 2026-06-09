@@ -166,10 +166,21 @@ namespace APBN.EditorTools
             UnityEventTools.AddPersistentListener(volSlider.onValueChanged, controller.OnVolumeChanged);
             var volumeValue = Label(settingsCard.transform, "100%", 30, new Vector2(360, -60), new Vector2(120, 70));
             volumeValue.color = new Color(0.12f, 0.08f, 0.04f);
-            var testSfx = Button("TestSfxButton", settingsCard.transform, "Test SFX", new Vector2(0, -160), new Vector2(330, 86));
+            var textSpeedLabel = Label(settingsCard.transform, "Text Speed", 34, new Vector2(-170, -155), new Vector2(360, 70));
+            textSpeedLabel.color = new Color(0.12f, 0.08f, 0.04f);
+            textSpeedLabel.alignment = TextAlignmentOptions.Left;
+            var textSpeedSlider = BuildSlider(settingsCard.transform, "TextSpeedSlider", new Vector2(180, -155));
+            textSpeedSlider.minValue = 0.5f;
+            textSpeedSlider.maxValue = 2f;
+            textSpeedSlider.value = 1f;
+            UnityEventTools.AddPersistentListener(textSpeedSlider.onValueChanged, controller.OnTextSpeedChanged);
+            var textSpeedValue = Label(settingsCard.transform, "100%", 30, new Vector2(360, -155), new Vector2(120, 70));
+            textSpeedValue.color = new Color(0.12f, 0.08f, 0.04f);
+
+            var testSfx = Button("TestSfxButton", settingsCard.transform, "Test SFX", new Vector2(0, -250), new Vector2(330, 86));
             UnityEventTools.AddPersistentListener(testSfx.GetComponent<Button>().onClick, controller.TestSfx);
 
-            var resetBtn = Button("ResetButton", settingsCard.transform, "Reset All Progress", new Vector2(0, -285), new Vector2(500, 100));
+            var resetBtn = Button("ResetButton", settingsCard.transform, "Reset All Progress", new Vector2(0, -360), new Vector2(500, 100));
             UnityEventTools.AddPersistentListener(resetBtn.GetComponent<Button>().onClick, controller.ResetProgress);
             so.FindProperty("resetButtonLabel").objectReferenceValue = resetBtn.GetComponentInChildren<TMP_Text>();
             var closeSettings = Button("CloseSettingsButton", settingsPanel.transform, "Tutup", new Vector2(0, -700), new Vector2(360, 100));
@@ -180,6 +191,8 @@ namespace APBN.EditorTools
             so.FindProperty("sfxToggleLabel").objectReferenceValue = sfxLabel;
             so.FindProperty("volumeSlider").objectReferenceValue = volSlider;
             so.FindProperty("volumeValueLabel").objectReferenceValue = volumeValue;
+            so.FindProperty("textSpeedSlider").objectReferenceValue = textSpeedSlider;
+            so.FindProperty("textSpeedValueLabel").objectReferenceValue = textSpeedValue;
             so.FindProperty("bukuAyahTracker").objectReferenceValue = tracker;
 
             so.ApplyModifiedProperties();

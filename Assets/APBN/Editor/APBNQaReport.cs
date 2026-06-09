@@ -163,6 +163,7 @@ namespace APBN.EditorTools
                 "apbn_selected_chapter",
                 "apbn_sfx_muted",
                 "apbn_sfx_volume",
+                "apbn_text_speed",
                 "apbn_tutorial_seen",
                 "apbn_affinity_ayu"
             };
@@ -184,6 +185,8 @@ namespace APBN.EditorTools
             sb.AppendLine("- Run APBN > Write QA Report");
             sb.AppendLine("- Playtest New Game, Continue, Chapters, Buku Kosakata, Settings");
             sb.AppendLine("- Playtest one chapter per mechanic: fill, pick, pairs, dialog, scramble");
+            sb.AppendLine("- Accessibility: test text speed 50%, 100%, 200%");
+            sb.AppendLine("- Accessibility: confirm Next skips typewriter text");
         }
 
         private static void CheckCoverage(StringBuilder sb, List<string> issues)
