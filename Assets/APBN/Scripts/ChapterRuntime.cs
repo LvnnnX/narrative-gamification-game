@@ -181,7 +181,7 @@ namespace APBN
         private IEnumerator TypeText(string text)
         {
             bodyText.text = "";
-            if (string.IsNullOrEmpty(text)) yield break;
+            if (string.IsNullOrEmpty(text)) { typeRoutine = null; yield break; }
             float speed = Mathf.Clamp(PlayerPrefs.GetFloat(MainMenuController.TextSpeedKey, 1f), 0.5f, 2f);
             var wait = new WaitForSecondsRealtime(0.012f / speed);
             for (int i = 1; i <= text.Length; i++)
@@ -189,6 +189,8 @@ namespace APBN
                 bodyText.text = text.Substring(0, i);
                 yield return wait;
             }
+            bodyText.text = currentFullText; // force-sync in case substring was truncated
+            typeRoutine = null;
         }
 
         private IEnumerator ShowTitleCardThenDialog()
