@@ -299,7 +299,7 @@ namespace APBN
         {
             GameProgress.MarkComplete(chapter.chapterId);
             SfxBus.Instance?.Complete();
-            rewardText.text = "Kosakata: " + string.Join(" • ", chapter.vocab);
+            rewardText.text = chapter.vocab == null ? "-" : string.Join("\n", chapter.vocab);
             completeRoot.SetActive(true);
             StartCoroutine(RevealComplete());
         }

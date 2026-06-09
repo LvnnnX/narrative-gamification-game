@@ -47,11 +47,16 @@ namespace APBN.EditorTools
             var feedback = Label(puzzleRoot.transform, "Puzzle", 32, new Vector2(0, 790), new Vector2(980, 90));
             var puzzleArea = Panel("PuzzleArea", puzzleRoot.transform, new Color(0.72f, 0.62f, 0.42f), new Vector2(0, 250), new Vector2(940, 860));
             var tray = Panel("ItemTray", puzzleRoot.transform, new Color(0.35f, 0.28f, 0.22f), new Vector2(0, -600), new Vector2(980, 360));
-            var complete = Panel("CompleteRoot", puzzleRoot.transform, new Color(0.2f, 0.52f, 0.28f, 0.96f), Vector2.zero, new Vector2(920, 520));
-            var reward = Label(complete.transform, "Kosakata", 34, new Vector2(0, 80), new Vector2(850, 230));
-            var restart = Button("RestartButton", complete.transform, "Ulangi", new Vector2(-320, -150), new Vector2(220, 80));
-            var nextChapter = Button("NextChapterButton", complete.transform, "Next", new Vector2(0, -150), new Vector2(220, 80));
-            var menu = Button("MenuButton", complete.transform, "Menu", new Vector2(320, -150), new Vector2(220, 80));
+            var complete = Panel("CompleteRoot", puzzleRoot.transform, new Color(0.16f, 0.42f, 0.24f, 0.97f), Vector2.zero, new Vector2(940, 720));
+            Label(complete.transform, "CHAPTER COMPLETE", 44, new Vector2(0, 270), new Vector2(880, 80)).color = new Color(1f, 0.86f, 0.38f);
+            Label(complete.transform, "*  *  *", 42, new Vector2(0, 200), new Vector2(760, 70)).color = new Color(1f, 0.92f, 0.62f);
+            var rewardCard = Panel("RewardCard", complete.transform, new Color(0.96f, 0.92f, 0.82f, 0.96f), new Vector2(0, 30), new Vector2(820, 330));
+            Label(rewardCard.transform, "Kosakata Baru", 30, new Vector2(0, 125), new Vector2(760, 55)).color = new Color(0.22f, 0.14f, 0.06f);
+            var reward = Label(rewardCard.transform, "Kosakata", 24, new Vector2(0, -25), new Vector2(760, 245));
+            reward.color = new Color(0.12f, 0.08f, 0.04f);
+            var restart = Button("RestartButton", complete.transform, "Ulangi", new Vector2(-310, -275), new Vector2(230, 85));
+            var nextChapter = Button("NextChapterButton", complete.transform, "Next", new Vector2(0, -275), new Vector2(230, 85));
+            var menu = Button("MenuButton", complete.transform, "Menu", new Vector2(310, -275), new Vector2(230, 85));
             puzzleRoot.SetActive(false);
             complete.SetActive(false);
 
