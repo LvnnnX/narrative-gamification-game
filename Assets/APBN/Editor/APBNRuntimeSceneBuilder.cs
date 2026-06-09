@@ -53,7 +53,13 @@ namespace APBN.EditorTools
             var feedback = Label(feedbackCard.transform, "Puzzle", 30, Vector2.zero, new Vector2(910, 96));
             feedback.color = new Color(0.16f, 0.10f, 0.04f);
             var puzzleArea = Panel("PuzzleArea", puzzleRoot.transform, new Color(0.72f, 0.62f, 0.42f), new Vector2(0, 250), new Vector2(940, 860));
+            var areaLabel = Label(puzzleArea.transform, "Susun Urutan", 30, new Vector2(0, 380), new Vector2(860, 58));
+            areaLabel.color = new Color(0.12f, 0.08f, 0.04f);
+            areaLabel.raycastTarget = false;
             var tray = Panel("ItemTray", puzzleRoot.transform, new Color(0.35f, 0.28f, 0.22f), new Vector2(0, -600), new Vector2(980, 360));
+            var trayLabel = Label(tray.transform, "Pilihan Jawaban", 28, new Vector2(0, 145), new Vector2(860, 50));
+            trayLabel.color = new Color(1f, 0.88f, 0.58f);
+            trayLabel.raycastTarget = false;
             var complete = Panel("CompleteRoot", puzzleRoot.transform, new Color(0.16f, 0.42f, 0.24f, 0.97f), Vector2.zero, new Vector2(940, 720));
             Label(complete.transform, "CHAPTER COMPLETE", 44, new Vector2(0, 270), new Vector2(880, 80)).color = new Color(1f, 0.86f, 0.38f);
             Label(complete.transform, "*  *  *", 42, new Vector2(0, 200), new Vector2(760, 70)).color = new Color(1f, 0.92f, 0.62f);
