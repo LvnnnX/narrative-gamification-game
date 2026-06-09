@@ -107,15 +107,12 @@ namespace APBN
                 titleCard.SetActive(true);
                 var cg = titleCard.GetComponent<CanvasGroup>();
                 if (cg != null) cg.alpha = 0f;
-                var rt = titleCard.transform as RectTransform;
-                if (rt != null) rt.localScale = Vector3.one * 0.9f;
                 float t = 0f, d = 0.35f;
                 while (t < d)
                 {
                     t += Time.deltaTime;
                     var v = t / d;
                     if (cg != null) cg.alpha = v;
-                    if (rt != null) rt.localScale = Vector3.one * (0.9f + 0.1f * v);
                     yield return null;
                 }
                 if (cg != null) cg.alpha = 1f;

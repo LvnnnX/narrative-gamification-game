@@ -30,12 +30,16 @@ namespace APBN.EditorTools
 
             Panel("BG", canvasGo.transform, new Color(0.56f, 0.82f, 0.68f), Vector2.zero, new Vector2(1080, 1920));
             var bg = canvasGo.transform.GetChild(canvasGo.transform.childCount - 1).GetComponent<Image>();
-            var title = Label(canvasGo.transform, "Chapter", 40, new Vector2(0, 860), new Vector2(980, 80));
 
-            var titleCard = Panel("TitleCard", canvasGo.transform, new Color(0.05f, 0.04f, 0.02f, 0.92f), Vector2.zero, new Vector2(1080, 1920));
+            var titleCard = Panel("TitleCard", canvasGo.transform, new Color(0.05f, 0.04f, 0.02f, 0.94f), Vector2.zero, new Vector2(1080, 1920));
             titleCard.AddComponent<CanvasGroup>();
-            Label(titleCard.transform, "Chapter", 50, new Vector2(0, 300), new Vector2(900, 100));
-            var locLabel = Label(titleCard.transform, "Location", 34, new Vector2(0, 0), new Vector2(900, 80));
+            Panel("TitleFrame", titleCard.transform, new Color(0.96f, 0.92f, 0.82f, 0.12f), Vector2.zero, new Vector2(900, 520));
+            Label(titleCard.transform, "Adventure Paradise of Bali Nusantara", 30, new Vector2(0, 250), new Vector2(900, 60)).color = new Color(1f, 0.82f, 0.34f);
+            var title = Label(titleCard.transform, "Chapter", 54, new Vector2(0, 90), new Vector2(900, 150));
+            title.color = new Color(1f, 0.92f, 0.72f);
+            var locLabel = Label(titleCard.transform, "Location", 34, new Vector2(0, -80), new Vector2(900, 80));
+            locLabel.color = new Color(0.96f, 0.92f, 0.82f);
+            Label(titleCard.transform, "*  *  *", 42, new Vector2(0, -210), new Vector2(700, 70)).color = new Color(1f, 0.86f, 0.38f);
             titleCard.SetActive(false);
 
             var charRoot = new GameObject("Characters", typeof(RectTransform));
