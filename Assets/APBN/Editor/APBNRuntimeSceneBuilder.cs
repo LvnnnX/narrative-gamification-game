@@ -48,6 +48,9 @@ namespace APBN.EditorTools
             chapterProgress.color = new Color(1f, 0.88f, 0.58f);
             chapterProgress.alignment = TextAlignmentOptions.Left;
 
+            var loveMeter = Label(progressBadge.transform, "Canang Love Meter [----] 0/4", 22, new Vector2(70, -2), new Vector2(430, 48));
+            loveMeter.color = new Color(1f, 0.72f, 0.76f);
+            loveMeter.alignment = TextAlignmentOptions.Center;
             var pauseBtn = Button("PauseButton", progressBadge.transform, "II", new Vector2(345, 0), new Vector2(70, 58));
             pauseBtn.GetComponentInChildren<TMP_Text>().fontSize = 36;
 
@@ -102,9 +105,10 @@ namespace APBN.EditorTools
             var body = Label(textCard.transform, "Text", 32, Vector2.zero, new Vector2(840, 170));
             body.color = new Color(0.12f, 0.08f, 0.04f);
             body.alignment = TextAlignmentOptions.MidlineLeft;
-            var skipHint = Label(dialog.transform, "Tap Next to skip typing", 22, new Vector2(-230, -145), new Vector2(420, 60));
+            var skipHint = Label(dialog.transform, "Tap Next to skip typing", 22, new Vector2(-320, -145), new Vector2(310, 60));
             skipHint.color = new Color(0.96f, 0.82f, 0.50f, 0.78f);
             skipHint.alignment = TextAlignmentOptions.Left;
+            var figureOut = Button("FigureOutButton", dialog.transform, "Figure Out", new Vector2(60, -145), new Vector2(260, 86));
             var next = Button("NextButton", dialog.transform, "Lanjut", new Vector2(350, -145), new Vector2(230, 86));
             fade.transform.SetAsLastSibling();
 
@@ -182,6 +186,9 @@ namespace APBN.EditorTools
             so.FindProperty("bgImage").objectReferenceValue = bg;
             so.FindProperty("locationLabel").objectReferenceValue = locLabel;
             so.FindProperty("chapterProgressLabel").objectReferenceValue = chapterProgress;
+            so.FindProperty("loveMeterLabel").objectReferenceValue = loveMeter;
+            so.FindProperty("figureOutButton").objectReferenceValue = figureOut.GetComponent<Button>();
+            so.FindProperty("figureOutLabel").objectReferenceValue = figureOut.GetComponentInChildren<TMP_Text>();
             so.FindProperty("titleCard").objectReferenceValue = titleCard;
             so.FindProperty("tutorialOverlay").objectReferenceValue = tutorial;
             so.FindProperty("pauseOverlay").objectReferenceValue = pauseRoot;
@@ -195,6 +202,7 @@ namespace APBN.EditorTools
             for (int i = 0; i < 13; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i:00}.json");
             so.ApplyModifiedProperties();
             UnityEventTools.AddPersistentListener(next.GetComponent<Button>().onClick, runtime.NextDialog);
+            UnityEventTools.AddPersistentListener(figureOut.GetComponent<Button>().onClick, runtime.FigureOut);
             UnityEventTools.AddPersistentListener(restart.GetComponent<Button>().onClick, runtime.RestartChapter);
             UnityEventTools.AddPersistentListener(nextChapter.GetComponent<Button>().onClick, runtime.NextChapter);
             UnityEventTools.AddPersistentListener(menu.GetComponent<Button>().onClick, runtime.BackToMenu);

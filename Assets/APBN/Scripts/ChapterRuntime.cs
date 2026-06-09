@@ -26,6 +26,9 @@ namespace APBN
         [SerializeField] private Image bgImage;
         [SerializeField] private TMP_Text locationLabel;
         [SerializeField] private TMP_Text chapterProgressLabel;
+        [SerializeField] private TMP_Text loveMeterLabel;
+        [SerializeField] private Button figureOutButton;
+        [SerializeField] private TMP_Text figureOutLabel;
         [SerializeField] private GameObject titleCard;
         [SerializeField] private TutorialOverlay tutorialOverlay;
         [SerializeField] private GameObject pauseOverlay;
@@ -62,6 +65,8 @@ namespace APBN
             filledCount = 0;
             titleText.text = $"Chapter {chapter.chapterId} — {chapter.title}";
             UpdateChapterProgressLabel();
+            UpdateLoveMeterLabel();
+            UpdateFigureOutLabel("Figure Out");
             if (locationLabel != null)
                 locationLabel.text = LocationPalette.LocationLabel(chapter.location);
             UpdateBgForLocation(chapter.location);
@@ -153,6 +158,7 @@ namespace APBN
             var line = chapter.prolog[dialogIndex];
             speakerText.text = line.speaker;
             currentFullText = line.text;
+            UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
             if (!string.IsNullOrEmpty(line.speaker))
@@ -172,6 +178,7 @@ namespace APBN
             var line = chapter.introDialog[dialogIndex];
             speakerText.text = line.speaker;
             currentFullText = line.text;
+            UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
             foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
@@ -263,6 +270,7 @@ namespace APBN
             }
             string correction = chapter.dialogBranch.choices[idx].textIdn;
             currentFullText = correction;
+            UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
             // After branch, continue to normal dialog
@@ -535,6 +543,7 @@ namespace APBN
         private void CompleteChapter()
         {
             GameProgress.MarkComplete(chapter.chapterId);
+            UpdateLoveMeterLabel();
             SfxBus.Instance?.Complete();
             CheckAchievements();
             
@@ -556,6 +565,56 @@ namespace APBN
                 chapterProgressLabel.text = "Tutorial";
             else
                 chapterProgressLabel.text = $"Chapter {chapter.chapterId}/{storyTotal} - {GameProgress.CompletedCount()}/{storyTotal} done";
+        }
+
+
+        public void FigureOut()
+        {
+            SfxBus.Instance?.Click();
+            if (figureOutLabel == null) return;
+            figureOutLabel.text = BuildFigureOutHint(currentFullText);
+        }
+
+        private void UpdateFigureOutLabel(string text)
+        {
+            if (figureOutLabel != null) figureOutLabel.text = text;
+        }
+
+        private string BuildFigureOutHint(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return "Dengar pelan-pelan dulu.";
+            string lower = text.ToLowerInvariant();
+            var hints = new System.Collections.Generic.List<string>();
+            AddHint(lower, hints, "umah", "umah = rumah / tempat pulang");
+            AddHint(lower, hints, "dadong", "dadong = nenek");
+            AddHint(lower, hints, "aji", "aji = ayah");
+            AddHint(lower, hints, "meme", "meme = ibu");
+            AddHint(lower, hints, "suksma", "suksma = terima kasih");
+            AddHint(lower, hints, "ampura", "ampura = maaf / permisi");
+            AddHint(lower, hints, "rauh", "rauh = datang / hadir");
+            AddHint(lower, hints, "titiang", "titiang = saya dengan sopan");
+            AddHint(lower, hints, "melajah", "melajah = belajar");
+            AddHint(lower, hints, "mulih", "mulih = pulang");
+            AddHint(lower, hints, "ngajeng", "ngajeng = makan");
+            AddHint(lower, hints, "yeh", "yeh = air");
+            AddHint(lower, hints, "kiwa", "kiwa = kiri");
+            AddHint(lower, hints, "tengen", "tengen = kanan");
+            AddHint(lower, hints, "alon-alon", "alon-alon = pelan-pelan");
+            if (hints.Count == 0) return "Konteks: perhatikan siapa yang bicara, benda di sekitar, dan nada kalimat.";
+            return "Figure Out: " + string.Join(" | ", hints);
+        }
+
+        private void AddHint(string lower, System.Collections.Generic.List<string> hints, string token, string hint)
+        {
+            if (lower.Contains(token) && !hints.Contains(hint)) hints.Add(hint);
+        }
+
+        private void UpdateLoveMeterLabel()
+        {
+            if (loveMeterLabel == null) return;
+            int v = Mathf.Clamp(Affinity.Ayu, 0, 4);
+            string bloom = new string('*', v) + new string('-', 4 - v);
+            loveMeterLabel.text = $"Canang Love Meter [{bloom}] {v}/4";
         }
 
         private string CompletionStatsLine()
@@ -604,6 +663,7 @@ namespace APBN
             var line = chapter.epilog[dialogIndex];
             speakerText.text = line.speaker;
             currentFullText = line.text;
+            UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
             if (!string.IsNullOrEmpty(line.speaker))
