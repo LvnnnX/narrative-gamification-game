@@ -42,6 +42,7 @@ namespace APBN
 
         private void LoadChapter(int index)
         {
+            chapterIndex = index;
             chapter = JsonUtility.FromJson<ChapterJsonData>(chapterJsonFiles[index].text);
             dialogIndex = 0;
             filledCount = 0;
@@ -326,7 +327,7 @@ namespace APBN
         }
 
         public void BackToMenu() => SceneManager.LoadScene("MainMenu");
-        public void RestartChapter() => LoadChapter(chapterIndex);
+        public void RestartChapter() => StartCoroutine(TransitionToChapter(chapterIndex));
 
         private void UpdateBgForLocation(string location)
         {
@@ -339,9 +340,19 @@ namespace APBN
             if (next <= 12)
             {
                 GameProgress.SelectChapter(next);
-                LoadChapter(next - 1);
+                StartCoroutine(TransitionToChapter(next - 1));
             }
             else BackToMenu();
+        }
+
+        private IEnumerator TransitionToChapter(int index)
+        {
+            index = Mathf.Clamp(index, 0, chapterJsonFiles.Length - 1);
+            yield return Fade(1f);
+            // hide complete panel before rebuilding so the fade-in reveals the title card cleanly
+            if (completeRoot != null) completeRoot.SetActive(false);
+            LoadChapter(index);
+            yield return Fade(0f);   // reveal the freshly loaded chapter (overlay was left opaque)
         }
 
         private string PuzzleInstruction() => chapter.puzzleType switch
