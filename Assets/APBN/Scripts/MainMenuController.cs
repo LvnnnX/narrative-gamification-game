@@ -13,6 +13,7 @@ namespace APBN
         [Header("Continue")]
         [SerializeField] private Button continueButton;
         [SerializeField] private TMP_Text continueLabel;
+        [SerializeField] private TMP_Text progressSummaryLabel;
 
         [Header("Buku Kosakata")]
         [SerializeField] private GameObject bukuKosakataPanel;
@@ -76,13 +77,21 @@ namespace APBN
         private void RefreshContinueState()
         {
             bool has = HasProgress();
+            int completed = GameProgress.CompletedCount();
+            int target = ResumeChapter();
             if (continueButton != null) continueButton.interactable = has;
             if (continueLabel != null)
             {
-                continueLabel.text = has ? $"Continue (Ch {ResumeChapter():00})" : "Continue";
+                continueLabel.text = has ? $"Continue (Ch {target:00})" : "Continue";
                 var c = continueLabel.color;
                 c.a = has ? 1f : 0.5f;
                 continueLabel.color = c;
+            }
+            if (progressSummaryLabel != null)
+            {
+                progressSummaryLabel.text = has
+                    ? $"Progress {completed}/{GameProgress.TotalChapters} - Next: Chapter {target:00}"
+                    : "Progress 0/12 - Start a new journey";
             }
         }
 

@@ -63,6 +63,10 @@ namespace APBN.EditorTools
             var exit = Button("ExitButton", canvasGo.transform, "Exit", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(exit.GetComponent<Button>().onClick, controller.QuitGame);
 
+            var progressSummary = Label(canvasGo.transform, "Progress 0/12 - Start a new journey", 26, new Vector2(0, -520), new Vector2(760, 70));
+            progressSummary.color = new Color(1f, 0.92f, 0.72f);
+            so.FindProperty("progressSummaryLabel").objectReferenceValue = progressSummary;
+
             // ---- Buku Kosakata overlay ----
             var bukuPanel = BuildScrollPanel(canvasGo.transform, "BukuKosakataPanel", "Buku Kosakata",
                 out var vocabText, controller, "CloseBukuKosakata");
