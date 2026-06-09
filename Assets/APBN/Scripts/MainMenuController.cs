@@ -153,8 +153,9 @@ namespace APBN
         // ---- Chapter Replay ----
         public void OpenChapterGrid()
         {
-            if (chapterGridPanel == null || chapterGridContainer == null) return;
-            foreach (Transform child in chapterGridContainer) Destroy(child.gameObject);
+            if (chapterGridPanel == null || chapterGridContainer == null || chapterButtonPrefab == null) return;
+            foreach (Transform child in chapterGridContainer)
+                if (child.gameObject != chapterButtonPrefab) Destroy(child.gameObject);
 
             for (int i = 0; i < chapterJsonFiles.Length; i++)
             {
