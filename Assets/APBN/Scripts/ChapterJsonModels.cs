@@ -13,5 +13,7 @@ namespace APBN
         public string[] vocab;
         public string[] puzzleItems;
         public DialogLine[] introDialog;
+        public DialogLine[] prolog;
+        public DialogLine[] epilog;
     }
 }

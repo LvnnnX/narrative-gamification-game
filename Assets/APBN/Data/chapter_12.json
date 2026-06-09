@@ -63,5 +63,52 @@
       "text": "Jaga bahasa, jaga keluarga, jaga hati. Rahayu.",
       "emotion": "ending"
     }
+  ],
+  "epilog": [
+    {
+      "speaker": "",
+      "text": "Beberapa tahun kemudian.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Agus dan Ayu menikah dalam upacara keluarga Bali yang hangat.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Nek, matur suksma. Karena Nenek, Agus tidak hanya belajar bahasa. Agus belajar pulang.",
+      "emotion": "happy"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Rahayu, Gus. Jaga Ayu, jaga keluarga, jaga bahasa.",
+      "emotion": "bless"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kamu masih gugup?",
+      "emotion": "tease"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Sedikit.",
+      "emotion": "soft"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Bagus. Berarti kamu masih manusia.",
+      "emotion": "smile"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Kalau aku salah ucap nanti?",
+      "emotion": "joke"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Aku koreksi pelan-pelan. Seperti dulu.",
+      "emotion": "warm"
+    }
   ]
 }

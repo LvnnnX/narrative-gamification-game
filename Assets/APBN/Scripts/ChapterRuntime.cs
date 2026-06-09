@@ -35,6 +35,8 @@ namespace APBN
         private int dialogIndex;
         private int filledCount;
         private int chapterIndex;
+        private enum Phase { Prolog, Title, Dialog, Puzzle, Epilog, Complete }
+        private Phase phase;
 
         private void Start()
         {
@@ -58,7 +60,15 @@ namespace APBN
             dialogRoot.SetActive(false);
             puzzleRoot.SetActive(false);
             completeRoot.SetActive(false);
-            StartCoroutine(ShowTitleCardThenDialog());
+            if (chapter.prolog != null && chapter.prolog.Length > 0)
+            {
+                phase = Phase.Prolog;
+                StartCoroutine(StartProlog());
+            }
+            else
+            {
+                StartCoroutine(ShowTitleCardThenDialog());
+            }
         }
 
         public void NextDialog()
@@ -70,6 +80,26 @@ namespace APBN
                 bodyText.text = currentFullText;
                 return;
             }
+
+            if (phase == Phase.Prolog)
+            {
+                dialogIndex++;
+                if (dialogIndex >= (chapter.prolog?.Length ?? 0))
+                {
+                    StartCoroutine(ShowTitleCardThenDialog());
+                    return;
+                }
+                ShowPrologLine();
+                return;
+            }
+
+            if (phase == Phase.Epilog)
+            {
+                dialogIndex++;
+                ShowEpilogLine();
+                return;
+            }
+
             dialogIndex++;
             if (dialogIndex >= chapter.introDialog.Length)
             {
@@ -77,6 +107,36 @@ namespace APBN
                 return;
             }
             ShowDialog();
+        }
+
+        private IEnumerator StartProlog()
+        {
+            dialogRoot.SetActive(true);
+            bodyText.text = "";
+            speakerText.text = "";
+            dialogIndex = 0;
+            yield return new WaitForSeconds(0.6f);
+            ShowPrologLine();
+        }
+
+        private void ShowPrologLine()
+        {
+            if (chapter.prolog == null || dialogIndex >= chapter.prolog.Length) return;
+            var line = chapter.prolog[dialogIndex];
+            speakerText.text = line.speaker;
+            currentFullText = line.text;
+            if (typeRoutine != null) StopCoroutine(typeRoutine);
+            typeRoutine = StartCoroutine(TypeText(currentFullText));
+            if (!string.IsNullOrEmpty(line.speaker))
+            {
+                foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
+                    view.SetActiveSpeaker(view.characterName == line.speaker);
+            }
+            else
+            {
+                foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
+                    view.SetActiveSpeaker(false);
+            }
         }
 
         private void ShowDialog()
@@ -129,6 +189,8 @@ namespace APBN
                 titleCard.SetActive(false);
             }
             dialogRoot.SetActive(true);
+            phase = Phase.Dialog;
+            dialogIndex = 0;
             ShowDialog();
             if (chapter.chapterId == 1) tutorialOverlay?.ShowIfNeeded();
         }
@@ -177,14 +239,12 @@ namespace APBN
 
             // Only show characters who actually speak in this chapter, in first-appearance order.
             var speakers = new System.Collections.Generic.List<string>();
+            if (chapter.prolog != null)
+                CollectSpeakers(chapter.prolog, speakers);
             if (chapter.introDialog != null)
-            {
-                foreach (var line in chapter.introDialog)
-                {
-                    if (!string.IsNullOrEmpty(line.speaker) && !speakers.Contains(line.speaker))
-                        speakers.Add(line.speaker);
-                }
-            }
+                CollectSpeakers(chapter.introDialog, speakers);
+            if (chapter.epilog != null)
+                CollectSpeakers(chapter.epilog, speakers);
             if (speakers.Count == 0) return;
 
             // Spread evenly across stage width based on how many speakers there are.
@@ -196,6 +256,15 @@ namespace APBN
                 float x = startX + step * i;
                 float y = (i % 2 == 0) ? -40f : -70f; // slight stagger so heads don't align flat
                 AddCharacter(speakers[i], new Vector2(x, y), CharacterColor(speakers[i]));
+            }
+        }
+
+        private void CollectSpeakers(DialogLine[] lines, System.Collections.Generic.List<string> speakers)
+        {
+            foreach (var line in lines)
+            {
+                if (!string.IsNullOrEmpty(line.speaker) && !speakers.Contains(line.speaker))
+                    speakers.Add(line.speaker);
             }
         }
 
@@ -298,6 +367,65 @@ namespace APBN
         {
             GameProgress.MarkComplete(chapter.chapterId);
             SfxBus.Instance?.Complete();
+            
+            // Show epilog if this chapter has one
+            if (chapter.epilog != null && chapter.epilog.Length > 0)
+            {
+                StartCoroutine(ShowEpilogThenComplete());
+                return;
+            }
+            
+            ShowCompletePanel();
+        }
+
+        private IEnumerator ShowEpilogThenComplete()
+        {
+            yield return Fade(1f);
+            puzzleRoot.SetActive(false);
+            dialogRoot.SetActive(true);
+            bodyText.text = "";
+            speakerText.text = "";
+            phase = Phase.Epilog;
+            dialogIndex = 0;
+            yield return Fade(0f);
+            yield return new WaitForSeconds(0.4f);
+            ShowEpilogLine();
+        }
+
+        private void ShowEpilogLine()
+        {
+            if (chapter.epilog == null || dialogIndex >= chapter.epilog.Length)
+            {
+                StartCoroutine(TransitionToCompletePanel());
+                return;
+            }
+            var line = chapter.epilog[dialogIndex];
+            speakerText.text = line.speaker;
+            currentFullText = line.text;
+            if (typeRoutine != null) StopCoroutine(typeRoutine);
+            typeRoutine = StartCoroutine(TypeText(currentFullText));
+            if (!string.IsNullOrEmpty(line.speaker))
+            {
+                foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
+                    view.SetActiveSpeaker(view.characterName == line.speaker);
+            }
+            else
+            {
+                foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
+                    view.SetActiveSpeaker(false);
+            }
+        }
+
+        private IEnumerator TransitionToCompletePanel()
+        {
+            yield return Fade(1f);
+            dialogRoot.SetActive(false);
+            ShowCompletePanel();
+            yield return Fade(0f);
+        }
+
+        private void ShowCompletePanel()
+        {
             bool finalChapter = chapter.chapterId >= chapterJsonFiles.Length;
             rewardText.text = finalChapter
                 ? "Semua chapter selesai. Terima kasih sudah belajar bersama Agus."

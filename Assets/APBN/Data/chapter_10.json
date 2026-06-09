@@ -42,6 +42,21 @@
       "speaker": "Ayu",
       "text": "Jangan lupa kata hari ini: becik.",
       "emotion": "smile"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Becik artinya baik.",
+      "emotion": "learn"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Bagus. Kamu becik hari ini.",
+      "emotion": "smile"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Itu sudah cukup untuk hari ini.",
+      "emotion": "warm"
     }
   ]
 }

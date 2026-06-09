@@ -11,6 +11,7 @@
     "duri/belakang",
     "pisan/satu",
     "kalih/dua",
+    "tiga/telu",
     "pasar",
     "tumbas/beli"
   ],
@@ -46,6 +47,21 @@
       "speaker": "Agus",
       "text": "Tengen kanan. Ajeng depan. Kiwa kiri.",
       "emotion": "learn"
+    },
+    {
+      "speaker": "Pedagang",
+      "text": "Ajengan napi, Gus?",
+      "emotion": "friendly"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Beliau tanya mau makanan apa.",
+      "emotion": "helpful"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Titiang... mau beli buah.",
+      "emotion": "brave"
     }
   ]
 }
