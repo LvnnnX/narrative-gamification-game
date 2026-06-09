@@ -247,6 +247,31 @@ namespace APBN
             SfxBus.Instance?.Complete();
             rewardText.text = "Kosakata: " + string.Join(" • ", chapter.vocab);
             completeRoot.SetActive(true);
+            StartCoroutine(RevealComplete());
+        }
+
+        private IEnumerator RevealComplete()
+        {
+            var cg = completeRoot.GetComponent<CanvasGroup>();
+            if (cg == null) cg = completeRoot.AddComponent<CanvasGroup>();
+            var rt = completeRoot.transform as RectTransform;
+            cg.alpha = 0f;
+            float t = 0f, d = 0.32f;
+            while (t < d)
+            {
+                t += Time.deltaTime;
+                var v = Mathf.Clamp01(t / d);
+                cg.alpha = v;
+                // overshoot pop: 0.85 -> 1.05 -> 1.0
+                if (rt != null)
+                {
+                    var s = 0.85f + 0.2f * Mathf.Sin(v * Mathf.PI * 0.5f) + 0.05f * Mathf.Sin(v * Mathf.PI);
+                    rt.localScale = Vector3.one * s;
+                }
+                yield return null;
+            }
+            cg.alpha = 1f;
+            if (rt != null) rt.localScale = Vector3.one;
         }
 
         public void BackToMenu() => SceneManager.LoadScene("MainMenu");
