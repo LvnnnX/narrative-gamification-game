@@ -24,6 +24,7 @@ namespace APBN.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var canvasGo = NewCanvas();
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            BuildMenuSfxBus();
 
             RawTexture("BG_Menu", canvasGo.transform, "Assets/Resources/APBN/Menu/menu_bali_gateway.png", Vector2.zero, new Vector2(1080, 1920));
             Panel("TitleShadow", canvasGo.transform, new Color(0.05f, 0.035f, 0.02f, 0.58f), new Vector2(0, 650), new Vector2(940, 320));
@@ -170,6 +171,7 @@ namespace APBN.EditorTools
                     AssetDatabase.LoadAssetAtPath<TextAsset>(paths[i]);
         }
 
+        static void BuildMenuSfxBus(){var go=new GameObject("SfxBus",typeof(AudioSource),typeof(SfxBus));var sfx=go.GetComponent<SfxBus>();var so=new SerializedObject(sfx);so.FindProperty("source").objectReferenceValue=go.GetComponent<AudioSource>();so.FindProperty("click").objectReferenceValue=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/click.wav");so.ApplyModifiedProperties();}
         static GameObject NewCanvas(){var go=new GameObject("Canvas",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));go.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;var s=go.GetComponent<CanvasScaler>();s.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;s.referenceResolution=new Vector2(1080,1920);s.matchWidthOrHeight=.5f;return go;}
         static GameObject RawTexture(string n,Transform p,string assetPath,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(RawImage));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;var raw=go.GetComponent<RawImage>();raw.texture=AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);raw.color=raw.texture!=null?Color.white:BgTop;return go;}
         static GameObject Panel(string n,Transform p,Color c,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;go.GetComponent<Image>().color=c;return go;}

@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace APBN
 {
@@ -14,14 +15,24 @@ namespace APBN
         [SerializeField] private float duration = 0.08f;
 
         private RectTransform rect;
+        private Button button;
         private Vector3 baseScale = Vector3.one;
         private Coroutine routine;
 
         private void Awake()
         {
             rect = transform as RectTransform;
+            button = GetComponent<Button>();
             if (rect != null) baseScale = rect.localScale;
+            if (button != null) button.onClick.AddListener(PlayClick);
         }
+
+        private void OnDestroy()
+        {
+            if (button != null) button.onClick.RemoveListener(PlayClick);
+        }
+
+        private void PlayClick() => SfxBus.Instance?.Click();
 
         public void OnPointerDown(PointerEventData eventData) => AnimateTo(baseScale * pressedScale);
         public void OnPointerUp(PointerEventData eventData) => AnimateTo(baseScale);
