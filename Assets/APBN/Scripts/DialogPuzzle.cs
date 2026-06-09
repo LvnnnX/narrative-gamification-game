@@ -48,7 +48,8 @@ namespace APBN
                     if (correct)
                     {
                         SfxBus.Instance?.Correct();
-                        rt.ShowFeedback("Becik. Jawabanmu sopan dan tepat.", new Color(0.32f, 0.72f, 0.42f));
+                        Affinity.AddAyu(1);
+                        rt.ShowFeedback("Becik. Jawabanmu sopan dan tepat. " + Affinity.AyuPhase(), new Color(0.32f, 0.72f, 0.42f));
                         rt.SetInteractable(card, false);
                         rt.StartCoroutine(rt.CompleteChapterDelayed(1f));
                     }

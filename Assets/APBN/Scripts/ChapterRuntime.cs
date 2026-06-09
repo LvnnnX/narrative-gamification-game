@@ -452,6 +452,8 @@ namespace APBN
         {
             GameProgress.MarkComplete(chapter.chapterId);
             SfxBus.Instance?.Complete();
+            CheckAchievements();
+            TransitionPolish.Pulse(completeRoot);
             
             // Show epilog if this chapter has one
             if (chapter.epilog != null && chapter.epilog.Length > 0)
@@ -461,6 +463,21 @@ namespace APBN
             }
             
             ShowCompletePanel();
+        }
+
+        private void CheckAchievements()
+        {
+            var bus = AchievementBus.Instance;
+            if (bus == null) return;
+
+            if (chapter.chapterId == 1)
+                bus.Unlock("first_step", "Achievement: Langkah Pertama", "Chapter 1 selesai.");
+
+            if (chapter.puzzleType == "pairs")
+                bus.Unlock("pair_keeper", "Achievement: Penjaga Pasangan", "Kamu menyelesaikan puzzle pasangan kata.");
+
+            if (chapter.chapterId == GameProgress.TotalChapters)
+                bus.Unlock("rahayu_story", "Achievement: Rahayu", "Cerita Agus selesai sampai akhir.");
         }
 
         private IEnumerator ShowEpilogThenComplete()
@@ -522,7 +539,7 @@ namespace APBN
 
             bool finalChapter = chapter.chapterId >= 12;
             rewardText.text = finalChapter
-                ? "Semua chapter selesai. Terima kasih sudah belajar bersama Agus."
+                ? "Semua chapter selesai. Terima kasih sudah belajar bersama Agus.\n\n" + Affinity.AyuPhase()
                 : (chapter.vocab == null ? "-" : string.Join("\n", chapter.vocab));
             if (nextChapterLabel != null) nextChapterLabel.text = finalChapter ? "Menu" : "Next";
             completeRoot.SetActive(true);

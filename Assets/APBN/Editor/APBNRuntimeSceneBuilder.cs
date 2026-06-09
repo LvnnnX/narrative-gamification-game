@@ -106,6 +106,19 @@ namespace APBN.EditorTools
             tutorialRoot.transform.SetAsLastSibling();
             tutorialRoot.SetActive(false);
 
+            var achievementRoot = Panel("AchievementPopup", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.96f), new Vector2(0, 720), new Vector2(860, 190));
+            Label(achievementRoot.transform, "Achievement", 34, new Vector2(0, 45), new Vector2(800, 60)).color = new Color(1f, 0.86f, 0.38f);
+            var achBody = Label(achievementRoot.transform, "Unlocked", 26, new Vector2(0, -35), new Vector2(800, 70));
+            achBody.color = new Color(0.96f, 0.92f, 0.82f);
+            var ach = achievementRoot.AddComponent<AchievementBus>();
+            var achSo = new SerializedObject(ach);
+            achSo.FindProperty("popupRoot").objectReferenceValue = achievementRoot;
+            achSo.FindProperty("titleText").objectReferenceValue = achievementRoot.transform.GetChild(0).GetComponent<TMP_Text>();
+            achSo.FindProperty("bodyText").objectReferenceValue = achBody;
+            achSo.ApplyModifiedProperties();
+            achievementRoot.transform.SetAsLastSibling();
+            achievementRoot.SetActive(false);
+
             var runtimeGo = new GameObject("ChapterRuntime");
             var runtime = runtimeGo.AddComponent<ChapterRuntime>();
             var so = new SerializedObject(runtime);
