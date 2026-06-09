@@ -421,7 +421,7 @@ namespace APBN
 
         private IEnumerator AnimateItemIn(GameObject item, float delay)
         {
-            if (delay > 0f) yield return new WaitForSeconds(delay);
+            if (delay > 0f) yield return new WaitForSecondsRealtime(delay);
             var drag = item.GetComponent<DraggableItem>();
             if (drag != null) yield return drag.SpawnBounce();
         }
@@ -517,7 +517,7 @@ namespace APBN
             phase = Phase.Epilog;
             dialogIndex = 0;
             yield return Fade(0f);
-            yield return new WaitForSeconds(0.4f);
+            yield return new WaitForSecondsRealtime(0.4f);
             ShowEpilogLine();
         }
 

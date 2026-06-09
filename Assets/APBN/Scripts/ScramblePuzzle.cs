@@ -133,7 +133,7 @@ namespace APBN
 
         private static IEnumerator ResetTiles(List<GameObject> tiles, List<char> letters, TMP_Text label)
         {
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSecondsRealtime(1f);
             letters.Clear();
             label.text = "";
             foreach (var t in tiles) t.SetActive(true);
