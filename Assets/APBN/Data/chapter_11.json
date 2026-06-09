@@ -1,28 +1,37 @@
 {
   "chapterId": 11,
   "title": "Bicara dengan Nenek",
-  "location": "natah malam",
+  "location": "teras rumah, malam",
   "puzzleType": "dialog",
   "puzzleId": "chapter_11_dialog",
-  "vocab": ["titiang/saya (halus)", "matur suksma/terima kasih", "suksma/terima kasih", "rahayu/selamat/sejahtera"],
+  "vocab": ["titiang/saya (halus)", "ampura/maaf", "matur suksma/terima kasih", "tresna/cinta", "melajah/belajar", "mulih/pulang"],
   "puzzleItems": [],
+  "prolog": [
+    {"speaker": "", "text": "Malam terakhir sebelum musim hujan. Lampu minyak di teras berkedip pelan.", "emotion": "narrate"},
+    {"speaker": "", "text": "Agus duduk di depan Nenek. Tidak ada Ayu di sampingnya kali ini.", "emotion": "narrate"},
+    {"speaker": "", "text": "Ia sudah menyusun kata-kata sepanjang sore. Sekarang waktunya bicara.", "emotion": "narrate"}
+  ],
   "introDialog": [
-    {"speaker": "Nenek", "text": "Malam ini Nenek mau bicara serius.", "emotion": "gentle"},
-    {"speaker": "Agus", "text": "Ada apa, Nek?", "emotion": "curious"},
-    {"speaker": "Nenek", "text": "Kamu sudah dua minggu di sini. Apa yang kamu rasakan?", "emotion": "wise"},
-    {"speaker": "Agus", "text": "Saya... merasa lebih dekat dengan ayah. Dan dengan Nenek.", "emotion": "soft"},
-    {"speaker": "Nenek", "text": "Bahasa ini bukan cuma kata-kata. Ini jembatan ke leluhurmu.", "emotion": "wise"},
-    {"speaker": "Agus", "text": "Titiang ngerti, Nek. Saya mengerti.", "emotion": "grateful"},
-    {"speaker": "Nenek", "text": "Rahayu, Gus. Selamat. Sejahtera.", "emotion": "warm"}
+    {"speaker": "Agus", "text": "Ayu, aku mau bicara ke Nenek sendiri. Kalau aku salah, jangan langsung bantu.", "emotion": "determined"},
+    {"speaker": "Ayu", "text": "Aku bantu kalau kamu benar-benar tersesat. Tapi jalan pertamanya harus kamu ambil sendiri.", "emotion": "supportive"},
+    {"speaker": "", "text": "Agus menarik napas panjang. Menghadap Nenek.", "emotion": "narrate"},
+    {"speaker": "Agus", "text": "Nek... titiang matur suksma. Ampura, dumun Agus rauh mriki antuk rasa kapaksa.", "emotion": "nervous"},
+    {"speaker": "", "text": "Nenek diam. Matanya berkaca-kaca tapi ia tidak memotong.", "emotion": "narrate"},
+    {"speaker": "Agus", "text": "Mangkin Agus kayun melajah basa Bali. Agus kayun dados bagian saking keluarga niki.", "emotion": "brave"},
+    {"speaker": "", "text": "Air mata Nenek jatuh. Tapi ia tersenyum.", "emotion": "narrate"},
+    {"speaker": "Nenek", "text": "Gus, basa Bali ragane durung sampurna. Nanging kayun ragane sampun becik.", "emotion": "emotional"},
+    {"speaker": "Nenek", "text": "Ninik nenten perlu cucu sane sampurna. Ninik perlu cucu sane purun mulih.", "emotion": "warm"},
+    {"speaker": "", "text": "Ayu tidak menerjemahkan semuanya. Ia hanya mengusap mata.", "emotion": "narrate"},
+    {"speaker": "Ayu", "text": "Nenek bilang kamu sudah pulang.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Untuk pertama kalinya, aku tidak hanya mengerti kata. Aku mengerti maksud Nenek.", "emotion": "reflect"}
+  ],
+  "epilog": [
+    {"speaker": "", "text": "Malam itu tidak ada lagi yang bicara. Hanya suara jangkrik dan lampu minyak.", "emotion": "narrate"},
+    {"speaker": "", "text": "Agus memegang tangan Nenek. Hangat. Seperti rumah yang selama ini ia cari.", "emotion": "narrate"}
   ],
   "puzzleData": {
-    "dialogueLine": "Nenek: 'Bahasa ini jembatan ke leluhurmu. Apa yang ingin kamu katakan?'",
-    "dialogueOptions": ["Titiang matur suksma, Nek. Saya berterima kasih.", "Saya tidak tahu.", "Bahasa Bali susah, Nek."],
-    "dialogueCorrect": 0,
-    "dialogueFeedback": [
-      "Sempurna. Agus sudah bisa berbahasa Bali halus dengan hormat.",
-      "Agus sudah belajar banyak. Dia pasti punya perasaan yang ingin diungkapkan.",
-      "Memang susah. Tapi Agus sudah membuktikan dia bisa."
-    ]
+    "dialogueLine": "Agus ingin menyampaikan terima kasih dalam bahasa Bali halus. Pilih kata yang tepat:",
+    "dialogueOptions": ["Titiang matur suksma, Nek.", "Aku terima kasih.", "Suksma aja deh.", "Matur nuwun, Bu."],
+    "dialogueCorrect": 0
   }
 }

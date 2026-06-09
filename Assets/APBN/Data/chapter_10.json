@@ -1,28 +1,36 @@
 {
   "chapterId": 10,
-  "title": "Agus mulai mengerti",
-  "location": "dapur",
+  "title": "Agus mulai mendengar",
+  "location": "jalan desa menuju rumah Pak Made",
   "puzzleType": "dialog",
   "puzzleId": "chapter_10_dialog",
-  "vocab": ["becik/baik", "sampun/sudah", "titiang/saya (halus)", "matur suksma/terima kasih"],
+  "vocab": ["rauh/datang", "ngajeng/makan", "sareng/bersama", "becik/baik", "suksma/terima kasih", "keluarga"],
   "puzzleItems": [],
+  "prolog": [
+    {"speaker": "", "text": "Pagi setelah konflik. Agus berjalan lebih pelan dari biasanya.", "emotion": "narrate"},
+    {"speaker": "", "text": "Ayu memperhatikan dari samping. Agus tidak lagi buru-buru menjawab.", "emotion": "narrate"},
+    {"speaker": "", "text": "Hari ini tugasnya: menyampaikan undangan makan keluarga ke Pak Made.", "emotion": "narrate"}
+  ],
   "introDialog": [
-    {"speaker": "Ayu", "text": "Hari ini kamu kelihatan lebih tenang.", "emotion": "smile"},
-    {"speaker": "Agus", "text": "Saya mulai ngerti. Becik artinya baik.", "emotion": "proud"},
-    {"speaker": "Ayu", "text": "Jangan lupa kata hari ini: becik.", "emotion": "smile"},
-    {"speaker": "Agus", "text": "Becik artinya baik.", "emotion": "learn"},
-    {"speaker": "Nenek", "text": "Sampun becik, Gus. Sudah baik. Kamu sudah mulai paham.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Matur suksma, Nek. Terima kasih.", "emotion": "grateful"},
-    {"speaker": "Nenek", "text": "Bahasa bukan cuma kata-kata. Bahasa adalah cara kita menghormati.", "emotion": "wise"}
+    {"speaker": "Ayu", "text": "Kamu lebih diam hari ini.", "emotion": "curious"},
+    {"speaker": "Agus", "text": "Aku sedang belajar mendengar sebelum menjawab.", "emotion": "calm"},
+    {"speaker": "Ayu", "text": "Itu kalimat paling dewasa yang pernah kamu ucapkan.", "emotion": "proud"},
+    {"speaker": "Nenek", "text": "Gus, matur ring Pak Made, mangda rauh ngajeng sareng wengi niki.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Mengundang Pak Made. Datang makan bersama malam ini.", "emotion": "focused"},
+    {"speaker": "Nenek", "text": "Nah, sampun nyidang nangkep makna.", "emotion": "proud"},
+    {"speaker": "Ayu", "text": "Nenek bilang kamu sudah bisa menangkap makna. Bukan cuma kata.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Aku masih ingin mencari kamu saat bingung. Tapi kali ini aku cari kata dulu.", "emotion": "honest"},
+    {"speaker": "Ayu", "text": "Itu yang membuatmu berbeda dari Agus minggu lalu.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Pak Made, mangda rauh ngajeng sareng wengi niki. Keluarga kami mengundang Bapak.", "emotion": "brave"},
+    {"speaker": "Pak Made", "text": "Matur suksma, Gus. Sampun becik basa Baline. Tiang pasti rauh.", "emotion": "warm"}
+  ],
+  "epilog": [
+    {"speaker": "", "text": "Pak Made menerima undangan dengan senyum lebar.", "emotion": "narrate"},
+    {"speaker": "Ayu", "text": "Aku bangga. Kamu tidak mencari aku saat kalimat pertama.", "emotion": "proud"}
   ],
   "puzzleData": {
-    "dialogueLine": "Nenek: 'Sampun becik, Gus. Kamu sudah mulai paham.'",
-    "dialogueOptions": ["Matur suksma, Nek.", "Iya, biasa saja.", "Saya masih belum ngerti."],
-    "dialogueCorrect": 0,
-    "dialogueFeedback": [
-      "Tepat! Jawaban sopan dan penuh rasa terima kasih.",
-      "Kurang sopan. Agus sudah belajar menghormati Nenek.",
-      "Agus sebenarnya sudah mulai mengerti. Jawaban ini tidak pantas."
-    ]
+    "dialogueLine": "Pak Made bertanya: 'Sapunapi kabare, Gus?' (Bagaimana kabarmu?)",
+    "dialogueOptions": ["Tiang becik-becik. Matur suksma.", "Saya dari Jakarta.", "Belum tahu.", "Tidak ngerti."],
+    "dialogueCorrect": 0
   }
 }

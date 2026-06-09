@@ -1,33 +1,41 @@
 {
   "chapterId": 12,
   "title": "Restu",
-  "location": "pura desa",
+  "location": "natah pagi, rumah Nenek",
   "puzzleType": "scramble",
   "puzzleId": "chapter_12_scramble",
-  "vocab": ["tresna/cinta", "keluarga", "rahayu/sejahtera", "pulang", "bahasa"],
+  "vocab": ["restu", "tresna/cinta", "keluarga", "rahayu/sejahtera", "jaga", "mulih/pulang"],
   "puzzleItems": [],
+  "prolog": [
+    {"speaker": "", "text": "Pagi terakhir sebelum Agus kembali ke kota. Natah disinari matahari lembut.", "emotion": "narrate"},
+    {"speaker": "", "text": "Buku kosakata ayah kini penuh catatan baru. Tulisan Agus di samping tulisan ayah.", "emotion": "narrate"},
+    {"speaker": "", "text": "Nenek duduk di bale. Ayu berdiri di sampingnya. Agus tahu ini waktunya.", "emotion": "narrate"}
+  ],
   "introDialog": [
-    {"speaker": "Nenek", "text": "Hari ini istimewa. Kamu akan dapat restu.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Restu untuk apa, Nek?", "emotion": "curious"},
-    {"speaker": "Nenek", "text": "Untuk melanjutkan apa yang ayahmu mulai.", "emotion": "wise"},
-    {"speaker": "Ayu", "text": "Aku juga mau ikut.", "emotion": "smile"},
-    {"speaker": "Nenek", "text": "Kata terakhir yang harus kamu susun: rahayu.", "emotion": "gentle"},
-    {"speaker": "Agus", "text": "Rahayu. Selamat dan sejahtera.", "emotion": "determined"},
-    {"speaker": "Nenek", "text": "Jaga bahasa, jaga keluarga, jaga hati. Rahayu.", "emotion": "ending"}
+    {"speaker": "Agus", "text": "Dulu buku ini milik Ayah. Sekarang rasanya seperti jembatan.", "emotion": "reflect"},
+    {"speaker": "Ayu", "text": "Jembatan ke mana?", "emotion": "curious"},
+    {"speaker": "Agus", "text": "Ke rumah. Ke Nenek. Ke kamu juga.", "emotion": "honest"},
+    {"speaker": "", "text": "Nenek menatap Agus. Matanya tenang tapi penuh arti.", "emotion": "narrate"},
+    {"speaker": "Agus", "text": "Nek, Agus ingin tetap dekat dengan Ayu. Bukan buru-buru. Agus hanya ingin menjalaninya dengan cara yang baik.", "emotion": "brave"},
+    {"speaker": "Nenek", "text": "Yen ragane sareng Ayu saling ngajenin, saling ngajahin, sareng jaga keluarga, Ninik ngicen restu.", "emotion": "wise"},
+    {"speaker": "Nenek", "text": "Tresna sane becik kedah madue rasa hormat.", "emotion": "gentle"},
+    {"speaker": "Ayu", "text": "Matur suksma, Nek.", "emotion": "grateful"},
+    {"speaker": "Agus", "text": "Matur suksma, Nek. Agus akan jaga bahasa, keluarga, dan hati.", "emotion": "determined"},
+    {"speaker": "Nenek", "text": "Susun kata terakhir: rahayu. Rahayu itu selamat dan sejahtera. Itu doa Nenek untukmu.", "emotion": "warm"}
   ],
   "epilog": [
     {"speaker": "", "text": "Beberapa tahun kemudian.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus berdiri di pura yang sama. Kali ini mengenakan pakaian adat Bali.", "emotion": "narrate"},
-    {"speaker": "Nenek", "text": "Hari ini kamu menikah, Gus. Ayah dan ibumu pasti bangga.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Dulu saya datang sebagai orang asing. Sekarang ini rumah.", "emotion": "soft"},
-    {"speaker": "Ayu", "text": "Kamu tidak pernah jadi orang asing. Cuma butuh waktu untuk ingat.", "emotion": "smile"},
-    {"speaker": "Agus", "text": "Buku Ayah. Halaman terakhir: Rahayu. Saya sudah pulang.", "emotion": "ending"},
-    {"speaker": "", "text": "Agus belajar bahwa bahasa bukan sekadar kata.", "emotion": "narrate"},
-    {"speaker": "", "text": "Bahasa adalah cara mengenal diri sendiri.", "emotion": "narrate"},
-    {"speaker": "", "text": "Terima kasih sudah menemani perjalanan Agus. Rahayu.", "emotion": "narrate"}
+    {"speaker": "Agus", "text": "Nek, matur suksma. Karena Nenek, Agus tidak hanya belajar bahasa. Agus belajar pulang.", "emotion": "reflect"},
+    {"speaker": "Nenek", "text": "Rahayu, Gus. Jaga Ayu, jaga keluarga, jaga basa.", "emotion": "warm"},
+    {"speaker": "Ayu", "text": "Masih gugup?", "emotion": "playful"},
+    {"speaker": "Agus", "text": "Sedikit.", "emotion": "honest"},
+    {"speaker": "Ayu", "text": "Bagus. Kalau salah, aku koreksi pelan-pelan. Seperti dulu.", "emotion": "gentle"},
+    {"speaker": "", "text": "Buku kosakata ayah kini terletak di meja ruang keluarga.", "emotion": "narrate"},
+    {"speaker": "", "text": "Di halaman terakhir, tulisan tangan Agus: 'Om Swastyastu. Matur suksma. Dadong. Umah. Mulih.'", "emotion": "narrate"},
+    {"speaker": "", "text": "Pintu yang dulu terkunci, kini terbuka. Bukan karena kunci. Karena kata.", "emotion": "narrate"}
   ],
   "puzzleData": {
     "scrambleAnswer": "rahayu",
-    "scrambleHint": "Selamat dan sejahtera"
+    "scrambleHint": "Doa dan restu Nenek: selamat dan sejahtera"
   }
 }
