@@ -25,9 +25,13 @@ namespace APBN.EditorTools
             var canvasGo = NewCanvas();
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
 
-            Panel("BG_Menu", canvasGo.transform, BgTop, Vector2.zero, new Vector2(1080, 1920));
-            Label(canvasGo.transform, "Adventure Paradise\nof Bali Nusantara", 60, new Vector2(0, 720), new Vector2(980, 240));
-            Label(canvasGo.transform, "Belajar Bahasa & Budaya Bali", 32, new Vector2(0, 540), new Vector2(900, 70));
+            RawTexture("BG_Menu", canvasGo.transform, "Assets/Resources/APBN/Menu/menu_bali_gateway.png", Vector2.zero, new Vector2(1080, 1920));
+            Panel("TitleShadow", canvasGo.transform, new Color(0.05f, 0.035f, 0.02f, 0.58f), new Vector2(0, 650), new Vector2(940, 320));
+            var title = Label(canvasGo.transform, "Adventure Paradise\nof Bali Nusantara", 62, new Vector2(0, 710), new Vector2(980, 230));
+            title.color = new Color(1f, 0.92f, 0.72f);
+            var subtitle = Label(canvasGo.transform, "Belajar Bahasa & Budaya Bali", 32, new Vector2(0, 545), new Vector2(900, 70));
+            subtitle.color = new Color(1f, 0.86f, 0.52f);
+            Panel("MenuCard", canvasGo.transform, new Color(0.08f, 0.05f, 0.03f, 0.64f), new Vector2(0, -120), new Vector2(720, 850));
 
             var controllerGo = new GameObject("MainMenuController");
             var controller = controllerGo.AddComponent<MainMenuController>();
@@ -138,9 +142,10 @@ namespace APBN.EditorTools
         }
 
         static GameObject NewCanvas(){var go=new GameObject("Canvas",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));go.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;var s=go.GetComponent<CanvasScaler>();s.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;s.referenceResolution=new Vector2(1080,1920);s.matchWidthOrHeight=.5f;return go;}
+        static GameObject RawTexture(string n,Transform p,string assetPath,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(RawImage));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;var raw=go.GetComponent<RawImage>();raw.texture=AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);raw.color=raw.texture!=null?Color.white:BgTop;return go;}
         static GameObject Panel(string n,Transform p,Color c,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;go.GetComponent<Image>().color=c;return go;}
         static TMP_Text Label(Transform p,string text,int size,Vector2 pos,Vector2 wh){var go=new GameObject("Label",typeof(RectTransform),typeof(CanvasRenderer),typeof(TextMeshProUGUI));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=wh;rt.anchoredPosition=pos;var tmp=go.GetComponent<TextMeshProUGUI>();tmp.text=text;tmp.fontSize=size;tmp.alignment=TextAlignmentOptions.Center;tmp.color=Color.black;return tmp;}
-        static GameObject Button(string n,Transform p,string text,Vector2 pos,Vector2 size){var go=Panel(n,p,ButtonGold,pos,size);go.AddComponent<Button>();Label(go.transform,text,30,Vector2.zero,size);return go;}
+        static GameObject Button(string n,Transform p,string text,Vector2 pos,Vector2 size){Panel(n+"Shadow",p,new Color(0.05f,0.03f,0.02f,0.45f),pos+new Vector2(0,-10),size);var go=Panel(n,p,ButtonGold,pos,size);go.AddComponent<Button>();var label=Label(go.transform,text,30,Vector2.zero,size);label.fontStyle=FontStyles.Bold;label.color=new Color(0.16f,0.09f,0.03f);return go;}
 
         static Toggle BuildToggle(Transform parent, string name, Vector2 pos)
         {
