@@ -21,6 +21,7 @@ namespace APBN
         [SerializeField] private Transform itemTray;
         [SerializeField] private TextAsset[] chapterJsonFiles;
         [SerializeField] private Button nextButton;
+        [SerializeField] private TMP_Text nextChapterLabel;
         [SerializeField] private CanvasGroup fadeOverlay;
         [SerializeField] private Image bgImage;
         [SerializeField] private TMP_Text locationLabel;
@@ -296,7 +297,11 @@ namespace APBN
         {
             GameProgress.MarkComplete(chapter.chapterId);
             SfxBus.Instance?.Complete();
-            rewardText.text = chapter.vocab == null ? "-" : string.Join("\n", chapter.vocab);
+            bool finalChapter = chapter.chapterId >= chapterJsonFiles.Length;
+            rewardText.text = finalChapter
+                ? "Semua chapter selesai. Terima kasih sudah belajar bersama Agus."
+                : (chapter.vocab == null ? "-" : string.Join("\n", chapter.vocab));
+            if (nextChapterLabel != null) nextChapterLabel.text = finalChapter ? "Menu" : "Next";
             completeRoot.SetActive(true);
             StartCoroutine(RevealComplete());
         }

@@ -112,6 +112,7 @@ namespace APBN.EditorTools
             so.FindProperty("puzzleArea").objectReferenceValue = puzzleArea.transform;
             so.FindProperty("itemTray").objectReferenceValue = tray.transform;
             so.FindProperty("nextButton").objectReferenceValue = next.GetComponent<Button>();
+            so.FindProperty("nextChapterLabel").objectReferenceValue = nextChapter.GetComponentInChildren<TMP_Text>();
             so.FindProperty("fadeOverlay").objectReferenceValue = fade.GetComponent<CanvasGroup>();
             so.FindProperty("bgImage").objectReferenceValue = bg;
             so.FindProperty("locationLabel").objectReferenceValue = locLabel;
