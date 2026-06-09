@@ -862,13 +862,30 @@ namespace APBN
             return go;
         }
 
+
+        private static string CharacterPortraitSlug(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name)) return "agus";
+            var lower = name.ToLowerInvariant();
+            if (lower.Contains("ayah")) return "paman"; // prototype fallback for VO father
+            if (lower.Contains("pak made")) return "paman";
+            if (lower.Contains("anak")) return "agus";
+            if (lower.Contains("nenek")) return "nenek";
+            if (lower.Contains("agus")) return "agus";
+            if (lower.Contains("ayu")) return "ayu";
+            if (lower.Contains("paman")) return "paman";
+            if (lower.Contains("warga")) return "warga";
+            if (lower.Contains("pedagang")) return "pedagang";
+            return lower.Replace(" ", "_");
+        }
+
         private void AddCharacter(string name, Vector2 pos, Color color)
         {
             var root = new GameObject("Character_" + name, typeof(RectTransform));
             root.transform.SetParent(characterRoot, false);
             var rt = (RectTransform)root.transform; rt.sizeDelta = new Vector2(210, 390); rt.anchoredPosition = pos;
 
-            var tex = Resources.Load<Texture2D>($"APBN/Characters/char_{name.ToLowerInvariant()}");
+            var tex = Resources.Load<Texture2D>($"APBN/Characters/char_{CharacterPortraitSlug(name)}");
             if (tex != null)
             {
                 var art = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));

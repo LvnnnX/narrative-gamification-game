@@ -93,21 +93,7 @@ namespace APBN.EditorTools
 
         private static void CheckLocationBackground(string path, string location, List<string> issues)
         {
-            var slug = location switch
-            {
-                "rumah lama Agus" => "rumah_lama_agus",
-                "depan rumah Nenek" => "depan_rumah_nenek",
-                "kamar lama ayah" => "kamar_lama_ayah",
-                "halaman rumah" => "natah_rumah",
-                "pura desa" => "area_banten",
-                "pasar desa" => "pasar_desa",
-                "banjar" => "bale_banjar",
-                "natah" => "natah_rumah",
-                "sungai" => "natah_sore_hari",
-                "dapur" => "paon_dapur",
-                "natah malam" => "natah_sore_hari",
-                _ => string.Empty
-            };
+            var slug = BackgroundSlug(location);
 
             if (string.IsNullOrEmpty(slug))
             {
@@ -120,15 +106,64 @@ namespace APBN.EditorTools
                 issues.Add($"{path}: missing background {assetPath}.");
         }
 
+        private static string BackgroundSlug(string location)
+        {
+            return location switch
+            {
+                "rumah lama Agus" => "rumah_lama_agus",
+                "rumah lama Agus, hujan" => "rumah_lama_agus",
+                "depan rumah Nenek" => "depan_rumah_nenek",
+                "kamar lama ayah" => "kamar_lama_ayah",
+                "kamar ayah, sore" => "kamar_lama_ayah",
+                "kamar ayah, malam, hujan" => "kamar_lama_ayah",
+                "paon/dapur" => "paon_dapur",
+                "paon (dapur)" => "paon_dapur",
+                "dapur" => "paon_dapur",
+                "halaman rumah" => "natah_rumah",
+                "natah" => "natah_rumah",
+                "natah, rumah Nenek" => "natah_rumah",
+                "pasar desa" => "pasar_desa",
+                "bale banjar" => "bale_banjar",
+                "banjar" => "bale_banjar",
+                "natah sore hari" => "natah_sore_hari",
+                "natah, sore" => "natah_sore_hari",
+                "natah malam" => "natah_sore_hari",
+                "sungai" => "natah_sore_hari",
+                "area banten" => "area_banten",
+                "pura desa" => "area_banten",
+                "rumah tetangga" => "rumah_tetangga",
+                "jalan menuju rumah tetangga" => "rumah_tetangga",
+                "teras rumah" => "teras_rumah",
+                "teras malam → natah pagi" => "teras_rumah",
+                "rumah Nenek + epilog" => "rumah_nenek_epilog",
+                _ => string.Empty
+            };
+        }
+
         private static void CheckDialogAssets(string path, DialogLine[] lines, List<string> issues)
         {
             foreach (var line in lines)
             {
                 if (line == null || string.IsNullOrWhiteSpace(line.speaker)) continue;
-                var assetPath = $"Assets/Resources/APBN/Characters/char_{line.speaker.ToLowerInvariant()}.png";
+                var assetPath = $"Assets/Resources/APBN/Characters/char_{CharacterPortraitSlug(line.speaker)}.png";
                 if (!File.Exists(assetPath))
                     issues.Add($"{path}: missing portrait {assetPath}.");
             }
+        }
+
+        private static string CharacterPortraitSlug(string speaker)
+        {
+            var lower = speaker.ToLowerInvariant();
+            if (lower.Contains("ayah")) return "paman";
+            if (lower.Contains("pak made")) return "paman";
+            if (lower.Contains("anak")) return "agus";
+            if (lower.Contains("nenek")) return "nenek";
+            if (lower.Contains("agus")) return "agus";
+            if (lower.Contains("ayu")) return "ayu";
+            if (lower.Contains("paman")) return "paman";
+            if (lower.Contains("warga")) return "warga";
+            if (lower.Contains("pedagang")) return "pedagang";
+            return lower.Replace(" ", "_");
         }
 
         private static void CheckDuplicate(string path, string field, string[] values, List<string> issues)
