@@ -41,6 +41,8 @@ namespace APBN.EditorTools
                 CheckLocationBackground(path, chapter.location, issues);
                 CheckDuplicate(path, "puzzleItems", chapter.puzzleItems, issues);
                 CheckDuplicate(path, "vocab", chapter.vocab, issues);
+                if (chapter.prolog != null) CheckDialogAssets(path, chapter.prolog, issues);
+                if (chapter.epilog != null) CheckDialogAssets(path, chapter.epilog, issues);
             }
 
             if (issues.Count == 0)
