@@ -25,6 +25,7 @@ namespace APBN
         [SerializeField] private Image bgImage;
         [SerializeField] private TMP_Text locationLabel;
         [SerializeField] private GameObject titleCard;
+        [SerializeField] private TutorialOverlay tutorialOverlay;
         [SerializeField] private float transitionDuration = 0.22f;
 
         private Coroutine typeRoutine;
@@ -130,6 +131,7 @@ namespace APBN
             }
             dialogRoot.SetActive(true);
             ShowDialog();
+            if (chapter.chapterId == 1) tutorialOverlay?.ShowIfNeeded();
         }
 
         private IEnumerator SwitchToPuzzle()

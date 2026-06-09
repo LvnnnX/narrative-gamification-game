@@ -31,6 +31,7 @@ namespace APBN
         {
             for (int i = 1; i <= TotalChapters; i++) PlayerPrefs.DeleteKey(Key(i));
             PlayerPrefs.DeleteKey("apbn_selected_chapter");
+            PlayerPrefs.DeleteKey("apbn_tutorial_seen");
             PlayerPrefs.Save();
         }
 

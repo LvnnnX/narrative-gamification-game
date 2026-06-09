@@ -64,6 +64,22 @@ namespace APBN.EditorTools
             var speaker = Label(dialog.transform, "Speaker", 36, new Vector2(-350, 140), new Vector2(260, 70));
             var body = Label(dialog.transform, "Text", 34, new Vector2(0, 20), new Vector2(880, 180));
             var next = Button("NextButton", dialog.transform, "Next", new Vector2(350, -140), new Vector2(220, 80));
+            fade.transform.SetAsLastSibling();
+
+            var tutorialRoot = Panel("TutorialOverlay", canvasGo.transform, new Color(0.04f, 0.03f, 0.02f, 0.82f), Vector2.zero, new Vector2(1080, 1920));
+            var tutorialCard = Panel("TutorialCard", tutorialRoot.transform, new Color(0.96f, 0.92f, 0.82f, 0.98f), Vector2.zero, new Vector2(860, 520));
+            var tutorialTitle = Label(tutorialCard.transform, "Tutorial", 46, new Vector2(0, 150), new Vector2(780, 80));
+            var tutorialBody = Label(tutorialCard.transform, "Tutorial text", 32, new Vector2(0, 30), new Vector2(760, 170));
+            var tutorialNext = Button("TutorialNextButton", tutorialCard.transform, "Mengerti", new Vector2(0, -155), new Vector2(340, 90));
+            var tutorial = tutorialRoot.AddComponent<TutorialOverlay>();
+            var tutorialSo = new SerializedObject(tutorial);
+            tutorialSo.FindProperty("root").objectReferenceValue = tutorialRoot;
+            tutorialSo.FindProperty("titleText").objectReferenceValue = tutorialTitle;
+            tutorialSo.FindProperty("bodyText").objectReferenceValue = tutorialBody;
+            tutorialSo.FindProperty("nextButton").objectReferenceValue = tutorialNext.GetComponent<Button>();
+            tutorialSo.ApplyModifiedProperties();
+            tutorialRoot.transform.SetAsLastSibling();
+            tutorialRoot.SetActive(false);
 
             var runtimeGo = new GameObject("ChapterRuntime");
             var runtime = runtimeGo.AddComponent<ChapterRuntime>();
@@ -84,6 +100,7 @@ namespace APBN.EditorTools
             so.FindProperty("bgImage").objectReferenceValue = bg;
             so.FindProperty("locationLabel").objectReferenceValue = locLabel;
             so.FindProperty("titleCard").objectReferenceValue = titleCard;
+            so.FindProperty("tutorialOverlay").objectReferenceValue = tutorial;
             var arr = so.FindProperty("chapterJsonFiles");
             arr.arraySize = 12;
             for (int i = 0; i < 12; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i+1:00}.json");
