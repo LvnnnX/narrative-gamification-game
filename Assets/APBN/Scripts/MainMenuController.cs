@@ -1,3 +1,4 @@
+using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,32 +9,120 @@ namespace APBN
     public class MainMenuController : MonoBehaviour
     {
         [SerializeField] private string chapterSceneName = "ChapterRuntime";
+
+        [Header("Continue")]
+        [SerializeField] private Button continueButton;
+        [SerializeField] private TMP_Text continueLabel;
+
+        [Header("Buku Kosakata")]
+        [SerializeField] private GameObject bukuKosakataPanel;
+        [SerializeField] private TMP_Text vocabText;
+        [SerializeField] private TextAsset[] chapterJsonFiles;
+
+        [Header("Settings")]
+        [SerializeField] private GameObject settingsPanel;
         [SerializeField] private TMP_Text progressText;
-        [SerializeField] private TMP_Text[] chapterLabels;
-        [SerializeField] private Image[] chapterButtons;
 
         private void Start()
         {
+            if (bukuKosakataPanel != null) bukuKosakataPanel.SetActive(false);
+            if (settingsPanel != null) settingsPanel.SetActive(false);
+            RefreshContinueState();
             RefreshProgressText();
-            RefreshChapterStatus();
+            ButtonFeel.AttachToAll(transform.root);
         }
 
-        public void StartGame()
+        // ---- New Game ----
+        public void NewGame()
         {
-            SelectChapter(1);
-        }
-
-        public void SelectChapter(int chapterId)
-        {
-            GameProgress.SelectChapter(chapterId);
+            GameProgress.SelectChapter(1);
             SceneManager.LoadScene(chapterSceneName);
+        }
+
+        // ---- Continue ----
+        public void ContinueGame()
+        {
+            int target = ResumeChapter();
+            GameProgress.SelectChapter(target);
+            SceneManager.LoadScene(chapterSceneName);
+        }
+
+        private int ResumeChapter()
+        {
+            // Prefer the last chapter the player opened; otherwise the first unfinished one.
+            int last = PlayerPrefs.GetInt("apbn_selected_chapter", 0);
+            if (last >= 1 && last <= GameProgress.TotalChapters) return last;
+            int next = GameProgress.CompletedCount() + 1;
+            return Mathf.Clamp(next, 1, GameProgress.TotalChapters);
+        }
+
+        private bool HasProgress()
+        {
+            return GameProgress.CompletedCount() > 0
+                   || PlayerPrefs.GetInt("apbn_selected_chapter", 0) >= 1;
+        }
+
+        private void RefreshContinueState()
+        {
+            bool has = HasProgress();
+            if (continueButton != null) continueButton.interactable = has;
+            if (continueLabel != null)
+            {
+                continueLabel.text = has ? $"Continue (Ch {ResumeChapter():00})" : "Continue";
+                var c = continueLabel.color;
+                c.a = has ? 1f : 0.5f;
+                continueLabel.color = c;
+            }
+        }
+
+        // ---- Buku Kosakata ----
+        public void OpenBukuKosakata()
+        {
+            if (vocabText != null) vocabText.text = BuildVocabText();
+            if (bukuKosakataPanel != null) bukuKosakataPanel.SetActive(true);
+        }
+
+        public void CloseBukuKosakata()
+        {
+            if (bukuKosakataPanel != null) bukuKosakataPanel.SetActive(false);
+        }
+
+        private string BuildVocabText()
+        {
+            if (chapterJsonFiles == null || chapterJsonFiles.Length == 0)
+                return "Kosakata belum tersedia.";
+            var sb = new StringBuilder();
+            foreach (var asset in chapterJsonFiles)
+            {
+                if (asset == null) continue;
+                ChapterJsonData data;
+                try { data = JsonUtility.FromJson<ChapterJsonData>(asset.text); }
+                catch { continue; }
+                if (data == null || data.vocab == null || data.vocab.Length == 0) continue;
+                sb.Append("<b>Chapter ").Append(data.chapterId).Append(" - ").Append(data.title).Append("</b>\n");
+                sb.Append(string.Join("\n", data.vocab));
+                sb.Append("\n\n");
+            }
+            return sb.Length > 0 ? sb.ToString().TrimEnd() : "Kosakata belum tersedia.";
+        }
+
+        // ---- Settings ----
+        public void OpenSettings()
+        {
+            RefreshProgressText();
+            if (settingsPanel != null) settingsPanel.SetActive(true);
+        }
+
+        public void CloseSettings()
+        {
+            if (settingsPanel != null) settingsPanel.SetActive(false);
         }
 
         public void ResetProgress()
         {
             GameProgress.ResetAll();
             RefreshProgressText();
-            RefreshChapterStatus();
+            RefreshContinueState();
         }
 
         private void RefreshProgressText()
@@ -42,18 +131,7 @@ namespace APBN
             progressText.text = $"Progress: {GameProgress.CompletedCount()}/{GameProgress.TotalChapters} chapter selesai";
         }
 
-        private void RefreshChapterStatus()
-        {
-            for (int i = 0; i < 12; i++)
-            {
-                var complete = GameProgress.IsComplete(i + 1);
-                if (chapterLabels != null && i < chapterLabels.Length && chapterLabels[i] != null)
-                    chapterLabels[i].text = complete ? $"Ch {i+1:00} [v]" : $"Ch {i+1:00}";
-                if (chapterButtons != null && i < chapterButtons.Length && chapterButtons[i] != null)
-                    chapterButtons[i].color = complete ? new Color(0.3f, 0.65f, 0.3f) : new Color(1f, 0.78f, 0.28f);
-            }
-        }
-
+        // ---- Exit ----
         public void QuitGame()
         {
 #if UNITY_EDITOR
