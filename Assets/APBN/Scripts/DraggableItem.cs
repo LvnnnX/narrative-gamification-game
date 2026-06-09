@@ -25,6 +25,8 @@ namespace APBN
             if (locked) return;
             startPos = rect.anchoredPosition;
             group.blocksRaycasts = false;
+            transform.SetAsLastSibling();   // render above sibling tray items while dragging
+            rect.localScale = Vector3.one * 1.1f;
         }
 
         public void OnDrag(PointerEventData eventData)
@@ -36,7 +38,11 @@ namespace APBN
         public void OnEndDrag(PointerEventData eventData)
         {
             group.blocksRaycasts = true;
-            if (!locked) rect.anchoredPosition = startPos;
+            if (!locked)
+            {
+                rect.anchoredPosition = startPos;
+                rect.localScale = Vector3.one;   // settle back if it wasn't dropped on a valid slot
+            }
         }
 
         public void LockTo(RectTransform slot)
