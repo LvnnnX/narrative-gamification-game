@@ -1,38 +1,23 @@
 {
   "chapterId": 5,
-  "title": "Canang pertama",
-  "location": "natah, rumah Nenek",
+  "title": "Canang Pertama",
+  "location": "natah",
   "puzzleType": "pick",
   "puzzleId": "chapter_05_pick",
   "vocab": [
-    "canang/persembahan",
-    "banten/sesajen",
-    "bunga/bunga",
+    "canang/sesajen",
+    "banten/sesajen besar",
+    "bunga",
     "tulung/tolong",
     "suksma/terima kasih",
     "alon-alon/pelan-pelan"
   ],
   "puzzleItems": [],
-  "ayahNote": "Canang bukan mainan. Melipat janur ternyata lebih sulit daripada belajar huruf. Tapi Dadong bilang: niat lebih penting.",
+  "ayahNote": null,
   "prolog": [
     {
       "speaker": "",
-      "text": "Sore di natah. Nenek duduk dengan daun kelapa dan bunga di pangkuannya.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Tangannya terampil melipat janur. Agus memperhatikan dari kejauhan.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Ia ragu mendekat. Ini bukan sekadar benda — ini terkait adat dan kepercayaan.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Ayu duduk di samping Nenek, membantu menyiapkan ceper dan porosan.",
+      "text": "Nenek meminta Agus membantu menyiapkan canang sederhana. Agus takut salah.",
       "emotion": "narrate"
     }
   ],
@@ -40,7 +25,7 @@
     {
       "speaker": "Nenek",
       "text": "Mangkin iraga dadosang canang alit. Kayun sane tulus langkung utama.",
-      "emotion": "teach"
+      "emotion": "gentle"
     },
     {
       "speaker": "Agus",
@@ -50,7 +35,7 @@
     {
       "speaker": "Ayu",
       "text": "Takut karena hormat itu awal yang baik.",
-      "emotion": "wise"
+      "emotion": "gentle"
     },
     {
       "speaker": "Nenek",
@@ -59,8 +44,8 @@
     },
     {
       "speaker": "Agus",
-      "text": "Ambil bunga. Pelan-pelan. Tidak buru-buru. Aku bisa mengikuti.",
-      "emotion": "determined"
+      "text": "Ambil bunga. Pelan-pelan. Tidak buru-buru.",
+      "emotion": "focusing"
     },
     {
       "speaker": "Ayu",
@@ -68,68 +53,45 @@
       "emotion": "proud"
     },
     {
-      "speaker": "Agus",
-      "text": "Canang ini... kenapa rasanya berbeda dari sekadar menyusun benda?",
-      "emotion": "curious"
+      "speaker": "Ayu",
+      "text": "Canang bukan sekadar benda. Agus harus belajar sikap.",
+      "emotion": "teach"
     },
     {
-      "speaker": "Nenek",
-      "text": "Canang niki dadosang antuk kayun sane tulus. Ten dados kemu-kemulan, ten dados nganggen sekadi dolanan.",
-      "emotion": "wise"
+      "speaker": "Agus",
+      "text": "Jadi pemain menyusun, Agus menghormati.",
+      "emotion": "understanding"
     },
     {
       "speaker": "Ayu",
-      "text": "Canang dibuat dengan hati tulus. Tidak buru-buru, tidak diperlakukan seperti mainan.",
-      "emotion": "gentle"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Kalau begitu aku mau belajar pelan-pelan.",
-      "emotion": "humble"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Nah, punika sane becik, Gus. Suksma sampun ngajenin.",
+      "text": "Nah, itu kalimat bagus.",
       "emotion": "warm"
     }
   ],
   "epilog": [
     {
+      "speaker": "Nenek",
+      "text": "Sampun becik, Gus. Suksma sampun ngajenin.",
+      "emotion": "warm"
+    },
+    {
       "speaker": "",
-      "text": "Canang pertama Agus sederhana. Tapi Nenek meletakkannya di merajan dengan hati-hati.",
+      "text": "Ayu diam-diam tersenyum — Agus paham bukan cuma kata, tapi sikap.",
       "emotion": "narrate"
     },
     {
       "speaker": "Agus",
       "text": "Aku mulai paham. Bahasa Bali bukan cuma kata. Ada cara memegang, cara menunggu, cara bertanya.",
-      "emotion": "reflect"
+      "emotion": "reflective"
     }
   ],
   "puzzleData": {
-    "pickQuestion": "Nenek berpesan: 'Dadosang alon-alon.' Apa arti 'alon-alon'?",
-    "pickOptions": [
-      "Cepat-cepat",
-      "Pelan-pelan",
-      "Banyak-banyak",
-      "Sekali-sekali"
+    "question": "Nenek memintamu mengambil bunga. Apa respons yang PALING SOPAN?",
+    "options": [
+      "Inggih, Nek. (sopan, langsung)",
+      "Oke, Nek. (niat baik tapi informal)",
+      "Kenapa harus pelan-pelan? (kurang sopan dalam adat)"
     ],
-    "pickCorrect": 1
-  },
-  "dialogBranch": {
-    "branchQuestion": "Nenek meminta Agus membantu canang. Agus takut salah — apa yang sebaiknya ia lakukan?",
-    "choices": [
-      {
-        "label": "Langsung coba susun",
-        "textIdn": "Agus meraih janur. Tangannya gemetar. Nenek menahan pelan. \"Alon-alon, Gus. Ten dados kemu-kemulan.\" Ayu membantu: \"Nenek bilang pelan-pelan. Jangan buru-buru.\""
-      },
-      {
-        "label": "Tanya Ayu dulu",
-        "textIdn": "Agus berbisik ke Ayu, \"Aku takut salah. Ini bukan benda biasa.\" Ayu menjawab, \"Takut karena hormat itu awal yang baik. Nenek lihat niatmu, bukan cuma hasilnya.\""
-      },
-      {
-        "label": "Tanya Nenek cara yang benar",
-        "textIdn": "Agus menghadap Nenek. \"Nek, Agus belum bisa. Tolong ajari.\" Nenek tersenyum. \"Nah, punika sane becik. Canang dadosang antuk kayun sane tulus.\" Ayu menerjemahkan: \"Canang dibuat dengan hati tulus.\""
-      }
-    ]
+    "correctIndex": 0
   }
 }

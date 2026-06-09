@@ -1,38 +1,102 @@
 {
   "chapterId": 4,
-  "title": "Ayu di paon",
-  "location": "paon, rumah Nenek",
+  "title": "Ayu di Paon",
+  "location": "paon (dapur)",
   "puzzleType": "pick",
   "puzzleId": "chapter_04_pick",
-  "vocab": ["yeh/air", "ajengan/makanan", "piring/piring", "gelas/gelas", "nasi/nasi", "woh/buah"],
+  "vocab": [
+    "yeh/air",
+    "ajengan/makanan",
+    "nasi",
+    "piring",
+    "gelas",
+    "woh/buah"
+  ],
   "puzzleItems": [],
-  "ayahNote": "Yeh = air. BUKAN garam. Aku nyaris bikin masakan Dadong jadi bencana. Dicatat supaya tidak lupa.",
+  "ayahNote": null,
   "prolog": [
-    {"speaker": "", "text": "Pagi di rumah Nenek. Aroma nasi hangat dari paon.", "emotion": "narrate"},
-    {"speaker": "", "text": "Ayu datang membawa buah tangan. Ia sudah biasa membantu Nenek di dapur.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus berdiri di sudut, tidak yakin harus membantu apa.", "emotion": "narrate"}
+    {
+      "speaker": "",
+      "text": "Ayu datang membawa makanan. Agus masih bingung dengan perintah Nenek di dapur.",
+      "emotion": "narrate"
+    }
   ],
   "introDialog": [
-    {"speaker": "Ayu", "text": "Permisi. Aku Ayu. Nenek sering cerita soal cucunya dari kota.", "emotion": "friendly"},
-    {"speaker": "Agus", "text": "Oh, iya. Aku Agus. Maaf, masih canggung di sini.", "emotion": "nervous"},
-    {"speaker": "Nenek", "text": "Gus, tulung jemakang yeh ring paon, sane ring sisi tengen.", "emotion": "gentle"},
-    {"speaker": "Agus", "text": "Yeh itu... garam?", "emotion": "confused"},
-    {"speaker": "Ayu", "text": "Yeh itu air. Kalau kamu ambil garam, makan siang kita bisa jadi tragedi.", "emotion": "playful"},
-    {"speaker": "Nenek", "text": "Sing napi-napi, Gus. Alon-alon. Kuping ragane kantun belajar.", "emotion": "warm"},
-    {"speaker": "Ayu", "text": "Nenek bilang tidak apa-apa. Pelan-pelan. Telingamu masih belajar.", "emotion": "gentle"},
-    {"speaker": "Nenek", "text": "Yeh ring kendi. Ajengan ring meja. Piring dadosang ring sisi tengen.", "emotion": "teach"},
-    {"speaker": "Agus", "text": "Air di kendi. Makanan di meja. Piring sebelah kanan!", "emotion": "proud"},
-    {"speaker": "Ayu", "text": "Kamu benar. Jangan terlihat terlalu bangga.", "emotion": "playful"},
-    {"speaker": "Agus", "text": "Jadi... kalau Nenek bicara cepat, aku cari kata benda dulu? Yeh, piring, meja?", "emotion": "curious"},
-    {"speaker": "Ayu", "text": "Nah, itu. Belajar bahasa itu seperti puzzle. Cari potongan besar dulu. Arah belakangan.", "emotion": "teach"}
+    {
+      "speaker": "Nenek",
+      "text": "Gus, tulung jemakang yeh ring paon.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Yeh itu... jangan bilang garam.",
+      "emotion": "nervous"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Akhirnya kamu belajar dari trauma kecil.",
+      "emotion": "teasing"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Yeh ring kendi. Ajengan ring meja. Piring dadosang ring sisi tengen.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Air di kendi. Makanan di meja. Piring sebelah kanan.",
+      "emotion": "focusing"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kamu benar. Jangan terlihat terlalu bangga.",
+      "emotion": "playful"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kalau Nenek bicara cepat, ambil kata benda dulu: yeh, piring, meja. Setelah itu baru arah.",
+      "emotion": "teach"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Jadi aku tidak harus menangkap semua?",
+      "emotion": "curious"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Belajar bahasa itu seperti puzzle. Cari potongan besar dulu.",
+      "emotion": "warm"
+    }
   ],
   "epilog": [
-    {"speaker": "", "text": "Makan siang tersaji. Agus duduk bersama Nenek dan Ayu.", "emotion": "narrate"},
-    {"speaker": "Agus", "text": "Hari ini aku tidak hanya mengambil air. Aku mengambil sedikit keberanian.", "emotion": "reflect"}
+    {
+      "speaker": "Nenek",
+      "text": "Sampun becik. Mangkin prasida ngajeng sareng.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kali ini kamu benar semua. Itu rekor baru.",
+      "emotion": "proud"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Hari ini aku tidak hanya mengambil air. Aku mengambil sedikit keberanian.",
+      "emotion": "reflective"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kalau begitu besok ambil keberanian yang lebih besar.",
+      "emotion": "encouraging"
+    }
   ],
   "puzzleData": {
-    "pickQuestion": "Nenek minta tolong: 'Jemakang yeh ring paon.' Apa arti 'yeh'?",
-    "pickOptions": ["Garam", "Air", "Nasi", "Buah"],
-    "pickCorrect": 1
+    "question": "Nenek bilang: \"___ ring kendi.\" Lengkapi kata yang hilang.",
+    "options": [
+      "yeh",
+      "ajengan",
+      "woh"
+    ],
+    "correctIndex": 0
   }
 }

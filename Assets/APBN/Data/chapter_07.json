@@ -1,37 +1,98 @@
 {
   "chapterId": 7,
-  "title": "Kegiatan di bale banjar",
-  "location": "bale banjar desa",
-  "puzzleType": "pairs",
-  "puzzleId": "chapter_07_pairs",
-  "vocab": ["lugra/permisi", "sareng/bersama", "rauh/datang", "lunga/pergi", "suksma/terima kasih", "becik/baik"],
+  "title": "Bale Banjar",
+  "location": "bale banjar",
+  "puzzleType": "fill",
+  "puzzleId": "chapter_07_fill",
+  "vocab": [
+    "lugrayang/permisi",
+    "sareng/bersama",
+    "rauh/datang",
+    "lunga/pergi",
+    "suksma/terima kasih",
+    "becik/baik"
+  ],
   "puzzleItems": [],
-  "ayahNote": "Tiga kata penyelamat: lugra, suksma, sareng tulung. Tiga kata. Seharian di banjar. Pulang. Selamat.",
+  "ayahNote": null,
   "prolog": [
-    {"speaker": "", "text": "Suara kulkul terdengar dari bale banjar. Tanda ada kegiatan desa.", "emotion": "narrate"},
-    {"speaker": "", "text": "Ayu mengajak Agus ikut membantu. Agus ragu — bagaimana kalau warga menilai caranya bicara?", "emotion": "narrate"},
-    {"speaker": "", "text": "Ia belum siap. Tapi sopan santun, kata Ayu, tidak selalu butuh kefasihan.", "emotion": "narrate"},
-    {"speaker": "", "text": "Nenek hanya berpesan tiga kata. Agus menggenggamnya erat-erat.", "emotion": "narrate"},
-    {"speaker": "", "text": "Hari ini ia akan diuji. Bukan oleh guru. Oleh desa.", "emotion": "narrate"}
+    {
+      "speaker": "",
+      "text": "Ayu mengajak Agus membantu di bale banjar. Agus takut warga menilainya.",
+      "emotion": "narrate"
+    }
   ],
   "introDialog": [
-    {"speaker": "Nenek", "text": "Ring banjar, Gus, ragane cukup eling telung perkara: lugra, suksma, sareng tulung.", "emotion": "wise"},
-    {"speaker": "Ayu", "text": "Permisi, terima kasih, dan membantu. Itu tiga kata penyelamat.", "emotion": "teach"},
-    {"speaker": "Agus", "text": "Kalau aku lupa?", "emotion": "nervous"},
-    {"speaker": "Ayu", "text": "Lihat Nenek. Cara beliau menunduk sedikit juga bahasa.", "emotion": "gentle"},
-    {"speaker": "Warga", "text": "Gus, dadosang kursi ring ajeng meja.", "emotion": "friendly"},
-    {"speaker": "Agus", "text": "Kursi di depan meja. Aku paham tanpa melihat Ayu!", "emotion": "proud"},
-    {"speaker": "Warga", "text": "Becik, Gus. Sampun ngerti.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Aku kira semua orang akan menilai.", "emotion": "relieved"},
-    {"speaker": "Ayu", "text": "Mereka menilai. Tapi yang dinilai pertama adalah niat. Kamu hadir, membantu — itu sudah cukup.", "emotion": "wise"},
-    {"speaker": "Agus", "text": "Aku belum merasa sepenuhnya bagian dari desa. Tapi hari ini, desa tidak menolakku.", "emotion": "reflect"}
+    {
+      "speaker": "Nenek",
+      "text": "Ring banjar, eling: lugrayang, suksma, sareng tulung.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Permisi, terima kasih, dan membantu.",
+      "emotion": "focusing"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Tiga kata itu bisa membuatmu tidak terlihat seperti turis di rumah sendiri.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Warga",
+      "text": "Gus, dadosang kursi ring ajeng meja.",
+      "emotion": "friendly"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Kursi di depan meja.",
+      "emotion": "confident"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kamu paham tanpa melihatku.",
+      "emotion": "proud"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Lihat? Warga tidak menuntut kamu sempurna. Mereka lihat kamu mau ikut bergerak.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku kira semua orang akan menilai.",
+      "emotion": "vulnerable"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Mereka menilai. Tapi yang mereka nilai pertama adalah niat.",
+      "emotion": "wise"
+    }
   ],
   "epilog": [
-    {"speaker": "", "text": "Kegiatan banjar selesai menjelang sore. Warga pulang satu per satu.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus menyapu sisa-sisa tikar. Ia tidak banyak bicara, tapi ia ikut bergerak.", "emotion": "narrate"}
+    {
+      "speaker": "",
+      "text": "Warga mengangguk, mempersilakan Agus masuk membantu.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Satu kata, tapi rasanya seperti pintu yang terbuka.",
+      "emotion": "reflective"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Dadong ningalin ragane. Sampun nyarengin warga.",
+      "emotion": "proud"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku belum merasa sepenuhnya bagian dari desa. Tapi hari ini, desa tidak menolakku.",
+      "emotion": "hopeful"
+    }
   ],
   "puzzleData": {
-    "matchLeft": ["lugra", "sareng", "rauh", "lunga", "suksma", "becik"],
-    "matchRight": ["permisi", "bersama", "datang", "pergi", "terima kasih", "baik"]
+    "fillText": "\"___, titiang milu ngajahin.\" (___ , saya ikut membantu.)",
+    "fillAnswer": "lugrayang",
+    "fillHint": "Kata yang dipakai saat mau ikut atau masuk ke ruang orang lain"
   }
 }

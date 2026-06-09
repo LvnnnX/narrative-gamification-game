@@ -1,40 +1,98 @@
 {
   "chapterId": 3,
-  "title": "Kamar ayah",
-  "location": "kamar ayah, rumah Nenek",
+  "title": "Kamar Ayah",
+  "location": "kamar ayah, sore",
   "puzzleType": "fill",
   "puzzleId": "chapter_03_fill",
-  "vocab": ["buku/buku", "meja/meja", "resik/bersihkan", "simpen/simpan", "jemak/ambil", "eling/ingat"],
+  "vocab": [
+    "buku",
+    "meja",
+    "resik/bersihkan",
+    "simpen/simpan",
+    "jemak/ambil",
+    "eling/ingat"
+  ],
   "puzzleItems": [],
-  "ayahNote": "Baris ke-3: dadong, salah. Baris ke-4: dadong, benar. Tapi aku belum berani mengucapkannya langsung.",
+  "ayahNote": "Hari ini Dadong minta aku resikin meja di kamar. Aku salah ambil kain, bukan buku. Beliau tertawa.",
   "prolog": [
-    {"speaker": "", "text": "Pagi pertama di rumah Nenek. Agus membuka pintu kamar ayah dengan hati-hati.", "emotion": "narrate"},
-    {"speaker": "", "text": "Kamar kecil. Meja tulis di sudut. Debu tipis di atas buku-buku tua.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus menyentuh meja. Kayunya dingin. Ayah pernah duduk di sini.", "emotion": "narrate"},
-    {"speaker": "", "text": "Di dinding: foto ayah muda bersama seseorang yang tak Agus kenali.", "emotion": "narrate"},
-    {"speaker": "", "text": "Buku catatan terbuka. Tulisan tangan ayah. Hurufnya mirip punya Agus.", "emotion": "narrate"}
+    {
+      "speaker": "",
+      "text": "Di kamar lama ayah, Agus melihat sisi ayah yang tidak pernah ia kenal.",
+      "emotion": "narrate"
+    }
   ],
   "introDialog": [
-    {"speaker": "Nenek", "text": "Ajik ragane dumun ring kamar niki. Ipun taler melajah basa Bali saking awal.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Ayah juga belajar dari nol?", "emotion": "surprised"},
-    {"speaker": "Ayu", "text": "Nenek bilang ayahmu juga mulai dari awal. Dulu sering salah dengar juga.", "emotion": "gentle"},
-    {"speaker": "Nenek", "text": "Tulung resikin meja punika. Buku ajik simpen becik-becik.", "emotion": "teach"},
-    {"speaker": "Agus", "text": "Resikin... bersihkan. Simpen... simpan. Aku mulai paham polanya.", "emotion": "determined"},
-    {"speaker": "Ayu", "text": "Ayahmu menulis kata yang sama berkali-kali. Lihat, 'dadong' sampai tiga baris.", "emotion": "curious"},
-    {"speaker": "Agus", "text": "Mungkin dia juga takut lupa.", "emotion": "sad"},
-    {"speaker": "Ayu", "text": "Atau takut kehilangan orang yang dipanggil dengan kata itu.", "emotion": "gentle"},
-    {"speaker": "Nenek", "text": "Ajik ragane ten pisan nyerah, Gus. Dados yen ragane salah, punika dudu akhir. Punika awal belajar.", "emotion": "wise"},
-    {"speaker": "Ayu", "text": "Nenek bilang: ayahmu tidak pernah menyerah. Jadi kalau kamu salah, itu bukan akhir. Itu awal belajar.", "emotion": "teach"},
-    {"speaker": "Agus", "text": "Aku pikir aku sendirian belajar bahasa ini. Ternyata Ayah pernah duduk di meja yang sama.", "emotion": "reflect"}
+    {
+      "speaker": "Nenek",
+      "text": "Aji ragane dumun ring kamar niki. Ipun taler melajah basa Bali saking awal.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Ayah juga belajar dari nol?",
+      "emotion": "surprised"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Nenek bilang ayahmu juga mulai dari awal.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Tulung resikin meja punika. Buku aji simpen becik-becik.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Resikin... bersihkan. Simpen... simpan.",
+      "emotion": "thinking"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Bagus. Kamu tidak langsung panik.",
+      "emotion": "encouraging"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Ayahmu menulis kata yang sama berkali-kali. Lihat, 'dadong' sampai tiga baris.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Mungkin dia juga takut lupa.",
+      "emotion": "reflective"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Atau takut kehilangan orang yang dipanggil dengan kata itu.",
+      "emotion": "wistful"
+    }
   ],
   "epilog": [
-    {"speaker": "", "text": "Agus membersihkan meja. Ia menata buku-buku ayah dengan rapi.", "emotion": "narrate"},
-    {"speaker": "", "text": "Buku kosakata yang ia bawa dari rumah kini diletakkan di samping buku ayah.", "emotion": "narrate"},
-    {"speaker": "Agus", "text": "Kita belajar dari buku yang sama, Yah. Hanya terpisah waktu.", "emotion": "reflect"}
+    {
+      "speaker": "",
+      "text": "Catatan terbaca utuh. Agus juga menemukan halaman dengan tulisan tangan berbeda — lebih kecil, lebih rapi.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Ayah juga pernah salah di ruangan ini.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Aji ragane pasti seneng yen uning ragane melajah.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku pikir aku sendirian belajar bahasa ini. Ternyata Ayah pernah duduk di meja yang sama.",
+      "emotion": "reflective"
+    }
   ],
   "puzzleData": {
-    "fillText": "Nenek berkata: 'Buku ajik ___ becik-becik.' Artinya: simpan buku ayah baik-baik.",
-    "fillAnswer": "simpen",
-    "fillHint": "Kata Bali untuk 'simpan'"
+    "fillText": "Catatan ayah: \"Hari ini Dadong minta aku ___ meja di kamar. Aku salah ambil kain, bukan buku.\"",
+    "fillAnswer": "resikin",
+    "fillHint": "Ayahmu membersihkan, bukan mengambil atau menyimpan"
   }
 }

@@ -1,36 +1,78 @@
 {
   "chapterId": 1,
-  "title": "Surat terakhir ayah",
-  "location": "rumah lama Agus",
+  "title": "Surat Terakhir Ayah",
+  "location": "rumah lama Agus, hujan",
   "puzzleType": "fill",
   "puzzleId": "chapter_01_fill",
-  "vocab": ["om swastyastu/salam damai", "matur suksma/terima kasih", "ajik/ayah", "meme/ibu", "dadong/nenek", "umah/rumah"],
+  "vocab": [
+    "Om swastyastu",
+    "matur suksma",
+    "aji/ayah",
+    "meme/ibu",
+    "dadong/nenek",
+    "umah/rumah"
+  ],
   "puzzleItems": [],
-  "ayahNote": "Gus, pulanglah. Ada rumah yang masih menunggu. Ada bahasa yang belum sempat Ayah ajarkan.",
+  "ayahNote": "Gus, kalau Aji tidak sempat mengantar kamu pulang, surat ini yang akan menuntunmu.",
   "prolog": [
-    {"speaker": "", "text": "Hujan turun pelan setelah pemakaman ayah Agus.", "emotion": "narrate"},
-    {"speaker": "", "text": "Rumah terasa terlalu luas. Sepi menggantung di setiap sudut ruang.", "emotion": "narrate"},
-    {"speaker": "", "text": "Laci kayu di meja kerja ayah masih setengah terbuka.", "emotion": "narrate"},
-    {"speaker": "", "text": "Di dalamnya: amplop usang. Tulisan tangan ayah.", "emotion": "narrate"},
-    {"speaker": "", "text": "\"Untuk Agus.\"", "emotion": "letter"}
+    {
+      "speaker": "",
+      "text": "Rumah ini tiba-tiba terlalu luas sejak Ayah tidak ada.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Agus membuka laci ayah dan menemukan surat wasiat.",
+      "emotion": "narrate"
+    }
   ],
   "introDialog": [
-    {"speaker": "Agus", "text": "Rumah ini tiba-tiba terlalu luas sejak Ayah tidak ada.", "emotion": "sad"},
-    {"speaker": "", "text": "Agus membuka amplop. Tulisan tangan ayahnya. Surat wasiat.", "emotion": "letter"},
-    {"speaker": "", "text": "\"Gus, kalau Ajik tidak sempat mengantar kamu pulang, surat ini yang akan menuntunmu.\"", "emotion": "letter"},
-    {"speaker": "Agus", "text": "Pulang ke mana, Yah? Aku bahkan tidak tahu rumah yang Ayah maksud.", "emotion": "confused"},
-    {"speaker": "", "text": "Di dalam amplop ada alamat rumah Nenek, gelang tridatu, foto buram ibu, dan buku kecil.", "emotion": "narrate"},
-    {"speaker": "", "text": "\"Om swastyastu. Matur suksma. Dadong. Umah. Kenapa kata-kata sederhana ini terasa seperti pintu yang terkunci?\"", "emotion": "letter"},
-    {"speaker": "Paman", "text": "Ayahmu ingin kamu pulang, Gus. Itu permintaan terakhirnya.", "emotion": "gentle"},
-    {"speaker": "Agus", "text": "Baik, aku pergi. Tapi aku tidak janji langsung bisa pulang dengan hati.", "emotion": "sad"}
+    {
+      "speaker": "Ayah (VO)",
+      "text": "Gus, kalau Aji tidak sempat mengantar kamu pulang, surat ini yang akan menuntunmu.",
+      "emotion": "melancholy"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Pulang ke mana, Yah? Aku bahkan tidak tahu rumah yang Ayah maksud.",
+      "emotion": "confused"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Foto ini... Ibu?",
+      "emotion": "curious"
+    },
+    {
+      "speaker": "Ayah (VO)",
+      "text": "Meme-mu ingin kamu mengenal Bali, tapi waktu tidak pernah cukup untuk kami.",
+      "emotion": "sad"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Om swastyastu. Matur suksma. Dadong. Umah. Kenapa kata-kata sederhana ini terasa seperti pintu yang terkunci?",
+      "emotion": "reflective"
+    }
   ],
   "epilog": [
-    {"speaker": "", "text": "Agus mengemas koper. Buku kosakata ayah ia simpan di saku jaket.", "emotion": "narrate"},
-    {"speaker": "", "text": "Ia belum tahu apa yang menunggu di Bali. Tapi ia berangkat.", "emotion": "narrate"}
+    {
+      "speaker": "",
+      "text": "Kata 'umah' terbaca penuh. Halaman 1 buku ayah terbuka.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Ayah (VO)",
+      "text": "Betul. Umah. Rumah. Tempat Nenek menunggu kamu.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Baik, Yah. Aku pergi. Tapi aku tidak janji langsung bisa pulang dengan hati.",
+      "emotion": "uncertain"
+    }
   ],
   "puzzleData": {
-    "fillText": "Ayah Agus menulis di surat: 'Pulanglah ke ___ dan tinggallah bersama Nenek.'",
-    "fillAnswer": "Bali",
-    "fillHint": "Di mana rumah Nenek berada?"
+    "fillText": "\"Gus, kata pertama yang harus kamu ingat adalah ___ — tempat kita selalu bisa kembali.\"",
+    "fillAnswer": "umah",
+    "fillHint": "Kata yang terasa paling dekat dengan 'pulang'"
   }
 }

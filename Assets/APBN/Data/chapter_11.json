@@ -1,38 +1,113 @@
 {
   "chapterId": 11,
-  "title": "Bicara dengan Nenek",
-  "location": "teras rumah, malam",
-  "puzzleType": "dialog",
-  "puzzleId": "chapter_11_dialog",
-  "vocab": ["titiang/saya (halus)", "ampura/maaf", "matur suksma/terima kasih", "tresna/cinta", "melajah/belajar", "mulih/pulang"],
+  "title": "Agus Mulai Mendengar",
+  "location": "jalan menuju rumah tetangga",
+  "puzzleType": "fill",
+  "puzzleId": "chapter_11_fill",
+  "vocab": [
+    "rauh/datang",
+    "ngajeng/makan",
+    "sareng/bersama",
+    "keluarga",
+    "becik/baik",
+    "suksma/terima kasih"
+  ],
   "puzzleItems": [],
-  "ayahNote": "Malam ini aku bicara ke Dadong. Sendiri. Tanpa diterjemahkan. Bismillah.",
+  "ayahNote": null,
   "prolog": [
-    {"speaker": "", "text": "Malam terakhir sebelum musim hujan. Lampu minyak di teras berkedip pelan.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus duduk di depan Nenek. Tidak ada Ayu di sampingnya kali ini.", "emotion": "narrate"},
-    {"speaker": "", "text": "Ia sudah menyusun kata-kata sepanjang sore. Sekarang waktunya bicara.", "emotion": "narrate"}
+    {
+      "speaker": "",
+      "text": "Setelah konflik, ada kecanggungan kecil antara Agus dan Ayu.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Tapi justru dari jarak pendek itu, Agus belajar mendengar lebih pelan.",
+      "emotion": "narrate"
+    }
   ],
   "introDialog": [
-    {"speaker": "Agus", "text": "Ayu, aku mau bicara ke Nenek sendiri. Kalau aku salah, jangan langsung bantu.", "emotion": "determined"},
-    {"speaker": "Ayu", "text": "Aku bantu kalau kamu benar-benar tersesat. Tapi jalan pertamanya harus kamu ambil sendiri.", "emotion": "supportive"},
-    {"speaker": "", "text": "Agus menarik napas panjang. Menghadap Nenek.", "emotion": "narrate"},
-    {"speaker": "Agus", "text": "Nek... titiang matur suksma. Ampura, dumun Agus rauh mriki antuk rasa kapaksa.", "emotion": "nervous"},
-    {"speaker": "", "text": "Nenek diam. Matanya berkaca-kaca tapi ia tidak memotong.", "emotion": "narrate"},
-    {"speaker": "Agus", "text": "Mangkin Agus kayun melajah basa Bali. Agus kayun dados bagian saking keluarga niki.", "emotion": "brave"},
-    {"speaker": "", "text": "Air mata Nenek jatuh. Tapi ia tersenyum.", "emotion": "narrate"},
-    {"speaker": "Nenek", "text": "Gus, basa Bali ragane durung sampurna. Nanging kayun ragane sampun becik.", "emotion": "emotional"},
-    {"speaker": "Nenek", "text": "Ninik nenten perlu cucu sane sampurna. Ninik perlu cucu sane purun mulih.", "emotion": "warm"},
-    {"speaker": "", "text": "Ayu tidak menerjemahkan semuanya. Ia hanya mengusap mata.", "emotion": "narrate"},
-    {"speaker": "Ayu", "text": "Nenek bilang kamu sudah pulang.", "emotion": "gentle"},
-    {"speaker": "Agus", "text": "Untuk pertama kalinya, aku tidak hanya mengerti kata. Aku mengerti maksud Nenek.", "emotion": "reflect"}
+    {
+      "speaker": "Ayu",
+      "text": "Kamu lebih diam hari ini.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku masih malu soal kemarin.",
+      "emotion": "remorseful"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Aku juga takut terlalu keras menegurmu.",
+      "emotion": "vulnerable"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Kamu benar. Aku yang terlalu ingin terlihat bisa.",
+      "emotion": "honest"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kalau begitu hari ini kita pelan-pelan lagi.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Matur ring Pak Made, mangda rauh ngajeng sareng wengi niki.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Mengundang Pak Made makan bersama malam ini.",
+      "emotion": "confident"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Nah, sampun nyidang nangkep makna.",
+      "emotion": "proud"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Aku akan diam saat kamu bicara nanti.",
+      "emotion": "supportive"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Itu ancaman atau kepercayaan?",
+      "emotion": "playful"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Dua-duanya.",
+      "emotion": "teasing"
+    }
   ],
   "epilog": [
-    {"speaker": "", "text": "Malam itu tidak ada lagi yang bicara. Hanya suara jangkrik dan lampu minyak.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus memegang tangan Nenek. Hangat. Seperti rumah yang selama ini ia cari.", "emotion": "narrate"}
+    {
+      "speaker": "Pak Made",
+      "text": "Becik, Gus. Besok Pak Made tes satu kata malih.",
+      "emotion": "impressed"
+    },
+    {
+      "speaker": "",
+      "text": "Ayu melihat Agus menyelesaikan tugas tanpa bersembunyi di belakangnya.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Aku bangga. Kamu tidak mencari aku saat kalimat pertama.",
+      "emotion": "proud"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku masih ingin mencari kamu. Tapi kali ini aku mencari kata dulu.",
+      "emotion": "honest"
+    }
   ],
   "puzzleData": {
-    "dialogueLine": "Agus ingin menyampaikan terima kasih dalam bahasa Bali halus. Pilih kata yang tepat:",
-    "dialogueOptions": ["Titiang matur suksma, Nek.", "Aku terima kasih.", "Suksma aja deh.", "Matur nuwun, Bu."],
-    "dialogueCorrect": 0
+    "fillText": "\"Pak Made, Nenek ngidih Bapak ___ ngajeng sareng wengi niki.\"",
+    "fillAnswer": "rauh",
+    "fillHint": "Kata yang berarti datang/hadir"
   }
 }

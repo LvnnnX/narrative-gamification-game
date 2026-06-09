@@ -1,37 +1,95 @@
 {
   "chapterId": 10,
-  "title": "Agus mulai mendengar",
-  "location": "jalan desa menuju rumah Pak Made",
+  "title": "Titik Terendah Agus",
+  "location": "kamar ayah, malam, hujan",
   "puzzleType": "dialog",
   "puzzleId": "chapter_10_dialog",
-  "vocab": ["rauh/datang", "ngajeng/makan", "sareng/bersama", "becik/baik", "suksma/terima kasih", "keluarga"],
+  "vocab": [
+    "jejeh/takut",
+    "kapracaya/dipercaya",
+    "nongos/tinggal",
+    "ngantosang/menunggu",
+    "mawali/kembali"
+  ],
   "puzzleItems": [],
-  "ayahNote": "Ayu bilang aku mulai mendengar sebelum menjawab. Katanya itu pertanda aku berubah. Aku tidak sadar.",
+  "ayahNote": "Gus, kalau kamu membaca ini dan ingin kabur, Aji mengerti. Aji dulu juga pernah ingin pergi. Tapi Dadong tidak pernah memaksa Aji tinggal. Beliau hanya menunggu sampai Aji siap.",
   "prolog": [
-    {"speaker": "", "text": "Pagi setelah konflik. Agus berjalan lebih pelan dari biasanya.", "emotion": "narrate"},
-    {"speaker": "", "text": "Ayu memperhatikan dari samping. Agus tidak lagi buru-buru menjawab.", "emotion": "narrate"},
-    {"speaker": "", "text": "Hari ini tugasnya: menyampaikan undangan makan keluarga ke Pak Made.", "emotion": "narrate"}
+    {
+      "speaker": "",
+      "text": "Malam. Hujan. Tas Agus setengah terkemas. Beban Chapter 8 dan 9 menumpuk.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Agus menemukan kalimat terakhir ibunya, tapi merasa tidak berhak mengucapkannya.",
+      "emotion": "narrate"
+    }
   ],
   "introDialog": [
-    {"speaker": "Ayu", "text": "Kamu lebih diam hari ini.", "emotion": "curious"},
-    {"speaker": "Agus", "text": "Aku sedang belajar mendengar sebelum menjawab.", "emotion": "calm"},
-    {"speaker": "Ayu", "text": "Itu kalimat paling dewasa yang pernah kamu ucapkan.", "emotion": "proud"},
-    {"speaker": "Nenek", "text": "Gus, matur ring Pak Made, mangda rauh ngajeng sareng wengi niki.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Mengundang Pak Made. Datang makan bersama malam ini.", "emotion": "focused"},
-    {"speaker": "Nenek", "text": "Nah, sampun nyidang nangkep makna.", "emotion": "proud"},
-    {"speaker": "Ayu", "text": "Nenek bilang kamu sudah bisa menangkap makna. Bukan cuma kata.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Aku masih ingin mencari kamu saat bingung. Tapi kali ini aku cari kata dulu.", "emotion": "honest"},
-    {"speaker": "Ayu", "text": "Itu yang membuatmu berbeda dari Agus minggu lalu.", "emotion": "gentle"},
-    {"speaker": "Agus", "text": "Pak Made, mangda rauh ngajeng sareng wengi niki. Keluarga kami mengundang Bapak.", "emotion": "brave"},
-    {"speaker": "Pak Made", "text": "Matur suksma, Gus. Sampun becik basa Baline. Tiang pasti rauh.", "emotion": "warm"}
+    {
+      "speaker": "Agus",
+      "text": "Aku menemukan kalimat terakhir Ibu, tapi aku bahkan belum bisa mengucapkannya. Mungkin aku memang tidak pantas di sini.",
+      "emotion": "despair"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Mungkin lebih baik aku pulang sebelum membuat Nenek lebih sedih.",
+      "emotion": "conflicted"
+    },
+    {
+      "speaker": "",
+      "text": "Buku ayah terbuka di halaman yang belum pernah dibaca.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Ayah (VO)",
+      "text": "Gus, kalau kamu membaca ini dan ingin kabur, Aji mengerti. Aji dulu juga pernah ingin pergi.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Ayah juga pernah ingin lari?",
+      "emotion": "surprised"
+    },
+    {
+      "speaker": "Ayah (VO)",
+      "text": "Pulang itu bukan soal tidak pernah ingin pergi. Pulang itu soal memilih kembali.",
+      "emotion": "wise"
+    },
+    {
+      "speaker": "",
+      "text": "Nenek meletakkan secangkir teh di depan pintu. Tidak masuk, tidak menegur.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Nenek (dari balik pintu)",
+      "text": "Gus, Dadong sing maksa cening nongos. Dadong ngantosang dogen.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus (lirih)",
+      "text": "Nenek menungguku... seperti menunggu Ayah dulu.",
+      "emotion": "emotional"
+    }
   ],
   "epilog": [
-    {"speaker": "", "text": "Pak Made menerima undangan dengan senyum lebar.", "emotion": "narrate"},
-    {"speaker": "Ayu", "text": "Aku bangga. Kamu tidak mencari aku saat kalimat pertama.", "emotion": "proud"}
+    {
+      "speaker": "Agus",
+      "text": "Aku tinggal. Bukan karena terpaksa. Karena aku ingin menyelesaikan ini.",
+      "emotion": "determined"
+    },
+    {
+      "speaker": "",
+      "text": "Keputusan malam ini yang nanti membuat Ayu paling percaya padanya.",
+      "emotion": "narrate"
+    }
   ],
   "puzzleData": {
-    "dialogueLine": "Pak Made bertanya: 'Sapunapi kabare, Gus?' (Bagaimana kabarmu?)",
-    "dialogueOptions": ["Tiang becik-becik. Matur suksma.", "Saya dari Jakarta.", "Belum tahu.", "Tidak ngerti."],
-    "dialogueCorrect": 0
+    "speaker": "Ayah (VO)",
+    "line1": "Gus, pulang itu bukan soal...",
+    "optionA": "tidak pernah ingin pergi — pulang itu soal memilih kembali.",
+    "optionB": "selalu berada di desa — pulang itu soal tanggung jawab.",
+    "optionC": "mengucapkan selamat tinggal — pulang itu soal menerima.",
+    "answer": "A"
   }
 }

@@ -1,33 +1,23 @@
 {
   "chapterId": 9,
-  "title": "Salah paham",
-  "location": "area banten, rumah Nenek",
-  "puzzleType": "pairs",
-  "puzzleId": "chapter_09_pairs",
+  "title": "Salah Paham",
+  "location": "area banten",
+  "puzzleType": "pick",
+  "puzzleId": "chapter_09_pick",
   "vocab": [
     "ampura/maaf",
-    "salah/salah",
-    "patut/benar/seharusnya",
+    "salah",
+    "patut/harus",
     "ten/tidak",
     "dados/boleh",
     "malih/lagi"
   ],
   "puzzleItems": [],
-  "ayahNote": "Salah. Sok tahu. Hampir merusak banten. Dadong tidak marah. Tapi diamnya lebih keras dari bentakan.",
+  "ayahNote": null,
   "prolog": [
     {
       "speaker": "",
-      "text": "Agus sudah dua minggu di rumah Nenek. Ia mulai percaya diri.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Hari ini Nenek menyuruhnya menata perlengkapan banten di area suci.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Agus mengangguk cepat. Ia pikir ia sudah cukup paham.",
+      "text": "Agus mulai percaya diri. Tapi terlalu percaya diri bisa berbahaya.",
       "emotion": "narrate"
     }
   ],
@@ -35,7 +25,7 @@
     {
       "speaker": "Nenek",
       "text": "Gus, puniki dadosang ring genah sane patut. Ten dados sembarangan.",
-      "emotion": "gentle"
+      "emotion": "serious"
     },
     {
       "speaker": "Agus",
@@ -44,28 +34,28 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Kamu yakin paham? Atau cuma tidak mau tanya?",
-      "emotion": "skeptical"
+      "text": "Kamu yakin paham, atau cuma tidak mau tanya?",
+      "emotion": "concerned"
     },
     {
       "speaker": "",
-      "text": "Agus menaruh ceper di atas porosan. Tempat yang keliru.",
+      "text": "Agus menaruh benda di tempat keliru.",
       "emotion": "narrate"
     },
     {
       "speaker": "Ayu",
       "text": "Gus, berhenti. Itu bukan tempatnya.",
-      "emotion": "firm"
+      "emotion": "stern"
     },
     {
       "speaker": "Agus",
-      "text": "Aku sedang mencoba!",
+      "text": "Aku sedang mencoba.",
       "emotion": "defensive"
     },
     {
       "speaker": "Ayu",
       "text": "Mencoba tidak sama dengan sok yakin.",
-      "emotion": "sharp"
+      "emotion": "firm"
     },
     {
       "speaker": "Agus",
@@ -76,73 +66,37 @@
       "speaker": "Ayu",
       "text": "Semua orang yang belajar pernah terlihat bodoh. Yang berbahaya itu pura-pura pintar di tempat yang harus dihormati.",
       "emotion": "wise"
-    },
-    {
-      "speaker": "",
-      "text": "Agus terdiam. Ia tahu Ayu benar.",
-      "emotion": "narrate"
-    },
+    }
+  ],
+  "epilog": [
     {
       "speaker": "Agus",
-      "text": "Nek... ampura. Agus salah. Agus patut mataken dumun yen ten uning.",
-      "emotion": "humble"
+      "text": "Nek, ampura. Agus salah. Agus patut mataken dumun yen ten uning.",
+      "emotion": "remorseful"
     },
     {
       "speaker": "Nenek",
-      "text": "Inggih, Gus. Ninik ten gedeg. Ninik seneng ragane wantah purun ngaku salah.",
-      "emotion": "warm"
+      "text": "Inggih, Gus. Dadong nenten gedeg. Dadong seneng ragane wantah purun ngaku salah.",
+      "emotion": "forgiving"
     },
     {
       "speaker": "Ayu",
       "text": "Nenek tidak marah. Nenek senang kamu berani mengaku.",
       "emotion": "gentle"
-    }
-  ],
-  "epilog": [
-    {
-      "speaker": "",
-      "text": "Agus menata ulang perlengkapan dengan hati-hati. Kali ini ia bertanya dulu.",
-      "emotion": "narrate"
     },
     {
-      "speaker": "Agus",
-      "text": "Belajar bahasa juga berarti belajar kapan harus diam dan bertanya.",
-      "emotion": "reflect"
+      "speaker": "",
+      "text": "Agus belajar bahwa meminta maaf dalam bahasa yang benar bukan soal fasih — tapi soal menghormati.",
+      "emotion": "narrate"
     }
   ],
   "puzzleData": {
-    "matchLeft": [
-      "ampura",
-      "patut",
-      "ten",
-      "dados",
-      "malih",
-      "sampun"
+    "question": "Agus harus meminta maaf kepada Nenek. Pilih kalimat yang TEPAT dalam bahasa Bali:",
+    "options": [
+      "Nek, ampura. Agus salah. Agus patut mataken dumun.",
+      "Maaf ya, Nek. Aku tidak sengaja.",
+      "Nek, Agus tidak tahu aturannya."
     ],
-    "matchRight": [
-      "maaf",
-      "benar",
-      "tidak",
-      "boleh",
-      "lagi",
-      "sudah"
-    ]
-  },
-  "dialogBranch": {
-    "branchQuestion": "Ayu menegur Agus karena menaruh barang sembarangan. Agus merasa defensif — apa yang harus ia katakan?",
-    "choices": [
-      {
-        "label": "Membela diri",
-        "textIdn": "Agus berkata, \"Aku sedang mencoba!\" Ayu menjawab tegas, \"Mencoba tidak sama dengan sok yakin.\" Agus terdiam. Ayu benar."
-      },
-      {
-        "label": "Diam dan mendengarkan",
-        "textIdn": "Agus menunduk. Ia tidak membantah. Ayu menarik napas. \"Gus, semua yang belajar pernah terlihat bodoh. Yang berbahaya itu pura-pura pintar di tempat yang harus dihormati.\""
-      },
-      {
-        "label": "Minta maaf dan bertanya",
-        "textIdn": "Agus menghadap Nenek. \"Nek, ampura. Agus patut mataken dumun yen ten uning.\" Nenek menjawab lembut: \"Inggih, Gus. Ninik seneng ragane wantah purun ngaku salah.\""
-      }
-    ]
+    "correctIndex": 0
   }
 }
