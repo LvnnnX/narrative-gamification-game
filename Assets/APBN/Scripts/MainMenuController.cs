@@ -89,9 +89,12 @@ namespace APBN
             }
             if (progressSummaryLabel != null)
             {
-                progressSummaryLabel.text = has
-                    ? $"Progress {completed}/{GameProgress.TotalChapters} - Next: Chapter {target:00}"
-                    : "Progress 0/12 - Start a new journey";
+                if (!has)
+                    progressSummaryLabel.text = "Progress 0/12 - Start a new journey";
+                else if (completed >= GameProgress.TotalChapters)
+                    progressSummaryLabel.text = "Progress 12/12 - Story complete";
+                else
+                    progressSummaryLabel.text = $"Progress {completed}/{GameProgress.TotalChapters} - Next: Chapter {target:00}";
             }
         }
 
