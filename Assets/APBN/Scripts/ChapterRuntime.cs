@@ -41,7 +41,8 @@ namespace APBN
         private void Start()
         {
             ButtonFeel.AttachToAll(transform.root);
-            chapterIndex = Mathf.Clamp(PlayerPrefs.GetInt("apbn_selected_chapter", 1), 1, chapterJsonFiles.Length) - 1;
+            var selected = PlayerPrefs.GetInt("apbn_selected_chapter", 0);
+            chapterIndex = Mathf.Clamp(selected, 0, chapterJsonFiles.Length - 1);
             LoadChapter(chapterIndex);
         }
 
@@ -510,7 +511,16 @@ namespace APBN
 
         private void ShowCompletePanel()
         {
-            bool finalChapter = chapter.chapterId >= chapterJsonFiles.Length;
+            if (chapter.chapterId == 0)
+            {
+                rewardText.text = "Kamu sudah siap! Saatnya cerita Agus dimulai.";
+                if (nextChapterLabel != null) nextChapterLabel.text = "Mulai Cerita";
+                completeRoot.SetActive(true);
+                StartCoroutine(RevealComplete());
+                return;
+            }
+
+            bool finalChapter = chapter.chapterId >= 12;
             rewardText.text = finalChapter
                 ? "Semua chapter selesai. Terima kasih sudah belajar bersama Agus."
                 : (chapter.vocab == null ? "-" : string.Join("\n", chapter.vocab));
@@ -557,10 +567,10 @@ namespace APBN
         public void NextChapter()
         {
             var next = chapter.chapterId + 1;
-            if (next <= 12)
+            if (next <= chapterJsonFiles.Length)
             {
                 GameProgress.SelectChapter(next);
-                StartCoroutine(TransitionToChapter(next - 1));
+                StartCoroutine(TransitionToChapter(next));
             }
             else BackToMenu();
         }

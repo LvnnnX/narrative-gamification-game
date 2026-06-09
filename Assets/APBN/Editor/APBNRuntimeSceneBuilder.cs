@@ -128,8 +128,8 @@ namespace APBN.EditorTools
             so.FindProperty("titleCard").objectReferenceValue = titleCard;
             so.FindProperty("tutorialOverlay").objectReferenceValue = tutorial;
             var arr = so.FindProperty("chapterJsonFiles");
-            arr.arraySize = 12;
-            for (int i = 0; i < 12; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i+1:00}.json");
+            arr.arraySize = 13;
+            for (int i = 0; i < 13; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i:00}.json");
             so.ApplyModifiedProperties();
             UnityEventTools.AddPersistentListener(next.GetComponent<Button>().onClick, runtime.NextDialog);
             UnityEventTools.AddPersistentListener(restart.GetComponent<Button>().onClick, runtime.RestartChapter);

@@ -51,7 +51,7 @@ namespace APBN
         // ---- New Game ----
         public void NewGame()
         {
-            GameProgress.SelectChapter(1);
+            GameProgress.SelectChapter(0);
             SceneManager.LoadScene(chapterSceneName);
         }
 
