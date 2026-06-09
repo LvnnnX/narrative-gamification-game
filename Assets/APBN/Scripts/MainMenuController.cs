@@ -26,6 +26,9 @@ namespace APBN
         [SerializeField] private Toggle sfxToggle;
         [SerializeField] private TMP_Text sfxToggleLabel;
         [SerializeField] private Slider volumeSlider;
+        [SerializeField] private TMP_Text resetButtonLabel;
+
+        private bool resetArmed;
 
         private const string MuteKey = "apbn_sfx_muted";
         private const string VolumeKey = "apbn_sfx_volume";
@@ -135,6 +138,8 @@ namespace APBN
         // ---- Settings ----
         public void OpenSettings()
         {
+            resetArmed = false;
+            UpdateResetButtonLabel();
             RefreshProgressText();
             RefreshSfxControls();
             if (settingsPanel != null) settingsPanel.SetActive(true);
@@ -175,14 +180,31 @@ namespace APBN
 
         public void CloseSettings()
         {
+            resetArmed = false;
+            UpdateResetButtonLabel();
             if (settingsPanel != null) settingsPanel.SetActive(false);
         }
 
         public void ResetProgress()
         {
+            if (!resetArmed)
+            {
+                resetArmed = true;
+                UpdateResetButtonLabel();
+                return;
+            }
+
             GameProgress.ResetAll();
+            resetArmed = false;
+            UpdateResetButtonLabel();
             RefreshProgressText();
             RefreshContinueState();
+        }
+
+        private void UpdateResetButtonLabel()
+        {
+            if (resetButtonLabel != null)
+                resetButtonLabel.text = resetArmed ? "Tap Again to Reset" : "Reset Progress";
         }
 
         private void RefreshProgressText()

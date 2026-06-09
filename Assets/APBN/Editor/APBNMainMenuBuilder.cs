@@ -98,6 +98,7 @@ namespace APBN.EditorTools
 
             var resetBtn = Button("ResetButton", settingsCard.transform, "Reset Progress", new Vector2(0, -260), new Vector2(430, 100));
             UnityEventTools.AddPersistentListener(resetBtn.GetComponent<Button>().onClick, controller.ResetProgress);
+            so.FindProperty("resetButtonLabel").objectReferenceValue = resetBtn.GetComponentInChildren<TMP_Text>();
             var closeSettings = Button("CloseSettingsButton", settingsPanel.transform, "Tutup", new Vector2(0, -700), new Vector2(360, 100));
             UnityEventTools.AddPersistentListener(closeSettings.GetComponent<Button>().onClick, controller.CloseSettings);
             so.FindProperty("settingsPanel").objectReferenceValue = settingsPanel;
