@@ -91,12 +91,12 @@
     }
   ],
   "puzzleData": {
-    "question": "Nenek bilang: \"___ ring kendi.\" Lengkapi kata yang hilang.",
-    "options": [
+    "pickQuestion": "Nenek bilang: \"___ ring kendi.\" Lengkapi kata yang hilang.",
+    "pickOptions": [
       "yeh",
       "ajengan",
       "woh"
     ],
-    "correctIndex": 0
+    "pickCorrect": 0
   }
 }

@@ -85,11 +85,17 @@
     }
   ],
   "puzzleData": {
-    "speaker": "Ayah (VO)",
-    "line1": "Gus, pulang itu bukan soal...",
-    "optionA": "tidak pernah ingin pergi — pulang itu soal memilih kembali.",
-    "optionB": "selalu berada di desa — pulang itu soal tanggung jawab.",
-    "optionC": "mengucapkan selamat tinggal — pulang itu soal menerima.",
-    "answer": "A"
+    "dialogueLine": "Gus, pulang itu bukan soal...",
+    "dialogueOptions": [
+      "tidak pernah ingin pergi — pulang itu soal memilih kembali.",
+      "selalu berada di desa — pulang itu soal tanggung jawab.",
+      "mengucapkan selamat tinggal — pulang itu soal menerima."
+    ],
+    "dialogueCorrect": 0,
+    "dialogueFeedback": [
+      "Benar. Pulang itu perjalanan, bukan tempat.",
+      "Hampir. Tapi pulang bukan soal lokasi — tapi pilihan hati.",
+      "Tidak tepat. Pulang bukan soal mengakhiri, tapi memulai kembali."
+    ]
   }
 }

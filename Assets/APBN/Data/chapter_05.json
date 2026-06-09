@@ -86,12 +86,12 @@
     }
   ],
   "puzzleData": {
-    "question": "Nenek memintamu mengambil bunga. Apa respons yang PALING SOPAN?",
-    "options": [
+    "pickQuestion": "Nenek memintamu mengambil bunga. Apa respons yang PALING SOPAN?",
+    "pickOptions": [
       "Inggih, Nek. (sopan, langsung)",
       "Oke, Nek. (niat baik tapi informal)",
       "Kenapa harus pelan-pelan? (kurang sopan dalam adat)"
     ],
-    "correctIndex": 0
+    "pickCorrect": 0
   }
 }

@@ -88,12 +88,12 @@
     }
   ],
   "puzzleData": {
-    "question": "Pedagang: \"Napi sane jagi katumbas, Gus?\" (Apa yang mau dibeli?) — Apa jawabanmu?",
-    "options": [
+    "pickQuestion": "Pedagang: \"Napi sane jagi katumbas, Gus?\" (Apa yang mau dibeli?) — Apa jawabanmu?",
+    "pickOptions": [
       "Woh kalih baas, matur suksma.",
       "Aku mau beli buah dan beras.",
       "Hm... sebentar, aku tanya Ayu dulu."
     ],
-    "correctIndex": 0
+    "pickCorrect": 0
   }
 }

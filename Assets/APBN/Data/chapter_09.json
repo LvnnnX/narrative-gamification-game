@@ -91,12 +91,12 @@
     }
   ],
   "puzzleData": {
-    "question": "Agus harus meminta maaf kepada Nenek. Pilih kalimat yang TEPAT dalam bahasa Bali:",
-    "options": [
+    "pickQuestion": "Agus harus meminta maaf kepada Nenek. Pilih kalimat yang TEPAT dalam bahasa Bali:",
+    "pickOptions": [
       "Nek, ampura. Agus salah. Agus patut mataken dumun.",
       "Maaf ya, Nek. Aku tidak sengaja.",
       "Nek, Agus tidak tahu aturannya."
     ],
-    "correctIndex": 0
+    "pickCorrect": 0
   }
 }

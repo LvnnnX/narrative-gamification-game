@@ -200,16 +200,7 @@
     }
   ],
   "puzzleData": {
-    "letters": [
-      "Titiang",
-      "sampun",
-      "mulih",
-      "lan",
-      "ngajegang",
-      "basa",
-      "keluarga"
-    ],
-    "answer": "Titiang sampun mulih lan ngajegang basa keluarga.",
-    "instruction": "Susun kata menjadi kalimat penutup perjalanan Agus:"
+    "scrambleAnswer": "keluarga",
+    "scrambleHint": "Apa yang Agus jaga? (7 huruf, kata Bali untuk 'keluarga')"
   }
 }
