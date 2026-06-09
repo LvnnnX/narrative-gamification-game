@@ -48,7 +48,7 @@ namespace APBN
             {
                 var complete = GameProgress.IsComplete(i + 1);
                 if (chapterLabels != null && i < chapterLabels.Length && chapterLabels[i] != null)
-                    chapterLabels[i].text = complete ? $"Ch {i+1:00} ✓" : $"Ch {i+1:00}";
+                    chapterLabels[i].text = complete ? $"Ch {i+1:00} [v]" : $"Ch {i+1:00}";
                 if (chapterButtons != null && i < chapterButtons.Length && chapterButtons[i] != null)
                     chapterButtons[i].color = complete ? new Color(0.3f, 0.65f, 0.3f) : new Color(1f, 0.78f, 0.28f);
             }
