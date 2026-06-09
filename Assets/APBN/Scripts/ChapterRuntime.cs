@@ -183,7 +183,7 @@ namespace APBN
             bodyText.text = "";
             if (string.IsNullOrEmpty(text)) yield break;
             float speed = Mathf.Clamp(PlayerPrefs.GetFloat(MainMenuController.TextSpeedKey, 1f), 0.5f, 2f);
-            var wait = new WaitForSeconds(0.012f / speed);
+            var wait = new WaitForSecondsRealtime(0.012f / speed);
             for (int i = 1; i <= text.Length; i++)
             {
                 bodyText.text = text.Substring(0, i);

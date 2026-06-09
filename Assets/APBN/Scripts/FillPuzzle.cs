@@ -36,10 +36,10 @@ namespace APBN
             answerText.color = Color.black;
             input.textComponent = answerText;
 
-            var placeholder = rt.Label(inputGo.transform, "ketik jawaban...", 28, Vector2.zero, new Vector2(460, 70));
-            placeholder.color = new Color(0.5f, 0.5f, 0.5f);
-            placeholder.alignment = TextAlignmentOptions.Center;
-            input.placeholder = placeholder;
+            var placeholderGo = rt.Label(inputGo.transform, "ketik jawaban...", 28, Vector2.zero, new Vector2(460, 70));
+            placeholderGo.color = new Color(0.5f, 0.5f, 0.5f);
+            placeholderGo.alignment = TextAlignmentOptions.Center;
+            input.placeholder = placeholderGo;
 
             // Hint
             PuzzleHints.Add(rt, card.transform, chapter, new Vector2(0, -180), new Vector2(700, 50));
