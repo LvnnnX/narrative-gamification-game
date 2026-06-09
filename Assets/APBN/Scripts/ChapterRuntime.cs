@@ -50,6 +50,7 @@ namespace APBN
 
         private void LoadChapter(int index)
         {
+            Time.timeScale = 1f; // safety: reset from pause/transition edge cases
             chapterIndex = index;
             chapter = JsonUtility.FromJson<ChapterJsonData>(chapterJsonFiles[index].text);
             dialogIndex = 0;
@@ -119,7 +120,7 @@ namespace APBN
             bodyText.text = "";
             speakerText.text = "";
             dialogIndex = 0;
-            yield return new WaitForSeconds(0.6f);
+            yield return new WaitForSecondsRealtime(0.6f);
             ShowPrologLine();
         }
 
@@ -174,21 +175,24 @@ namespace APBN
                 titleCard.SetActive(true);
                 var cg = titleCard.GetComponent<CanvasGroup>();
                 if (cg != null) cg.alpha = 0f;
+                // Fade in
                 float t = 0f, d = 0.35f;
                 while (t < d)
                 {
-                    t += Time.deltaTime;
-                    var v = t / d;
-                    if (cg != null) cg.alpha = v;
+                    t += Time.unscaledDeltaTime;
+                    if (cg != null) cg.alpha = Mathf.Clamp01(t / d);
                     yield return null;
                 }
                 if (cg != null) cg.alpha = 1f;
-                yield return new WaitForSeconds(1.2f);
-                while (t < d + 0.25f)
+                // Hold
+                yield return new WaitForSecondsRealtime(1.2f);
+                // Fade out
+                t = 0f;
+                d = 0.25f;
+                while (t < d)
                 {
-                    t += Time.deltaTime;
-                    var v = Mathf.Clamp01((t - d) / 0.25f);
-                    if (cg != null) cg.alpha = 1f - v;
+                    t += Time.unscaledDeltaTime;
+                    if (cg != null) cg.alpha = 1f - Mathf.Clamp01(t / d);
                     yield return null;
                 }
                 titleCard.SetActive(false);
@@ -218,7 +222,7 @@ namespace APBN
             var t = 0f;
             while (t < transitionDuration)
             {
-                t += Time.deltaTime;
+                t += Time.unscaledDeltaTime;
                 fadeOverlay.alpha = Mathf.Lerp(start, target, t / transitionDuration);
                 yield return null;
             }
@@ -327,7 +331,7 @@ namespace APBN
 
         public IEnumerator CompleteChapterDelayed(float delay)
         {
-            yield return new WaitForSeconds(delay);
+            yield return new WaitForSecondsRealtime(delay);
             CompleteChapter();
         }
 
@@ -579,12 +583,13 @@ namespace APBN
             var rt = completeRoot.transform as RectTransform;
             cg.alpha = 0f;
             float t = 0f, d = 0.32f;
-            while (t < d)
+            bool timedOut = false;
+            float timeout = d + 3f; // safety: never freeze longer than 3.3s
+            while (t < d && t < timeout)
             {
-                t += Time.deltaTime;
+                t += Time.deltaTime > 0f ? Time.deltaTime : 0.016f; // fallback to ~60fps if scale=0
                 var v = Mathf.Clamp01(t / d);
                 cg.alpha = v;
-                // overshoot pop: 0.85 -> 1.05 -> 1.0
                 if (rt != null)
                 {
                     var s = 0.85f + 0.2f * Mathf.Sin(v * Mathf.PI * 0.5f) + 0.05f * Mathf.Sin(v * Mathf.PI);
