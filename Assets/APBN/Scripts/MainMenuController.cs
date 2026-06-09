@@ -15,6 +15,7 @@ namespace APBN
         [SerializeField] private Button continueButton;
         [SerializeField] private TMP_Text continueLabel;
         [SerializeField] private TMP_Text progressSummaryLabel;
+        [SerializeField] private Image progressFillImage;
 
         [Header("Chapter Replay")]
         [SerializeField] private GameObject chapterGridPanel;
@@ -109,14 +110,17 @@ namespace APBN
                 c.a = has ? 1f : 0.5f;
                 continueLabel.color = c;
             }
+            float percent = GameProgress.TotalChapters <= 0 ? 0f : completed / (float)GameProgress.TotalChapters;
+            if (progressFillImage != null) progressFillImage.fillAmount = Mathf.Clamp01(percent);
             if (progressSummaryLabel != null)
             {
+                int pct = Mathf.RoundToInt(percent * 100f);
                 if (!has)
-                    progressSummaryLabel.text = "Progress 0/12 - Start a new journey";
+                    progressSummaryLabel.text = "Progress 0/12 (0%) - Start a new journey";
                 else if (completed >= GameProgress.TotalChapters)
-                    progressSummaryLabel.text = "Progress 12/12 - Story complete";
+                    progressSummaryLabel.text = "Progress 12/12 (100%) - Story complete";
                 else
-                    progressSummaryLabel.text = $"Progress {completed}/{GameProgress.TotalChapters} - Next: Chapter {target:00}";
+                    progressSummaryLabel.text = $"Progress {completed}/{GameProgress.TotalChapters} ({pct}%) - Current: Chapter {target:00}";
             }
         }
 

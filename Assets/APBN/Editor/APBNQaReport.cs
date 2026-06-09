@@ -22,6 +22,7 @@ namespace APBN.EditorTools
             CheckGlyphs(sb, issues);
             CheckCoverage(sb, issues);
             CheckPlayerPrefsKeys(sb);
+            WriteBuildChecklist(sb);
             sb.AppendLine();
             sb.AppendLine(issues.Count == 0 ? "RESULT: OK" : "RESULT: ISSUES");
             foreach (var issue in issues) sb.AppendLine("- " + issue);
@@ -171,6 +172,18 @@ namespace APBN.EditorTools
             foreach (var id in achievements) sb.AppendLine("- apbn_achievement_" + id);
             string[] tips = { "fill", "pick", "pairs", "dialog", "scramble", "legacy" };
             foreach (var type in tips) sb.AppendLine("- apbn_tip_seen_" + type);
+        }
+
+        private static void WriteBuildChecklist(StringBuilder sb)
+        {
+            sb.AppendLine();
+            sb.AppendLine("BUILD CHECKLIST");
+            sb.AppendLine("- Run APBN > Build Main Menu Scene");
+            sb.AppendLine("- Run APBN > Build Universal Chapter Scene");
+            sb.AppendLine("- Run APBN > Validate Scene Wiring");
+            sb.AppendLine("- Run APBN > Write QA Report");
+            sb.AppendLine("- Playtest New Game, Continue, Chapters, Buku Kosakata, Settings");
+            sb.AppendLine("- Playtest one chapter per mechanic: fill, pick, pairs, dialog, scramble");
         }
 
         private static void CheckCoverage(StringBuilder sb, List<string> issues)

@@ -75,9 +75,22 @@ namespace APBN.EditorTools
             var exit = Button("ExitButton", canvasGo.transform, "Exit", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(exit.GetComponent<Button>().onClick, controller.QuitGame);
 
-            var progressSummary = Label(canvasGo.transform, "Progress 0/12 - Start a new journey", 26, new Vector2(0, -520), new Vector2(760, 70));
+            var progressSummary = Label(canvasGo.transform, "Progress 0/12 (0%) - Start a new journey", 26, new Vector2(0, -520), new Vector2(760, 70));
             progressSummary.color = new Color(1f, 0.92f, 0.72f);
+            var progressBarBg = Panel("ProgressBarBg", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.75f), new Vector2(0, -570), new Vector2(760, 28));
+            var progressFill = Panel("ProgressBarFill", progressBarBg.transform, new Color(1f, 0.78f, 0.28f, 0.95f), Vector2.zero, new Vector2(760, 28));
+            var fillRt = (RectTransform)progressFill.transform;
+            fillRt.anchorMin = new Vector2(0, 0.5f);
+            fillRt.anchorMax = new Vector2(0, 0.5f);
+            fillRt.pivot = new Vector2(0, 0.5f);
+            fillRt.anchoredPosition = Vector2.zero;
+            var fillImage = progressFill.GetComponent<Image>();
+            fillImage.type = Image.Type.Filled;
+            fillImage.fillMethod = Image.FillMethod.Horizontal;
+            fillImage.fillOrigin = 0;
+            fillImage.fillAmount = 0f;
             so.FindProperty("progressSummaryLabel").objectReferenceValue = progressSummary;
+            so.FindProperty("progressFillImage").objectReferenceValue = fillImage;
 
             // ---- Buku Kosakata overlay ----
             var bukuPanel = BuildScrollPanel(canvasGo.transform, "BukuKosakataPanel", "Buku Kosakata",

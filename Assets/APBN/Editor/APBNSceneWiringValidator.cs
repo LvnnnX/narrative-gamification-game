@@ -29,7 +29,7 @@ namespace APBN.EditorTools
         private static void CheckMainMenu(MainMenuController menu, List<string> issues)
         {
             CheckRefs(menu, issues,
-                "continueButton", "continueLabel", "progressSummaryLabel",
+                "continueButton", "continueLabel", "progressSummaryLabel", "progressFillImage",
                 "chapterGridPanel", "chapterGridContainer", "chapterButtonPrefab",
                 "achievementPanel", "achievementText",
                 "bukuKosakataPanel", "vocabText", "vocabSearchInput", "chapterJsonFiles",
