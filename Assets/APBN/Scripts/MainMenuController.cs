@@ -170,6 +170,7 @@ namespace APBN
                 bool unlocked = done || current;
 
                 var btnGo = Instantiate(chapterButtonPrefab, chapterGridContainer);
+                btnGo.SetActive(true);
                 var btn = btnGo.GetComponent<Button>();
                 var label = btnGo.GetComponentInChildren<TMP_Text>();
                 if (label != null)
