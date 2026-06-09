@@ -15,8 +15,10 @@ namespace APBN.EditorTools
             var issues = new List<string>();
             sb.AppendLine("APBN QA REPORT");
             sb.AppendLine("=============");
+            sb.AppendLine("timestamp: " + System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
             CheckJson(sb, issues);
             CheckAudio(sb, issues);
+            CheckResources(sb, issues);
             CheckGlyphs(sb, issues);
             CheckCoverage(sb, issues);
             sb.AppendLine();
@@ -59,6 +61,81 @@ namespace APBN.EditorTools
                 sb.AppendLine(name + ": " + (ok ? "OK" : "MISSING"));
                 if (!ok) issues.Add("Missing audio: " + path);
             }
+        }
+
+        private static void CheckResources(StringBuilder sb, List<string> issues)
+        {
+            sb.AppendLine();
+            sb.AppendLine("RESOURCES");
+            var speakers = new HashSet<string>();
+            foreach (var file in Directory.GetFiles("Assets/APBN/Data", "chapter_*.json"))
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<TextAsset>(file);
+                if (asset == null) continue;
+                var data = JsonUtility.FromJson<ChapterJsonData>(asset.text);
+                if (data == null) continue;
+
+                var bg = "Assets/Resources/APBN/Backgrounds/bg_" + BgSlug(data.location) + ".png";
+                bool bgOk = File.Exists(bg);
+                sb.AppendLine("bg " + data.chapterId.ToString("00") + ": " + (bgOk ? "OK" : "MISSING") + " - " + bg);
+                if (!bgOk) issues.Add("Missing background: " + bg);
+
+                AddSpeakers(speakers, data.prolog);
+                AddSpeakers(speakers, data.introDialog);
+                AddSpeakers(speakers, data.epilog);
+            }
+
+            foreach (var speaker in speakers)
+            {
+                var path = "Assets/Resources/APBN/Characters/char_" + Slug(speaker) + ".png";
+                bool ok = File.Exists(path);
+                sb.AppendLine("portrait " + speaker + ": " + (ok ? "OK" : "MISSING"));
+                if (!ok) issues.Add("Missing portrait: " + path);
+            }
+        }
+
+        private static void AddSpeakers(HashSet<string> speakers, DialogLine[] lines)
+        {
+            if (lines == null) return;
+            foreach (var line in lines)
+                if (line != null && !string.IsNullOrWhiteSpace(line.speaker)) speakers.Add(line.speaker);
+        }
+
+        private static string BgSlug(string location) => location switch
+        {
+            "rumah lama Agus" => "rumah_lama_agus",
+            "depan rumah Nenek" => "depan_rumah_nenek",
+            "kamar lama ayah" => "kamar_lama_ayah",
+            "paon/dapur" => "paon_dapur",
+            "dapur" => "paon_dapur",
+            "natah rumah" => "natah_rumah",
+            "halaman rumah" => "natah_rumah",
+            "natah" => "natah_rumah",
+            "pasar desa" => "pasar_desa",
+            "bale banjar" => "bale_banjar",
+            "banjar" => "bale_banjar",
+            "natah sore hari" => "natah_sore_hari",
+            "natah malam" => "natah_sore_hari",
+            "sungai" => "natah_sore_hari",
+            "area banten" => "area_banten",
+            "pura desa" => "area_banten",
+            "rumah tetangga" => "rumah_tetangga",
+            "teras rumah" => "teras_rumah",
+            "rumah Nenek + epilog" => "rumah_nenek_epilog",
+            _ => Slug(location)
+        };
+
+        private static string Slug(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return "unknown";
+            var raw = value.Trim().ToLowerInvariant();
+            var sb = new StringBuilder();
+            foreach (var ch in raw)
+            {
+                if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) sb.Append(ch);
+                else if (ch == ' ' || ch == '-' || ch == '_') sb.Append('_');
+            }
+            return sb.ToString().Trim('_');
         }
 
         private static void CheckGlyphs(StringBuilder sb, List<string> issues)

@@ -37,6 +37,7 @@ namespace APBN
         [SerializeField] private Toggle sfxToggle;
         [SerializeField] private TMP_Text sfxToggleLabel;
         [SerializeField] private Slider volumeSlider;
+        [SerializeField] private TMP_Text volumeValueLabel;
         [SerializeField] private TMP_Text resetButtonLabel;
 
         [Header("Buku Ayah Tracker")]
@@ -288,6 +289,7 @@ namespace APBN
             if (sfxToggle != null) sfxToggle.SetIsOnWithoutNotify(!muted);
             if (volumeSlider != null) volumeSlider.SetValueWithoutNotify(vol);
             UpdateSfxLabel(!muted);
+            UpdateVolumeLabel(vol);
         }
 
         // Toggle is "SFX On" -> isOn == true means NOT muted
@@ -306,6 +308,17 @@ namespace APBN
             PlayerPrefs.SetFloat(VolumeKey, v);
             PlayerPrefs.Save();
             if (SfxBus.Instance != null) SfxBus.Instance.SetVolume(v);
+            UpdateVolumeLabel(v);
+        }
+
+        public void TestSfx()
+        {
+            SfxBus.Instance?.Correct();
+        }
+
+        private void UpdateVolumeLabel(float value)
+        {
+            if (volumeValueLabel != null) volumeValueLabel.text = Mathf.RoundToInt(Mathf.Clamp01(value) * 100f) + "%";
         }
 
         private void UpdateSfxLabel(bool sfxOn)
@@ -348,7 +361,7 @@ namespace APBN
         private void UpdateResetButtonLabel()
         {
             if (resetButtonLabel != null)
-                resetButtonLabel.text = resetArmed ? "Tap Again to Reset" : "Reset Progress";
+                resetButtonLabel.text = resetArmed ? "Tap Again: Reset All" : "Reset All Progress";
         }
 
         private void ResetMechanicTips()
@@ -366,7 +379,7 @@ namespace APBN
 
         private IEnumerator ResetFeedback()
         {
-            if (progressText != null) progressText.text = "Progress reset.";
+            if (progressText != null) progressText.text = "Progress, achievements, affinity, and tips reset.";
             yield return new WaitForSeconds(1.2f);
             RefreshProgressText();
             resetFeedbackRoutine = null;
