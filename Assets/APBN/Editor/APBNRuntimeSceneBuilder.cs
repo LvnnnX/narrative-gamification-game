@@ -28,18 +28,19 @@ namespace APBN.EditorTools
             sfxSo.FindProperty("complete").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/complete.wav");
             sfxSo.ApplyModifiedProperties();
 
-            Panel("BG", canvasGo.transform, new Color(0.56f, 0.82f, 0.68f), Vector2.zero, new Vector2(1080, 1920));
+            Panel("BG", canvasGo.transform, new Color(0.48f, 0.68f, 0.48f), Vector2.zero, new Vector2(1080, 1920));
             var bg = canvasGo.transform.GetChild(canvasGo.transform.childCount - 1).GetComponent<Image>();
 
             var titleCard = Panel("TitleCard", canvasGo.transform, new Color(0.05f, 0.04f, 0.02f, 0.94f), Vector2.zero, new Vector2(1080, 1920));
             titleCard.AddComponent<CanvasGroup>();
             Panel("TitleFrame", titleCard.transform, new Color(0.96f, 0.92f, 0.82f, 0.12f), Vector2.zero, new Vector2(900, 520));
+            AddBaliFrame(titleCard.transform, Vector2.zero, new Vector2(930, 550));
             Label(titleCard.transform, "Adventure Paradise of Bali Nusantara", 30, new Vector2(0, 250), new Vector2(900, 60)).color = new Color(1f, 0.82f, 0.34f);
             var title = Label(titleCard.transform, "Chapter", 54, new Vector2(0, 90), new Vector2(900, 150));
             title.color = new Color(1f, 0.92f, 0.72f);
             var locLabel = Label(titleCard.transform, "Location", 34, new Vector2(0, -80), new Vector2(900, 80));
             locLabel.color = new Color(0.96f, 0.92f, 0.82f);
-            Label(titleCard.transform, "*  *  *", 42, new Vector2(0, -210), new Vector2(700, 70)).color = new Color(1f, 0.86f, 0.38f);
+            Label(titleCard.transform, "Rahajeng Rawuh", 34, new Vector2(0, -210), new Vector2(700, 70)).color = new Color(1f, 0.86f, 0.38f);
             titleCard.SetActive(false);
 
             var progressBadge = Panel("ChapterProgressBadge", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.82f), new Vector2(0, 875), new Vector2(760, 70));
@@ -51,12 +52,15 @@ namespace APBN.EditorTools
             ((RectTransform)charRoot.transform).sizeDelta = new Vector2(1080, 600);
             ((RectTransform)charRoot.transform).anchoredPosition = new Vector2(0, 250);
 
-            var puzzleRoot = Panel("PuzzleRoot", canvasGo.transform, new Color(0.92f, 0.84f, 0.66f), new Vector2(0, 0), new Vector2(1080, 1920));
+            var puzzleRoot = Panel("PuzzleRoot", canvasGo.transform, new Color(0.86f, 0.72f, 0.48f), new Vector2(0, 0), new Vector2(1080, 1920));
+            AddBaliMotif(puzzleRoot.transform, new Vector2(0, 910), 980);
+            AddBaliMotif(puzzleRoot.transform, new Vector2(0, -910), 980);
             Panel("PuzzleFeedbackShadow", puzzleRoot.transform, new Color(0.05f, 0.03f, 0.01f, 0.35f), new Vector2(0, 782), new Vector2(980, 126));
             var feedbackCard = Panel("PuzzleFeedbackCard", puzzleRoot.transform, new Color(0.98f, 0.93f, 0.78f, 0.96f), new Vector2(0, 792), new Vector2(980, 126));
             var feedback = Label(feedbackCard.transform, "Puzzle", 30, Vector2.zero, new Vector2(910, 96));
             feedback.color = new Color(0.16f, 0.10f, 0.04f);
-            var puzzleArea = Panel("PuzzleArea", puzzleRoot.transform, new Color(0.72f, 0.62f, 0.42f), new Vector2(0, 250), new Vector2(940, 860));
+            var puzzleArea = Panel("PuzzleArea", puzzleRoot.transform, new Color(0.68f, 0.48f, 0.28f, 0.92f), new Vector2(0, 250), new Vector2(940, 860));
+            AddBaliFrame(puzzleRoot.transform, new Vector2(0, 250), new Vector2(960, 880));
             var areaLabel = Label(puzzleArea.transform, "Susun Urutan", 30, new Vector2(0, 380), new Vector2(860, 58));
             areaLabel.color = new Color(0.12f, 0.08f, 0.04f);
             areaLabel.raycastTarget = false;
@@ -64,9 +68,10 @@ namespace APBN.EditorTools
             var trayLabel = Label(tray.transform, "Pilihan Jawaban", 28, new Vector2(0, 145), new Vector2(860, 50));
             trayLabel.color = new Color(1f, 0.88f, 0.58f);
             trayLabel.raycastTarget = false;
-            var complete = Panel("CompleteRoot", puzzleRoot.transform, new Color(0.16f, 0.42f, 0.24f, 0.97f), Vector2.zero, new Vector2(940, 720));
-            Label(complete.transform, "CHAPTER COMPLETE", 44, new Vector2(0, 270), new Vector2(880, 80)).color = new Color(1f, 0.86f, 0.38f);
-            Label(complete.transform, "*  *  *", 42, new Vector2(0, 200), new Vector2(760, 70)).color = new Color(1f, 0.92f, 0.62f);
+            var complete = Panel("CompleteRoot", puzzleRoot.transform, new Color(0.18f, 0.40f, 0.24f, 0.97f), Vector2.zero, new Vector2(940, 720));
+            AddBaliFrame(complete.transform, Vector2.zero, new Vector2(960, 740));
+            Label(complete.transform, "CHAPTER RAMPUNG", 44, new Vector2(0, 270), new Vector2(880, 80)).color = new Color(1f, 0.86f, 0.38f);
+            Label(complete.transform, "Rahayu", 38, new Vector2(0, 200), new Vector2(760, 70)).color = new Color(1f, 0.92f, 0.62f);
             var rewardCard = Panel("RewardCard", complete.transform, new Color(0.96f, 0.92f, 0.82f, 0.96f), new Vector2(0, 30), new Vector2(820, 330));
             Label(rewardCard.transform, "Kosakata Baru", 30, new Vector2(0, 125), new Vector2(760, 55)).color = new Color(0.22f, 0.14f, 0.06f);
             var reward = Label(rewardCard.transform, "Kosakata", 24, new Vector2(0, -25), new Vector2(760, 245));
@@ -84,7 +89,8 @@ namespace APBN.EditorTools
 
             var dialogShadow = Panel("DialogShadow", canvasGo.transform, new Color(0.03f, 0.02f, 0.01f, 0.45f), new Vector2(0, -705), new Vector2(1020, 430));
             dialogShadow.GetComponent<Image>().raycastTarget = false;
-            var dialog = Panel("DialogRoot", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.94f), new Vector2(0, -690), new Vector2(1000, 420));
+            var dialog = Panel("DialogRoot", canvasGo.transform, new Color(0.10f, 0.055f, 0.025f, 0.95f), new Vector2(0, -690), new Vector2(1000, 420));
+            AddBaliFrame(canvasGo.transform, new Vector2(0, -690), new Vector2(1020, 440));
             var speakerBadge = Panel("SpeakerBadge", dialog.transform, new Color(1f, 0.78f, 0.28f, 0.96f), new Vector2(-345, 145), new Vector2(300, 72));
             var speaker = Label(speakerBadge.transform, "Speaker", 34, Vector2.zero, new Vector2(280, 64));
             speaker.color = new Color(0.16f, 0.09f, 0.03f);
@@ -95,12 +101,13 @@ namespace APBN.EditorTools
             var skipHint = Label(dialog.transform, "Tap Next to skip typing", 22, new Vector2(-230, -145), new Vector2(420, 60));
             skipHint.color = new Color(0.96f, 0.82f, 0.50f, 0.78f);
             skipHint.alignment = TextAlignmentOptions.Left;
-            var next = Button("NextButton", dialog.transform, "Next", new Vector2(350, -145), new Vector2(230, 86));
+            var next = Button("NextButton", dialog.transform, "Lanjut", new Vector2(350, -145), new Vector2(230, 86));
             fade.transform.SetAsLastSibling();
 
             var tutorialRoot = Panel("TutorialOverlay", canvasGo.transform, new Color(0.04f, 0.03f, 0.02f, 0.82f), Vector2.zero, new Vector2(1080, 1920));
             var tutorialCard = Panel("TutorialCard", tutorialRoot.transform, new Color(0.96f, 0.92f, 0.82f, 0.98f), Vector2.zero, new Vector2(860, 520));
-            var tutorialTitle = Label(tutorialCard.transform, "Tutorial", 46, new Vector2(0, 150), new Vector2(780, 80));
+            AddBaliFrame(tutorialCard.transform, Vector2.zero, new Vector2(880, 540));
+            var tutorialTitle = Label(tutorialCard.transform, "Pituduh", 46, new Vector2(0, 150), new Vector2(780, 80));
             var tutorialBody = Label(tutorialCard.transform, "Tutorial text", 32, new Vector2(0, 30), new Vector2(760, 170));
             var tutorialNext = Button("TutorialNextButton", tutorialCard.transform, "Mengerti", new Vector2(0, -155), new Vector2(340, 90));
             var tutorial = tutorialRoot.AddComponent<TutorialOverlay>();
@@ -190,7 +197,41 @@ namespace APBN.EditorTools
         static GameObject Button(string name, Transform parent, string text, Vector2 pos, Vector2 size)
         {
             var go = Panel(name, parent, new Color(1f, 0.78f, 0.28f), pos, size);
-            go.AddComponent<Button>(); Label(go.transform, text, 32, Vector2.zero, size); return go;
+            AddInnerLine(go.transform, size);
+            go.AddComponent<Button>();
+            var label = Label(go.transform, text, 32, Vector2.zero, size);
+            label.fontStyle = FontStyles.Bold;
+            label.color = new Color(0.16f, 0.09f, 0.03f);
+            return go;
         }
+
+        static void AddBaliFrame(Transform parent, Vector2 pos, Vector2 size)
+        {
+            var gold = new Color(1f, 0.78f, 0.28f, 0.78f);
+            Decor(Panel("BaliFrameTop", parent, gold, pos + new Vector2(0, size.y * 0.5f), new Vector2(size.x, 8)));
+            Decor(Panel("BaliFrameBottom", parent, gold, pos - new Vector2(0, size.y * 0.5f), new Vector2(size.x, 8)));
+            Decor(Panel("BaliFrameLeft", parent, gold, pos - new Vector2(size.x * 0.5f, 0), new Vector2(8, size.y)));
+            Decor(Panel("BaliFrameRight", parent, gold, pos + new Vector2(size.x * 0.5f, 0), new Vector2(8, size.y)));
+        }
+
+        static void AddBaliMotif(Transform parent, Vector2 pos, float width)
+        {
+            var line = new Color(1f, 0.72f, 0.24f, 0.34f);
+            Decor(Panel("BaliMotifLine", parent, line, pos, new Vector2(width, 6)));
+            const int count = 7;
+            for (int i = 0; i < count; i++)
+            {
+                float x = -width * 0.42f + i * (width * 0.84f / (count - 1));
+                Decor(Panel("BaliMotifDot", parent, line, pos + new Vector2(x, 0), new Vector2(34, 34)));
+            }
+        }
+
+        static void AddInnerLine(Transform parent, Vector2 size)
+        {
+            Decor(Panel("ButtonInnerTop", parent, new Color(1f, 0.92f, 0.58f, 0.55f), new Vector2(0, size.y * 0.5f - 10), new Vector2(size.x - 28, 4)));
+            Decor(Panel("ButtonInnerBottom", parent, new Color(0.45f, 0.20f, 0.05f, 0.30f), new Vector2(0, -size.y * 0.5f + 10), new Vector2(size.x - 28, 4)));
+        }
+
+        static GameObject Decor(GameObject go){go.GetComponent<Image>().raycastTarget=false;return go;}
     }
 }

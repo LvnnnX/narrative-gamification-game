@@ -27,12 +27,17 @@ namespace APBN.EditorTools
             BuildMenuSfxBus();
 
             RawTexture("BG_Menu", canvasGo.transform, "Assets/Resources/APBN/Menu/menu_bali_gateway.png", Vector2.zero, new Vector2(1080, 1920));
-            Panel("TitleShadow", canvasGo.transform, new Color(0.05f, 0.035f, 0.02f, 0.58f), new Vector2(0, 650), new Vector2(940, 320));
+            Panel("WarmBaliVeil", canvasGo.transform, new Color(0.22f, 0.10f, 0.03f, 0.22f), Vector2.zero, new Vector2(1080, 1920));
+            AddBaliMotif(canvasGo.transform, new Vector2(0, 900), 980);
+            AddBaliMotif(canvasGo.transform, new Vector2(0, -900), 980);
+            Panel("TitleShadow", canvasGo.transform, new Color(0.05f, 0.025f, 0.01f, 0.70f), new Vector2(0, 650), new Vector2(960, 340));
+            AddBaliFrame(canvasGo.transform, new Vector2(0, 650), new Vector2(980, 360));
             var title = Label(canvasGo.transform, "Adventure Paradise\nof Bali Nusantara", 62, new Vector2(0, 710), new Vector2(980, 230));
             title.color = new Color(1f, 0.92f, 0.72f);
-            var subtitle = Label(canvasGo.transform, "Belajar Bahasa & Budaya Bali", 32, new Vector2(0, 545), new Vector2(900, 70));
+            var subtitle = Label(canvasGo.transform, "Rahajeng Rawuh - Belajar Bahasa & Budaya Bali", 30, new Vector2(0, 545), new Vector2(940, 70));
             subtitle.color = new Color(1f, 0.86f, 0.52f);
-            Panel("MenuCard", canvasGo.transform, new Color(0.08f, 0.05f, 0.03f, 0.64f), new Vector2(0, -120), new Vector2(720, 850));
+            Panel("MenuCard", canvasGo.transform, new Color(0.12f, 0.06f, 0.025f, 0.74f), new Vector2(0, -120), new Vector2(760, 880));
+            AddBaliFrame(canvasGo.transform, new Vector2(0, -120), new Vector2(790, 910));
 
             // ---- Buku Ayah page tracker (12 small circles in a row) ----
             var tracker = BuildBukuAyahTracker(canvasGo.transform, new Vector2(0, 240));
@@ -46,11 +51,11 @@ namespace APBN.EditorTools
             const float gap = 150f;
             var btnSize = new Vector2(560, 110);
 
-            var newGame = Button("NewGameButton", canvasGo.transform, "New Game", new Vector2(0, y), btnSize);
+            var newGame = Button("NewGameButton", canvasGo.transform, "Mulai Cerita", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(newGame.GetComponent<Button>().onClick, controller.NewGame);
             y -= gap;
 
-            var cont = Button("ContinueButton", canvasGo.transform, "Continue", new Vector2(0, y), btnSize);
+            var cont = Button("ContinueButton", canvasGo.transform, "Lanjutkan", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(cont.GetComponent<Button>().onClick, controller.ContinueGame);
             so.FindProperty("continueButton").objectReferenceValue = cont.GetComponent<Button>();
             so.FindProperty("continueLabel").objectReferenceValue = cont.GetComponentInChildren<TMP_Text>();
@@ -60,19 +65,19 @@ namespace APBN.EditorTools
             UnityEventTools.AddPersistentListener(buku.GetComponent<Button>().onClick, controller.OpenBukuKosakata);
             y -= gap;
 
-            var chapters = Button("ChaptersButton", canvasGo.transform, "Chapters", new Vector2(0, y), btnSize);
+            var chapters = Button("ChaptersButton", canvasGo.transform, "Peta Chapter", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(chapters.GetComponent<Button>().onClick, controller.OpenChapterGrid);
             y -= gap;
 
-            var achievements = Button("AchievementsButton", canvasGo.transform, "Achievements", new Vector2(0, y), btnSize);
+            var achievements = Button("AchievementsButton", canvasGo.transform, "Lencana", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(achievements.GetComponent<Button>().onClick, controller.OpenAchievements);
             y -= gap;
 
-            var settings = Button("SettingsButton", canvasGo.transform, "Settings", new Vector2(0, y), btnSize);
+            var settings = Button("SettingsButton", canvasGo.transform, "Pengaturan", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(settings.GetComponent<Button>().onClick, controller.OpenSettings);
             y -= gap;
 
-            var exit = Button("ExitButton", canvasGo.transform, "Exit", new Vector2(0, y), btnSize);
+            var exit = Button("ExitButton", canvasGo.transform, "Keluar", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(exit.GetComponent<Button>().onClick, controller.QuitGame);
 
             var progressSummary = Label(canvasGo.transform, "Progress 0/12 (0%) - Start a new journey", 26, new Vector2(0, -520), new Vector2(760, 70));
@@ -333,7 +338,36 @@ namespace APBN.EditorTools
         static GameObject RawTexture(string n,Transform p,string assetPath,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(RawImage));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;var raw=go.GetComponent<RawImage>();raw.texture=AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);raw.color=raw.texture!=null?Color.white:BgTop;return go;}
         static GameObject Panel(string n,Transform p,Color c,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;go.GetComponent<Image>().color=c;return go;}
         static TMP_Text Label(Transform p,string text,int size,Vector2 pos,Vector2 wh){var go=new GameObject("Label",typeof(RectTransform),typeof(CanvasRenderer),typeof(TextMeshProUGUI));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=wh;rt.anchoredPosition=pos;var tmp=go.GetComponent<TextMeshProUGUI>();tmp.text=text;tmp.fontSize=size;tmp.alignment=TextAlignmentOptions.Center;tmp.color=Color.black;return tmp;}
-        static GameObject Button(string n,Transform p,string text,Vector2 pos,Vector2 size){Panel(n+"Shadow",p,new Color(0.05f,0.03f,0.02f,0.45f),pos+new Vector2(0,-10),size);var go=Panel(n,p,ButtonGold,pos,size);go.AddComponent<Button>();var label=Label(go.transform,text,30,Vector2.zero,size);label.fontStyle=FontStyles.Bold;label.color=new Color(0.16f,0.09f,0.03f);return go;}
+        static GameObject Button(string n,Transform p,string text,Vector2 pos,Vector2 size){Panel(n+"Shadow",p,new Color(0.05f,0.03f,0.02f,0.45f),pos+new Vector2(0,-10),size);var go=Panel(n,p,ButtonGold,pos,size);AddInnerLine(go.transform,size);go.AddComponent<Button>();var label=Label(go.transform,text,30,Vector2.zero,size);label.fontStyle=FontStyles.Bold;label.color=new Color(0.16f,0.09f,0.03f);return go;}
+
+        static void AddBaliFrame(Transform parent, Vector2 pos, Vector2 size)
+        {
+            var gold = new Color(1f, 0.78f, 0.28f, 0.78f);
+            Decor(Panel("BaliFrameTop", parent, gold, pos + new Vector2(0, size.y * 0.5f), new Vector2(size.x, 8)));
+            Decor(Panel("BaliFrameBottom", parent, gold, pos - new Vector2(0, size.y * 0.5f), new Vector2(size.x, 8)));
+            Decor(Panel("BaliFrameLeft", parent, gold, pos - new Vector2(size.x * 0.5f, 0), new Vector2(8, size.y)));
+            Decor(Panel("BaliFrameRight", parent, gold, pos + new Vector2(size.x * 0.5f, 0), new Vector2(8, size.y)));
+        }
+
+        static void AddBaliMotif(Transform parent, Vector2 pos, float width)
+        {
+            var line = new Color(1f, 0.72f, 0.24f, 0.38f);
+            Decor(Panel("BaliMotifLine", parent, line, pos, new Vector2(width, 6)));
+            const int count = 7;
+            for (int i = 0; i < count; i++)
+            {
+                float x = -width * 0.42f + i * (width * 0.84f / (count - 1));
+                Decor(Panel("BaliMotifDot", parent, line, pos + new Vector2(x, 0), new Vector2(36, 36)));
+            }
+        }
+
+        static void AddInnerLine(Transform parent, Vector2 size)
+        {
+            Decor(Panel("ButtonInnerTop", parent, new Color(1f, 0.92f, 0.58f, 0.55f), new Vector2(0, size.y * 0.5f - 10), new Vector2(size.x - 36, 4)));
+            Decor(Panel("ButtonInnerBottom", parent, new Color(0.45f, 0.20f, 0.05f, 0.30f), new Vector2(0, -size.y * 0.5f + 10), new Vector2(size.x - 36, 4)));
+        }
+
+        static GameObject Decor(GameObject go){go.GetComponent<Image>().raycastTarget=false;return go;}
 
         static Toggle BuildToggle(Transform parent, string name, Vector2 pos)
         {
