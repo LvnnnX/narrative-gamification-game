@@ -82,8 +82,11 @@ namespace APBN.EditorTools
             // ---- Buku Kosakata overlay ----
             var bukuPanel = BuildScrollPanel(canvasGo.transform, "BukuKosakataPanel", "Buku Kosakata",
                 out var vocabText, controller, "CloseBukuKosakata");
+            var vocabSearch = BuildSearchInput(bukuPanel.transform, "VocabSearchInput", new Vector2(0, 640));
+            UnityEventTools.AddPersistentListener(vocabSearch.onValueChanged, controller.OnVocabSearchChanged);
             so.FindProperty("bukuKosakataPanel").objectReferenceValue = bukuPanel;
             so.FindProperty("vocabText").objectReferenceValue = vocabText;
+            so.FindProperty("vocabSearchInput").objectReferenceValue = vocabSearch;
             WireChapterJson(so.FindProperty("chapterJsonFiles"));
 
             // ---- Chapter Grid overlay ----
@@ -209,6 +212,21 @@ namespace APBN.EditorTools
             trackerSo.ApplyModifiedProperties();
 
             return tracker;
+        }
+
+        static TMP_InputField BuildSearchInput(Transform parent, string name, Vector2 pos)
+        {
+            var go = Panel(name, parent, new Color(1f, 0.96f, 0.84f, 0.96f), pos, new Vector2(820, 80));
+            var input = go.AddComponent<TMP_InputField>();
+            var text = Label(go.transform, "", 30, Vector2.zero, new Vector2(760, 62));
+            text.alignment = TextAlignmentOptions.Left;
+            text.color = new Color(0.12f, 0.08f, 0.04f);
+            var placeholder = Label(go.transform, "Cari kosakata...", 28, Vector2.zero, new Vector2(760, 62));
+            placeholder.alignment = TextAlignmentOptions.Left;
+            placeholder.color = new Color(0.45f, 0.36f, 0.24f, 0.75f);
+            input.textComponent = text;
+            input.placeholder = placeholder;
+            return input;
         }
 
         static GameObject BuildScrollPanel(Transform parent, string name, string title,

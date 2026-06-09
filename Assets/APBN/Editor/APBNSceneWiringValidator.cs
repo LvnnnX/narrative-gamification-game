@@ -32,7 +32,7 @@ namespace APBN.EditorTools
                 "continueButton", "continueLabel", "progressSummaryLabel",
                 "chapterGridPanel", "chapterGridContainer", "chapterButtonPrefab",
                 "achievementPanel", "achievementText",
-                "bukuKosakataPanel", "vocabText", "chapterJsonFiles",
+                "bukuKosakataPanel", "vocabText", "vocabSearchInput", "chapterJsonFiles",
                 "settingsPanel", "progressText", "sfxToggle", "sfxToggleLabel", "volumeSlider", "resetButtonLabel",
                 "bukuAyahTracker");
             Require<GameObject>("BukuKosakataPanel", issues);

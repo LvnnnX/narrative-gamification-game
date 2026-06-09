@@ -28,6 +28,7 @@ namespace APBN
         [Header("Buku Kosakata")]
         [SerializeField] private GameObject bukuKosakataPanel;
         [SerializeField] private TMP_Text vocabText;
+        [SerializeField] private TMP_InputField vocabSearchInput;
         [SerializeField] private TextAsset[] chapterJsonFiles;
 
         [Header("Settings")]
@@ -121,8 +122,19 @@ namespace APBN
         // ---- Buku Kosakata ----
         public void OpenBukuKosakata()
         {
-            if (vocabText != null) vocabText.text = BuildVocabText();
+            if (vocabSearchInput != null) vocabSearchInput.SetTextWithoutNotify(string.Empty);
+            RefreshVocabSearch(string.Empty);
             if (bukuKosakataPanel != null) bukuKosakataPanel.SetActive(true);
+        }
+
+        public void OnVocabSearchChanged(string query)
+        {
+            RefreshVocabSearch(query);
+        }
+
+        private void RefreshVocabSearch(string query)
+        {
+            if (vocabText != null) vocabText.text = BuildVocabText(query);
         }
 
         public void CloseBukuKosakata()
@@ -146,18 +158,21 @@ namespace APBN
                 if (data == null || data.chapterId == 0) continue; // skip tutorial
                 int cid = data.chapterId;
                 bool done = GameProgress.IsComplete(cid);
+                bool current = cid == ResumeChapter();
+                bool unlocked = done || current;
 
                 var btnGo = Instantiate(chapterButtonPrefab, chapterGridContainer);
                 var btn = btnGo.GetComponent<Button>();
                 var label = btnGo.GetComponentInChildren<TMP_Text>();
                 if (label != null)
                 {
-                    label.text = $"Ch {cid:00} {(done ? "[DONE]" : "[LOCKED]")}\n{data.title}";
-                    label.color = done ? new Color(0.32f, 0.72f, 0.42f) : new Color(0.12f, 0.08f, 0.04f);
+                    string state = done ? "[DONE]" : (current ? "[CURRENT]" : "[LOCKED]");
+                    label.text = $"Ch {cid:00} {state}\n{data.title}";
+                    label.color = done ? new Color(0.32f, 0.72f, 0.42f) : (current ? new Color(0.88f, 0.54f, 0.18f) : new Color(0.12f, 0.08f, 0.04f));
                 }
                 if (btn != null)
                 {
-                    btn.interactable = done;
+                    btn.interactable = unlocked;
                     int chapterId = cid;
                     btn.onClick.AddListener(() => ReplayChapter(chapterId));
                 }
@@ -206,13 +221,15 @@ namespace APBN
             return $"<b>{unlocked}/{total} achievement terbuka</b>\n\n" + sb.ToString().TrimEnd();
         }
 
-        private string BuildVocabText()
+        private string BuildVocabText(string query)
         {
             if (chapterJsonFiles == null || chapterJsonFiles.Length == 0)
                 return "Kosakata belum tersedia.";
             var sb = new StringBuilder();
+            string q = (query ?? string.Empty).Trim().ToLowerInvariant();
             int totalWords = 0;
             int learnedWords = 0;
+            int shownWords = 0;
 
             foreach (var asset in chapterJsonFiles)
             {
@@ -227,17 +244,25 @@ namespace APBN
                 totalWords += data.vocab.Length;
                 if (done) learnedWords += data.vocab.Length;
 
-                sb.Append("<b>Chapter ").Append(data.chapterId).Append(" - ").Append(data.title);
-                sb.Append(done ? " [DONE]</b>\n" : "</b>\n");
+                var chapterBlock = new StringBuilder();
                 foreach (var word in data.vocab)
                 {
-                    if (!string.IsNullOrWhiteSpace(word)) sb.Append("- ").Append(word).Append('\n');
+                    if (string.IsNullOrWhiteSpace(word)) continue;
+                    if (q.Length > 0 && !word.ToLowerInvariant().Contains(q)) continue;
+                    chapterBlock.Append("- ").Append(word).Append('\n');
+                    shownWords++;
                 }
+                if (chapterBlock.Length == 0) continue;
+
+                sb.Append("<b>Chapter ").Append(data.chapterId).Append(" - ").Append(data.title);
+                sb.Append(done ? " [DONE]</b>\n" : "</b>\n");
+                sb.Append(chapterBlock);
                 sb.Append('\n');
             }
 
-            var summary = $"<b>Total: {learnedWords}/{totalWords} kata dipelajari</b>\n\n";
-            return summary + (sb.Length > 0 ? sb.ToString().TrimEnd() : "Kosakata belum tersedia.");
+            var filter = q.Length > 0 ? $"Filter: {query} - {shownWords} hasil\n" : string.Empty;
+            var summary = $"<b>Total: {learnedWords}/{totalWords} kata dipelajari</b>\n{filter}\n";
+            return summary + (sb.Length > 0 ? sb.ToString().TrimEnd() : "Tidak ada kosakata yang cocok.");
         }
 
         // ---- Settings ----
@@ -313,6 +338,7 @@ namespace APBN
             GameProgress.ResetAll();
             AchievementBus.ResetAll();
             Affinity.Reset();
+            ResetMechanicTips();
             resetArmed = false;
             UpdateResetButtonLabel();
             RefreshContinueState();
@@ -323,6 +349,13 @@ namespace APBN
         {
             if (resetButtonLabel != null)
                 resetButtonLabel.text = resetArmed ? "Tap Again to Reset" : "Reset Progress";
+        }
+
+        private void ResetMechanicTips()
+        {
+            string[] types = { "fill", "pick", "pairs", "dialog", "scramble", "legacy" };
+            foreach (var type in types) PlayerPrefs.DeleteKey("apbn_tip_seen_" + type);
+            PlayerPrefs.Save();
         }
 
         private void ShowResetFeedback()

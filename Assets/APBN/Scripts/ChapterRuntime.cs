@@ -202,6 +202,7 @@ namespace APBN
             dialogRoot.SetActive(false);
             puzzleRoot.SetActive(true);
             feedbackText.text = PuzzleInstruction();
+            ShowMechanicTipIfNeeded();
             yield return Fade(0f);
         }
 
@@ -604,8 +605,33 @@ namespace APBN
             yield return Fade(0f);   // reveal the freshly loaded chapter (overlay was left opaque)
         }
 
+        private void ShowMechanicTipIfNeeded()
+        {
+            string type = string.IsNullOrWhiteSpace(chapter.puzzleType) ? "legacy" : chapter.puzzleType;
+            string key = "apbn_tip_seen_" + type;
+            if (PlayerPrefs.GetInt(key, 0) == 1) return;
+            PlayerPrefs.SetInt(key, 1);
+            PlayerPrefs.Save();
+            ShowFeedback(MechanicTip(type), new Color(0.88f, 0.54f, 0.18f));
+        }
+
+        private string MechanicTip(string type) => type switch
+        {
+            "fill" => "Tip: ketik kata Bali yang hilang, lalu tekan Cek Jawaban.",
+            "pick" => "Tip: baca pertanyaan, lalu pilih arti yang paling tepat.",
+            "pairs" => "Tip: pilih kata kiri, lalu pilih arti pasangannya di kanan.",
+            "dialog" => "Tip: pilih respons Agus yang paling sopan dan sesuai konteks.",
+            "scramble" => "Tip: susun huruf sampai membentuk kata Bali yang benar.",
+            _ => "Tip: selesaikan puzzle sesuai instruksi di layar."
+        };
+
         private string PuzzleInstruction() => chapter.puzzleType switch
         {
+            "fill" => "Isi kata yang hilang.",
+            "pick" => "Pilih jawaban yang benar.",
+            "pairs" => "Cocokkan kata Bali dengan maknanya.",
+            "dialog" => "Pilih respons dialog yang paling sopan.",
+            "scramble" => "Susun huruf menjadi kata yang benar.",
             "order" => "Susun urutan yang paling masuk akal menurut cerita.",
             "choice" => "Pilih benda/kata yang tepat sesuai dialog.",
             "match" => "Cocokkan kata Bali dengan maknanya.",
