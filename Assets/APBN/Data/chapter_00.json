@@ -1,16 +1,30 @@
 {
   "chapterId": 0,
-  "title": "Belajar dengan Nenek",
-  "location": "rumah lama Agus",
+  "title": "Pituduh — Belajar dengan Nenek",
+  "location": "natah, rumah Nenek",
   "puzzleType": "fill",
   "puzzleId": "chapter_00_fill",
   "vocab": ["madan/bernama", "tiang/saya"],
   "puzzleItems": [],
+  "prolog": [
+    {"speaker": "", "text": "Selamat datang di cerita Agus.", "emotion": "narrate"},
+    {"speaker": "", "text": "Agus adalah siswa SMA yang pulang ke Bali setelah ayahnya meninggal.", "emotion": "narrate"},
+    {"speaker": "", "text": "Ia tidak bisa berbahasa Bali. Tapi Nenek menunggunya dengan sabar.", "emotion": "narrate"},
+    {"speaker": "", "text": "Di game ini, kamu akan menemani Agus belajar bahasa dan budaya Bali.", "emotion": "narrate"}
+  ],
   "introDialog": [
-    { "speaker": "Nenek", "text": "Sebelum cerita Agus dimulai, Nenek akan mengajarimu dulu.", "emotion": "warm" },
-    { "speaker": "Nenek", "text": "Di game ini, kamu akan belajar bahasa dan budaya Bali.", "emotion": "teach" },
-    { "speaker": "Nenek", "text": "Kita akan coba permainan pertama: isi titik-titik.", "emotion": "warm" },
-    { "speaker": "Nenek", "text": "Ketik jawabanmu di kotak, lalu tekan Periksa.", "emotion": "teach" }
+    {"speaker": "Nenek", "text": "Om swastyastu, nak. Selamat datang. Nenek sudah lama menunggu.", "emotion": "warm"},
+    {"speaker": "Nenek", "text": "Sebelum cerita Agus dimulai, Nenek akan mengajarimu dulu.", "emotion": "teach"},
+    {"speaker": "Nenek", "text": "Di game ini, kamu akan belajar kata-kata Bali. Seperti yang dulu ayah Agus pelajari.", "emotion": "gentle"},
+    {"speaker": "Nenek", "text": "Lihat buku ini? Buku kosakata peninggalan ayah. Setiap chapter membuka satu halaman baru.", "emotion": "teach"},
+    {"speaker": "Nenek", "text": "Sekarang kita coba permainan pertama: isi titik-titik.", "emotion": "warm"},
+    {"speaker": "Nenek", "text": "Ketik jawabanmu di kotak, lalu tekan Periksa. Kalau salah, Nenek bantu.", "emotion": "gentle"},
+    {"speaker": "Nenek", "text": "Pertanyaan pertama: Napi aran ragane? Artinya: siapa namamu?", "emotion": "teach"},
+    {"speaker": "Nenek", "text": "Jawab dengan: Tiang... lalu namamu. Atau 'madan' yang artinya 'bernama'.", "emotion": "teach"}
+  ],
+  "epilog": [
+    {"speaker": "", "text": "Bagus! Kamu sudah siap menemani Agus.", "emotion": "narrate"},
+    {"speaker": "Nenek", "text": "Sekarang, mari kita mulai ceritanya. Agus sedang dalam perjalanan ke sini.", "emotion": "warm"}
   ],
   "puzzleData": {
     "fillText": "Napi aran ragane? ___ Agus.",

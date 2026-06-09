@@ -1,23 +1,37 @@
 {
   "chapterId": 6,
   "title": "Ke pasar desa",
-  "location": "pasar desa",
+  "location": "jalan desa menuju pasar",
   "puzzleType": "pick",
   "puzzleId": "chapter_06_pick",
-  "vocab": ["pisan/satu", "kalih/dua", "tiga/telu", "pasar"],
+  "vocab": ["pasar/pasar", "tumbas/beli", "woh/buah", "baas/beras", "mulih/pulang", "ajeng/depan"],
   "puzzleItems": [],
+  "prolog": [
+    {"speaker": "", "text": "Pagi cerah. Ayam berkokok di kejauhan. Jalan desa mulai ramai.", "emotion": "narrate"},
+    {"speaker": "", "text": "Nenek menyuruh Agus dan Ayu ke pasar. Ini pertama kali Agus keluar rumah Nenek.", "emotion": "narrate"},
+    {"speaker": "", "text": "Agus gugup. Di luar rumah, orang akan bicara bahasa Bali. Dan ia harus menjawab.", "emotion": "narrate"}
+  ],
   "introDialog": [
-    {"speaker": "Nenek", "text": "Ayo ke pasar. Kamu perlu lihat bagaimana orang Bali sehari-hari.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Pasar di sini berbeda ya, Nek.", "emotion": "curious"},
-    {"speaker": "Ayu", "text": "Kata pasar dalam bahasa Bali juga 'pasar'. Tapi tawarnya pakai bahasa Bali lho.", "emotion": "tease"},
-    {"speaker": "Agus", "text": "Satu, dua, tiga. Pisan, kalih, tiga.", "emotion": "learn"},
-    {"speaker": "Agus", "text": "Tengen kanan. Ajeng depan. Kiwa kiri.", "emotion": "learn"},
-    {"speaker": "Pedagang", "text": "Ajengan napi, Gus? Mau beli apa?", "emotion": "friendly"},
-    {"speaker": "Agus", "text": "Pisan... eh, satu kilo jeruk.", "emotion": "nervous"}
+    {"speaker": "Nenek", "text": "Gus, sareng Ayu ka pasar. Tumbas woh kalih baas. Yen sampun puput, mulih enggal, nggih.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Pasar, buah, beras, pulang. Sisanya aku serahkan pada keberanian.", "emotion": "nervous"},
+    {"speaker": "Ayu", "text": "Bagus. Keberanianmu mulai punya kosakata.", "emotion": "proud"},
+    {"speaker": "Agus", "text": "Nanti pedagangnya tanya apa? Gimana aku jawab?", "emotion": "anxious"},
+    {"speaker": "Ayu", "text": "Biasanya: 'Napi sane jagi katumbas?' Artinya apa yang mau dibeli. Kamu jawab: woh kalih baas.", "emotion": "teach"},
+    {"speaker": "Agus", "text": "Buah dan beras. Kalau aku salah ngomong?", "emotion": "nervous"},
+    {"speaker": "Ayu", "text": "Jangan lupa senyum. Senyum juga membantu tata bahasa.", "emotion": "playful"},
+    {"speaker": "Pedagang", "text": "Ajengan napi, Gus? Napi sane jagi katumbas?", "emotion": "friendly"},
+    {"speaker": "Agus", "text": "Woh kalih baas. Pisan kilo jeruk.", "emotion": "brave"},
+    {"speaker": "Pedagang", "text": "Sampun becik, Gus. Sampun mulai bisa basa Bali.", "emotion": "proud"},
+    {"speaker": "Ayu", "text": "Lihat? Kamu bicara ke orang selain Nenek dan tidak hancur.", "emotion": "playful"},
+    {"speaker": "Agus", "text": "Itu definisi kemajuan yang sangat Agus.", "emotion": "happy"}
+  ],
+  "epilog": [
+    {"speaker": "", "text": "Agus berjalan pulang dengan kantong buah dan beras.", "emotion": "narrate"},
+    {"speaker": "", "text": "Untuk pertama kalinya, desa ini terasa sedikit lebih dekat.", "emotion": "narrate"}
   ],
   "puzzleData": {
-    "pickQuestion": "Kata Bali untuk angka 'tiga' adalah...",
-    "pickOptions": ["pisan", "kalih", "telu", "pat"],
-    "pickCorrect": 2
+    "pickQuestion": "Pedagang bertanya: 'Napi sane jagi katumbas?' Apa jawaban yang benar untuk membeli buah dan beras?",
+    "pickOptions": ["Woh kalih baas", "Titiang sampun rauh", "Matur suksma", "Rahajeng semeng"],
+    "pickCorrect": 0
   }
 }

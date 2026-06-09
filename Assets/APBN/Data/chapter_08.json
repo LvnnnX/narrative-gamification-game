@@ -1,22 +1,37 @@
 {
   "chapterId": 8,
-  "title": "Cerita tentang ibu",
-  "location": "natah",
+  "title": "Cerita tentang Ibu",
+  "location": "natah sore, rumah Nenek",
   "puzzleType": "pairs",
   "puzzleId": "chapter_08_pairs",
-  "vocab": ["meme/ibu", "bapa/ayah", "tresna/cinta", "kenangan", "nak/canang"],
+  "vocab": ["meme/ibu", "tresna/cinta", "eling/ingat", "lali/lupa", "pianak/anak", "keluarga"],
   "puzzleItems": [],
+  "prolog": [
+    {"speaker": "", "text": "Sore turun pelan di natah. Angin membawa aroma bunga dari merajan.", "emotion": "narrate"},
+    {"speaker": "", "text": "Nenek duduk di bale bambu. Di pangkuannya ada kotak kayu berisi foto-foto tua.", "emotion": "narrate"},
+    {"speaker": "", "text": "Agus duduk di sampingnya. Ia belum tahu cerita apa yang akan dibuka sore ini.", "emotion": "narrate"}
+  ],
   "introDialog": [
-    {"speaker": "Nenek", "text": "Sore ini Nenek mau cerita soal ibumu.", "emotion": "gentle"},
-    {"speaker": "Agus", "text": "Saya hampir tidak ingat wajahnya, Nek.", "emotion": "sad"},
-    {"speaker": "Nenek", "text": "Ibumu pintar membuat canang. Tangannya halus.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Dia sering ke sini?", "emotion": "curious"},
-    {"speaker": "Nenek", "text": "Setiap sore. Di natah ini. Sambil ngajar ayahmu bahasa Bali.", "emotion": "nostalgic"},
-    {"speaker": "Agus", "text": "Tresna artinya cinta ya, Nek?", "emotion": "soft"},
-    {"speaker": "Nenek", "text": "Iya. Dan ibumu penuh tresna.", "emotion": "warm"}
+    {"speaker": "Nenek", "text": "Yen sore kadi mangkin, meme ragane sering malinggih ring natah niki.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Nenek menyebut Ibu, kan?", "emotion": "hopeful"},
+    {"speaker": "Ayu", "text": "Iya. Ibumu dulu sering duduk di halaman ini. Sore-sore seperti sekarang.", "emotion": "gentle"},
+    {"speaker": "Nenek", "text": "Tulung susun foto puniki. Biar Agus uning carita keluarga.", "emotion": "warm"},
+    {"speaker": "Agus", "text": "Aku takut melihat sesuatu yang seharusnya aku ingat.", "emotion": "sad"},
+    {"speaker": "Ayu", "text": "Kalau tidak ingat, kamu boleh mulai mengenal.", "emotion": "wise"},
+    {"speaker": "Nenek", "text": "Meme ragane tresna pisan ring ragane. Sanajan wantah ajebos dados ibu, tresnane nenten kirang.", "emotion": "emotional"},
+    {"speaker": "Ayu", "text": "Nenek bilang ibumu sangat mencintaimu. Waktunya sebagai ibu singkat, tapi cintanya tidak kecil.", "emotion": "gentle"},
+    {"speaker": "Agus", "text": "Aku tidak tahu harus sedih atau bersyukur.", "emotion": "conflicted"},
+    {"speaker": "Nenek", "text": "Meme ragane yen mesem, natah niki terasa becik pisan. Ragane mirip ipun yen bingung.", "emotion": "warm"},
+    {"speaker": "Ayu", "text": "Nenek bilang kamu mirip ibumu. Terutama saat bingung.", "emotion": "playful"},
+    {"speaker": "Agus", "text": "Untuk pertama kalinya, bingung terasa seperti warisan yang baik.", "emotion": "reflect"}
+  ],
+  "epilog": [
+    {"speaker": "", "text": "Foto ibu, ayah, dan bayi Agus kini tersusun di meja. Utuh untuk pertama kalinya.", "emotion": "narrate"},
+    {"speaker": "", "text": "Agus datang karena kehilangan ayah. Tapi sore ini ia mulai menemukan ibu.", "emotion": "narrate"},
+    {"speaker": "Ayu", "text": "Dan Nenek sudah lama menunggu kamu menemukan keduanya.", "emotion": "gentle"}
   ],
   "puzzleData": {
-    "matchLeft": ["meme", "bapa", "tresna", "natah", "canang"],
-    "matchRight": ["ibu", "ayah", "cinta", "halaman tengah", "persembahan"]
+    "matchLeft": ["meme", "bapa", "tresna", "pianak", "natah", "eling"],
+    "matchRight": ["ibu", "ayah", "cinta", "anak", "halaman tengah", "ingat"]
   }
 }
