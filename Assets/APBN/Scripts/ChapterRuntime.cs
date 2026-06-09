@@ -688,6 +688,8 @@ namespace APBN
 
         private void ShowCompletePanel()
         {
+            if (puzzleRoot != null) puzzleRoot.SetActive(true);
+            if (dialogRoot != null) dialogRoot.SetActive(false);
             if (chapter.chapterId == 0)
             {
                 rewardText.text = "Kamu sudah siap! Saatnya cerita Agus dimulai.";
