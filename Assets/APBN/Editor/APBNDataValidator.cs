@@ -98,14 +98,14 @@ namespace APBN.EditorTools
                 "rumah lama Agus" => "rumah_lama_agus",
                 "depan rumah Nenek" => "depan_rumah_nenek",
                 "kamar lama ayah" => "kamar_lama_ayah",
-                "halaman rumah" => "halaman_rumah",
-                "pura desa" => "pura_desa",
+                "halaman rumah" => "natah_rumah",
+                "pura desa" => "area_banten",
                 "pasar desa" => "pasar_desa",
-                "banjar" => "banjar",
-                "natah" => "natah",
-                "sungai" => "sungai",
-                "dapur" => "dapur",
-                "natah malam" => "natah_malam",
+                "banjar" => "bale_banjar",
+                "natah" => "natah_rumah",
+                "sungai" => "natah_sore_hari",
+                "dapur" => "paon_dapur",
+                "natah malam" => "natah_sore_hari",
                 _ => string.Empty
             };
 
