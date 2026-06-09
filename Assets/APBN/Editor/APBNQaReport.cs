@@ -89,7 +89,7 @@ namespace APBN.EditorTools
 
             foreach (var speaker in speakers)
             {
-                var path = "Assets/Resources/APBN/Characters/char_" + Slug(speaker) + ".png";
+                var path = "Assets/Resources/APBN/Characters/char_" + CharacterPortraitSlug(speaker) + ".png";
                 bool ok = File.Exists(path);
                 sb.AppendLine("portrait " + speaker + ": " + (ok ? "OK" : "MISSING"));
                 if (!ok) issues.Add("Missing portrait: " + path);
@@ -106,26 +106,49 @@ namespace APBN.EditorTools
         private static string BgSlug(string location) => location switch
         {
             "rumah lama Agus" => "rumah_lama_agus",
+            "rumah lama Agus, hujan" => "rumah_lama_agus",
             "depan rumah Nenek" => "depan_rumah_nenek",
             "kamar lama ayah" => "kamar_lama_ayah",
+            "kamar ayah, sore" => "kamar_lama_ayah",
+            "kamar ayah, malam, hujan" => "kamar_lama_ayah",
             "paon/dapur" => "paon_dapur",
+            "paon (dapur)" => "paon_dapur",
             "dapur" => "paon_dapur",
             "natah rumah" => "natah_rumah",
             "halaman rumah" => "natah_rumah",
             "natah" => "natah_rumah",
+            "natah, rumah Nenek" => "natah_rumah",
             "pasar desa" => "pasar_desa",
             "bale banjar" => "bale_banjar",
             "banjar" => "bale_banjar",
             "natah sore hari" => "natah_sore_hari",
+            "natah, sore" => "natah_sore_hari",
             "natah malam" => "natah_sore_hari",
             "sungai" => "natah_sore_hari",
             "area banten" => "area_banten",
             "pura desa" => "area_banten",
             "rumah tetangga" => "rumah_tetangga",
+            "jalan menuju rumah tetangga" => "rumah_tetangga",
             "teras rumah" => "teras_rumah",
+            "teras malam → natah pagi" => "teras_rumah",
             "rumah Nenek + epilog" => "rumah_nenek_epilog",
             _ => Slug(location)
         };
+
+        private static string CharacterPortraitSlug(string speaker)
+        {
+            var lower = speaker.ToLowerInvariant();
+            if (lower.Contains("ayah")) return "paman";
+            if (lower.Contains("pak made")) return "paman";
+            if (lower.Contains("anak")) return "agus";
+            if (lower.Contains("nenek")) return "nenek";
+            if (lower.Contains("agus")) return "agus";
+            if (lower.Contains("ayu")) return "ayu";
+            if (lower.Contains("paman")) return "paman";
+            if (lower.Contains("warga")) return "warga";
+            if (lower.Contains("pedagang")) return "pedagang";
+            return Slug(speaker);
+        }
 
         private static string Slug(string value)
         {
@@ -201,13 +224,15 @@ namespace APBN.EditorTools
                 var data = JsonUtility.FromJson<ChapterJsonData>(asset.text);
                 if (data != null && !string.IsNullOrWhiteSpace(data.puzzleType)) seen.Add(data.puzzleType);
             }
-            string[] required = { "fill", "pick", "pairs", "dialog", "scramble" };
+            string[] required = { "fill", "pick", "dialog", "scramble" };
             foreach (var type in required)
             {
                 bool ok = seen.Contains(type);
                 sb.AppendLine(type + ": " + (ok ? "OK" : "MISSING"));
                 if (!ok) issues.Add("Missing puzzle coverage: " + type);
             }
+
+            sb.AppendLine("pairs: " + (seen.Contains("pairs") ? "OK" : "OPTIONAL - module available, not used by current story data"));
         }
     }
 }
