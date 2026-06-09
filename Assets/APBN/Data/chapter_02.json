@@ -4,36 +4,132 @@
   "location": "depan rumah Nenek, desa",
   "puzzleType": "fill",
   "puzzleId": "chapter_02_fill",
-  "vocab": ["natah/halaman tengah", "paon/dapur", "lawang/pintu", "kiwa/kiri", "tengen/kanan", "merajan/pura keluarga"],
+  "vocab": [
+    "natah/halaman tengah",
+    "paon/dapur",
+    "lawang/pintu",
+    "kiwa/kiri",
+    "tengen/kanan",
+    "merajan/pura keluarga"
+  ],
   "puzzleItems": [],
   "ayahNote": "Hari pertama di rumah Dadong: kiwa kiri, tengen kanan. Aku menabrak lawang dapur. Dadong tertawa.",
   "prolog": [
-    {"speaker": "", "text": "Bus berhenti di ujung jalan desa. Suara ayam berkokok di kejauhan.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus turun dengan koper dan buku ayah. Udara desa terasa berbeda — lebih hangat, lebih pelan.", "emotion": "narrate"},
-    {"speaker": "", "text": "Di depan rumah bercat putih, seorang nenek berdiri. Matanya berkaca-kaca.", "emotion": "narrate"},
-    {"speaker": "", "text": "Agus belum pernah bertemu Nenek secara langsung. Ia hanya tahu dari cerita ayah.", "emotion": "narrate"},
-    {"speaker": "", "text": "Pelukan Nenek terasa hangat. Tapi sapaan pertama dalam bahasa Bali membuat Agus canggung.", "emotion": "narrate"}
+    {
+      "speaker": "",
+      "text": "Bus berhenti di ujung jalan desa. Suara ayam berkokok di kejauhan.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Agus turun dengan koper dan buku ayah. Udara desa terasa berbeda — lebih hangat, lebih pelan.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Di depan rumah bercat putih, seorang nenek berdiri. Matanya berkaca-kaca.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Agus belum pernah bertemu Nenek secara langsung. Ia hanya tahu dari cerita ayah.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Pelukan Nenek terasa hangat. Tapi sapaan pertama dalam bahasa Bali membuat Agus canggung.",
+      "emotion": "narrate"
+    }
   ],
   "introDialog": [
-    {"speaker": "Nenek", "text": "Om swastyastu, Gus. Sampun rauh, Nak. Niki umah ragane.", "emotion": "warm"},
-    {"speaker": "Agus", "text": "Om... swastyastu. Agus cuma paham salamnya, Nek.", "emotion": "nervous"},
-    {"speaker": "Nenek", "text": "Dadosang koper ring kamar ajik, sisi kiwa. Yen bingung, mataken.", "emotion": "gentle"},
-    {"speaker": "Agus", "text": "Aku dengar 'kamar ayah'. Kiwa itu... kanan?", "emotion": "confused"},
-    {"speaker": "Ayu", "text": "Kiwa itu kiri. Selamat, kamu hampir memulai hidup baru di kamar yang salah.", "emotion": "playful"},
-    {"speaker": "Agus", "text": "Kamu siapa?", "emotion": "curious"},
-    {"speaker": "Ayu", "text": "Ayu. Tetangga Nenek. Aku sering bantu-bantu di sini. Nenek bilang cucunya datang dari kota.", "emotion": "friendly"},
-    {"speaker": "Nenek", "text": "Ayu, tulung ajahin Agus. Ipun durung bisa basa Bali.", "emotion": "warm"},
-    {"speaker": "Ayu", "text": "Siap, Nek. Agus, jangan hafal kata sendirian. Lihat tangan Nenek. Beliau menunjuk kiri.", "emotion": "teach"},
-    {"speaker": "Agus", "text": "Jadi bahasa itu juga ada di gerakan?", "emotion": "curious"},
-    {"speaker": "Ayu", "text": "Di Bali, kadang cara menunjuk lebih sopan daripada kalimat panjang.", "emotion": "wise"}
+    {
+      "speaker": "Nenek",
+      "text": "Om swastyastu, Gus. Sampun rauh, Nak. Niki umah ragane.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Om... swastyastu. Agus cuma paham salamnya, Nek.",
+      "emotion": "nervous"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Dadosang koper ring kamar ajik, sisi kiwa. Yen bingung, mataken.",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku dengar 'kamar ayah'. Kiwa itu... kanan?",
+      "emotion": "confused"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kiwa itu kiri. Selamat, kamu hampir memulai hidup baru di kamar yang salah.",
+      "emotion": "playful"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Kamu siapa?",
+      "emotion": "curious"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Ayu. Tetangga Nenek. Aku sering bantu-bantu di sini. Nenek bilang cucunya datang dari kota.",
+      "emotion": "friendly"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Ayu, tulung ajahin Agus. Ipun durung bisa basa Bali.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Siap, Nek. Agus, jangan hafal kata sendirian. Lihat tangan Nenek. Beliau menunjuk kiri.",
+      "emotion": "teach"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Jadi bahasa itu juga ada di gerakan?",
+      "emotion": "curious"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Di Bali, kadang cara menunjuk lebih sopan daripada kalimat panjang.",
+      "emotion": "wise"
+    }
   ],
   "epilog": [
-    {"speaker": "", "text": "Agus membawa koper ke kamar kiri. Kunci kamar ayah masih tergantung di gagang pintu.", "emotion": "narrate"},
-    {"speaker": "Agus", "text": "Hari pertama, aku belajar kiri. Kecil, tapi rasanya seperti menemukan pintu.", "emotion": "reflect"}
+    {
+      "speaker": "",
+      "text": "Agus membawa koper ke kamar kiri. Kunci kamar ayah masih tergantung di gagang pintu.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Hari pertama, aku belajar kiri. Kecil, tapi rasanya seperti menemukan pintu.",
+      "emotion": "reflect"
+    }
   ],
   "puzzleData": {
     "fillText": "Nenek bilang: 'Dadosang koper ring kamar ajik, sisi ___.' Artinya: taruh koper di kamar ayah, sebelah kiri.",
     "fillAnswer": "kiwa",
     "fillHint": "Kiri dalam bahasa Bali"
+  },
+  "dialogBranch": {
+    "branchQuestion": "Nenek bilang 'sisi kiwa'. Agus bingung — apa yang harus dia lakukan?",
+    "choices": [
+      {
+        "label": "Tebak sendiri (kanan)",
+        "textIdn": "Agus hampir berbelok ke kanan. Ayu menahan lengannya pelan. \"Kiwa itu kiri, Gus. Selamat, kamu hampir memulai hidup baru di kamar yang salah.\""
+      },
+      {
+        "label": "Tanya Ayu",
+        "textIdn": "Agus menoleh ke Ayu. \"Kiwa itu...?\" Ayu tersenyum. \"Kiri. Jangan hafal kata sendirian. Lihat tangan Nenek — beliau menunjuk.\""
+      },
+      {
+        "label": "Lihat gerakan Nenek",
+        "textIdn": "Agus memperhatikan tangan Nenek yang menunjuk ke kiri. Ia tersenyum kecil. \"Jadi bahasa itu juga ada di gerakan.\" Ayu mengangguk. \"Di Bali, kadang cara menunjuk lebih sopan daripada kalimat panjang.\""
+      }
+    ]
   }
 }

@@ -13,10 +13,30 @@ namespace APBN
         public string[] vocab;
         public string[] puzzleItems;
         public string ayahNote;
+        public DialogBranch dialogBranch;
         public DialogLine[] introDialog;
         public DialogLine[] prolog;
         public DialogLine[] epilog;
         public PuzzleData puzzleData;
+    }
+
+    /// <summary>
+    /// A branching dialog point where the player chooses one of three responses.
+    /// Each path gets different correction text but all return to the main thread.
+    /// Modeled after vault line 690: "bertanya ke Nenek, bantuan Ayu, coba sendiri."
+    /// </summary>
+    [Serializable]
+    public class DialogBranch
+    {
+        public string branchQuestion;       // what the NPC/System asks
+        public Choice[] choices;            // exactly 3 choices
+    }
+
+    [Serializable]
+    public class Choice
+    {
+        public string label;     // button text (e.g. "Tanya Nenek")
+        public string textIdn;   // correction/follow-up dialog shown after picking
     }
 
     /// <summary>

@@ -29,6 +29,11 @@ namespace APBN
         [SerializeField] private GameObject titleCard;
         [SerializeField] private TutorialOverlay tutorialOverlay;
         [SerializeField] private GameObject pauseOverlay;
+        [SerializeField] private GameObject branchChoiceRoot;
+        [SerializeField] private TMP_Text branchQuestionText;
+        [SerializeField] private TMP_Text branchBtn1Text;
+        [SerializeField] private TMP_Text branchBtn2Text;
+        [SerializeField] private TMP_Text branchBtn3Text;
         [SerializeField] private float transitionDuration = 0.22f;
 
         private Coroutine typeRoutine;
@@ -37,7 +42,7 @@ namespace APBN
         private int dialogIndex;
         private int filledCount;
         private int chapterIndex;
-        private enum Phase { Prolog, AyahNote, Title, Dialog, Puzzle, Epilog, Complete }
+        private enum Phase { Prolog, AyahNote, Title, Branch, Dialog, Puzzle, Epilog, Complete }
         private Phase phase;
 
         private void Start()
@@ -216,11 +221,56 @@ namespace APBN
                 titleCard.SetActive(false);
             }
             dialogRoot.SetActive(true);
-            phase = Phase.Dialog;
-            dialogIndex = 0;
-            ShowDialog();
+            if (chapter.dialogBranch != null && chapter.dialogBranch.choices != null && chapter.dialogBranch.choices.Length >= 3)
+            {
+                PresentBranch();
+            }
+            else
+            {
+                phase = Phase.Dialog;
+                dialogIndex = 0;
+                ShowDialog();
+            }
             if (chapter.chapterId == 1) tutorialOverlay?.ShowIfNeeded();
         }
+
+        private void PresentBranch()
+        {
+            phase = Phase.Branch;
+            bodyText.text = "";
+            speakerText.text = "";
+            branchQuestionText.text = chapter.dialogBranch.branchQuestion;
+            branchBtn1Text.text = chapter.dialogBranch.choices[0].label;
+            branchBtn2Text.text = chapter.dialogBranch.choices[1].label;
+            branchBtn3Text.text = chapter.dialogBranch.choices[2].label;
+            branchChoiceRoot.SetActive(true);
+            foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
+                view.SetActiveSpeaker(false);
+        }
+
+        public void OnBranchChoice(int idx)
+        {
+            SfxBus.Instance?.Click();
+            branchChoiceRoot.SetActive(false);
+            if (idx < 0 || idx >= 3 || chapter.dialogBranch == null || chapter.dialogBranch.choices == null)
+            {
+                phase = Phase.Dialog;
+                dialogIndex = 0;
+                ShowDialog();
+                return;
+            }
+            string correction = chapter.dialogBranch.choices[idx].textIdn;
+            currentFullText = correction;
+            if (typeRoutine != null) StopCoroutine(typeRoutine);
+            typeRoutine = StartCoroutine(TypeText(currentFullText));
+            // After branch, continue to normal dialog
+            phase = Phase.Dialog;
+            dialogIndex = 0;
+        }
+
+        public void BranchChoice0() => OnBranchChoice(0);
+        public void BranchChoice1() => OnBranchChoice(1);
+        public void BranchChoice2() => OnBranchChoice(2);
 
         private IEnumerator SwitchToPuzzle()
         {

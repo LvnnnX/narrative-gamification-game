@@ -150,6 +150,18 @@ namespace APBN.EditorTools
             pauseRoot.transform.SetAsLastSibling();
             pauseRoot.SetActive(false);
 
+            // ---- Branch Choice UI ----
+            var branchRoot = Panel("BranchChoiceRoot", canvasGo.transform, new Color(0.10f, 0.06f, 0.03f, 0.96f), new Vector2(0, -690), new Vector2(1000, 420));
+            AddBaliFrame(canvasGo.transform, new Vector2(0, -690), new Vector2(1020, 440));
+            var branchQ = Label(branchRoot.transform, "Question", 30, new Vector2(0, 90), new Vector2(900, 100));
+            branchQ.alignment = TextAlignmentOptions.Top;
+            branchQ.color = new Color(0.96f, 0.92f, 0.82f);
+            var branchBtn1 = Button("BranchBtn1", branchRoot.transform, "Choice 1", new Vector2(0, -35), new Vector2(800, 75));
+            var branchBtn2 = Button("BranchBtn2", branchRoot.transform, "Choice 2", new Vector2(0, -130), new Vector2(800, 75));
+            var branchBtn3 = Button("BranchBtn3", branchRoot.transform, "Choice 3", new Vector2(0, -225), new Vector2(800, 75));
+            branchRoot.transform.SetAsLastSibling();
+            branchRoot.SetActive(false);
+
             var runtimeGo = new GameObject("ChapterRuntime");
             var runtime = runtimeGo.AddComponent<ChapterRuntime>();
             var so = new SerializedObject(runtime);
@@ -173,6 +185,11 @@ namespace APBN.EditorTools
             so.FindProperty("titleCard").objectReferenceValue = titleCard;
             so.FindProperty("tutorialOverlay").objectReferenceValue = tutorial;
             so.FindProperty("pauseOverlay").objectReferenceValue = pauseRoot;
+            so.FindProperty("branchChoiceRoot").objectReferenceValue = branchRoot;
+            so.FindProperty("branchQuestionText").objectReferenceValue = branchQ;
+            so.FindProperty("branchBtn1Text").objectReferenceValue = branchBtn1.GetComponentInChildren<TMP_Text>();
+            so.FindProperty("branchBtn2Text").objectReferenceValue = branchBtn2.GetComponentInChildren<TMP_Text>();
+            so.FindProperty("branchBtn3Text").objectReferenceValue = branchBtn3.GetComponentInChildren<TMP_Text>();
             var arr = so.FindProperty("chapterJsonFiles");
             arr.arraySize = 13;
             for (int i = 0; i < 13; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i:00}.json");
@@ -186,6 +203,10 @@ namespace APBN.EditorTools
             UnityEventTools.AddPersistentListener(resumeBtn.GetComponent<Button>().onClick, runtime.ClosePause);
             UnityEventTools.AddPersistentListener(pauseRestart.GetComponent<Button>().onClick, runtime.RestartChapter);
             UnityEventTools.AddPersistentListener(pauseMenu.GetComponent<Button>().onClick, runtime.BackToMenu);
+
+            UnityEventTools.AddPersistentListener(branchBtn1.GetComponent<Button>().onClick, runtime.BranchChoice0);
+            UnityEventTools.AddPersistentListener(branchBtn2.GetComponent<Button>().onClick, runtime.BranchChoice1);
+            UnityEventTools.AddPersistentListener(branchBtn3.GetComponent<Button>().onClick, runtime.BranchChoice2);
 
             System.IO.Directory.CreateDirectory("Assets/APBN/Scenes");
             EditorSceneManager.SaveScene(scene, "Assets/APBN/Scenes/ChapterRuntime.unity");
