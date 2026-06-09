@@ -15,6 +15,12 @@ namespace APBN
             PlayerPrefs.Save();
         }
 
+        public static void Reset()
+        {
+            PlayerPrefs.DeleteKey(AyuKey);
+            PlayerPrefs.Save();
+        }
+
         public static string AyuPhase()
         {
             int v = Ayu;

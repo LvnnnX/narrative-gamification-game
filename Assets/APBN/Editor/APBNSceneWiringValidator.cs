@@ -28,8 +28,16 @@ namespace APBN.EditorTools
 
         private static void CheckMainMenu(MainMenuController menu, List<string> issues)
         {
-            CheckRefs(menu, issues, "newGameButton", "continueButton", "continueLabel", "progressSummaryLabel", "bukuKosakataButton", "bukuKosakataPanel", "vocabText", "settingsButton", "settingsPanel", "progressText", "sfxToggle", "sfxToggleLabel", "volumeSlider", "resetButtonLabel", "exitButton");
+            CheckRefs(menu, issues,
+                "continueButton", "continueLabel", "progressSummaryLabel",
+                "chapterGridPanel", "chapterGridContainer", "chapterButtonPrefab",
+                "achievementPanel", "achievementText",
+                "bukuKosakataPanel", "vocabText", "chapterJsonFiles",
+                "settingsPanel", "progressText", "sfxToggle", "sfxToggleLabel", "volumeSlider", "resetButtonLabel",
+                "bukuAyahTracker");
             Require<GameObject>("BukuKosakataPanel", issues);
+            Require<GameObject>("ChapterGridPanel", issues);
+            Require<GameObject>("AchievementPanel", issues);
             Require<GameObject>("SettingsPanel", issues);
         }
 

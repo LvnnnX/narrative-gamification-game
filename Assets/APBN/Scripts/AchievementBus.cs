@@ -22,9 +22,23 @@ namespace APBN
             if (popupRoot != null) popupRoot.SetActive(false);
         }
 
+        public static readonly string[,] Known =
+        {
+            { "first_step", "Langkah Pertama", "Selesaikan Chapter 1." },
+            { "pair_keeper", "Penjaga Pasangan", "Selesaikan puzzle pasangan kata." },
+            { "rahayu_story", "Rahayu", "Selesaikan seluruh cerita Agus." }
+        };
+
         public static bool IsUnlocked(string id)
         {
             return PlayerPrefs.GetInt(Prefix + id, 0) == 1;
+        }
+
+        public static void ResetAll()
+        {
+            for (int i = 0; i < Known.GetLength(0); i++)
+                PlayerPrefs.DeleteKey(Prefix + Known[i, 0]);
+            PlayerPrefs.Save();
         }
 
         public void Unlock(string id, string title, string body)

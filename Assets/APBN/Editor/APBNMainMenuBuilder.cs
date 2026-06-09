@@ -64,6 +64,10 @@ namespace APBN.EditorTools
             UnityEventTools.AddPersistentListener(chapters.GetComponent<Button>().onClick, controller.OpenChapterGrid);
             y -= gap;
 
+            var achievements = Button("AchievementsButton", canvasGo.transform, "Achievements", new Vector2(0, y), btnSize);
+            UnityEventTools.AddPersistentListener(achievements.GetComponent<Button>().onClick, controller.OpenAchievements);
+            y -= gap;
+
             var settings = Button("SettingsButton", canvasGo.transform, "Settings", new Vector2(0, y), btnSize);
             UnityEventTools.AddPersistentListener(settings.GetComponent<Button>().onClick, controller.OpenSettings);
             y -= gap;
@@ -116,6 +120,12 @@ namespace APBN.EditorTools
             so.FindProperty("chapterGridPanel").objectReferenceValue = chapterGridPanel;
             so.FindProperty("chapterGridContainer").objectReferenceValue = gridContent;
             so.FindProperty("chapterButtonPrefab").objectReferenceValue = chapterBtnPrefab;
+
+            // ---- Achievement Gallery overlay ----
+            var achievementPanel = BuildScrollPanel(canvasGo.transform, "AchievementPanel", "Achievements",
+                out var achievementText, controller, "CloseAchievements");
+            so.FindProperty("achievementPanel").objectReferenceValue = achievementPanel;
+            so.FindProperty("achievementText").objectReferenceValue = achievementText;
 
             // ---- Settings overlay ----
             var settingsPanel = Panel("SettingsPanel", canvasGo.transform, PanelBg, Vector2.zero, new Vector2(1080, 1920));
@@ -234,6 +244,8 @@ namespace APBN.EditorTools
             // closeMethod is wired by caller via reflection-free explicit switch
             if (closeMethod == "CloseBukuKosakata")
                 UnityEventTools.AddPersistentListener(close.GetComponent<Button>().onClick, controller.CloseBukuKosakata);
+            else if (closeMethod == "CloseAchievements")
+                UnityEventTools.AddPersistentListener(close.GetComponent<Button>().onClick, controller.CloseAchievements);
             return panel;
         }
 
@@ -256,7 +268,18 @@ namespace APBN.EditorTools
                     AssetDatabase.LoadAssetAtPath<TextAsset>(paths[i]);
         }
 
-        static void BuildMenuSfxBus(){var go=new GameObject("SfxBus",typeof(AudioSource),typeof(SfxBus));var sfx=go.GetComponent<SfxBus>();var so=new SerializedObject(sfx);so.FindProperty("source").objectReferenceValue=go.GetComponent<AudioSource>();so.FindProperty("click").objectReferenceValue=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/click.wav");so.ApplyModifiedProperties();}
+        static void BuildMenuSfxBus()
+        {
+            var go = new GameObject("SfxBus", typeof(AudioSource), typeof(SfxBus));
+            var sfx = go.GetComponent<SfxBus>();
+            var so = new SerializedObject(sfx);
+            so.FindProperty("source").objectReferenceValue = go.GetComponent<AudioSource>();
+            so.FindProperty("click").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/click.wav");
+            so.FindProperty("correct").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/correct.wav");
+            so.FindProperty("wrong").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/wrong.wav");
+            so.FindProperty("complete").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/complete.wav");
+            so.ApplyModifiedProperties();
+        }
         static GameObject NewCanvas(){var go=new GameObject("Canvas",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));go.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;var s=go.GetComponent<CanvasScaler>();s.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;s.referenceResolution=new Vector2(1080,1920);s.matchWidthOrHeight=.5f;return go;}
         static GameObject RawTexture(string n,Transform p,string assetPath,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(RawImage));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;var raw=go.GetComponent<RawImage>();raw.texture=AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);raw.color=raw.texture!=null?Color.white:BgTop;return go;}
         static GameObject Panel(string n,Transform p,Color c,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;go.GetComponent<Image>().color=c;return go;}
