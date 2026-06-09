@@ -673,7 +673,7 @@ namespace APBN
             return go;
         }
 
-        private GameObject CreatePuzzleCard(string name, Transform parent, Color color, Vector2 pos, Vector2 size, string label, bool slot)
+        public GameObject CreatePuzzleCard(string name, Transform parent, Color color, Vector2 pos, Vector2 size, string label, bool slot)
         {
             var shadow = new GameObject(name + "_Shadow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             shadow.transform.SetParent(parent, false);

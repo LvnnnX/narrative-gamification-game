@@ -36,14 +36,12 @@ namespace APBN
                 input.textComponent.fontSize = 32;
                 input.textComponent.alignment = TextAlignmentOptions.Center;
             }
-            input.placeholder = inputGo.AddComponent<TextMeshProUGUI>();
-            if (input.placeholder != null)
-            {
-                input.placeholder.fontSize = 28;
-                input.placeholder.color = new Color(0.5f, 0.5f, 0.5f);
-                input.placeholder.alignment = TextAlignmentOptions.Center;
-                input.placeholder.text = "ketik jawaban...";
-            }
+            var placeholder = inputGo.AddComponent<TextMeshProUGUI>();
+            placeholder.fontSize = 28;
+            placeholder.color = new Color(0.5f, 0.5f, 0.5f);
+            placeholder.alignment = TextAlignmentOptions.Center;
+            placeholder.text = "ketik jawaban...";
+            input.placeholder = placeholder;
 
             // Hint
             if (!string.IsNullOrEmpty(data.fillHint))

@@ -13,7 +13,7 @@ namespace APBN
 
         private void Start()
         {
-            if (slots == null || slots.Length == 0) slots = FindObjectsByType<DropSlot>(FindObjectsSortMode.None);
+            if (slots == null || slots.Length == 0) slots = FindObjectsByType<DropSlot>(FindObjectsInactive.Exclude);
             if (completePanel != null) completePanel.SetActive(false);
         }
 
