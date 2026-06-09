@@ -386,10 +386,24 @@ namespace APBN
         {
             var root = new GameObject("Character_" + name, typeof(RectTransform));
             root.transform.SetParent(characterRoot, false);
-            var rt = (RectTransform)root.transform; rt.sizeDelta = new Vector2(170, 330); rt.anchoredPosition = pos;
-            CreateBox("Body", root.transform, color, new Vector2(0, -50), new Vector2(135, 210), "");
-            CreateBox("Head", root.transform, new Color(0.96f, 0.78f, 0.62f), new Vector2(0, 100), new Vector2(100, 100), "");
-            AddLabel(root.transform, name, 24, new Vector2(0, -195), new Vector2(180, 50));
+            var rt = (RectTransform)root.transform; rt.sizeDelta = new Vector2(210, 390); rt.anchoredPosition = pos;
+
+            var tex = Resources.Load<Texture2D>($"APBN/Characters/char_{name.ToLowerInvariant()}");
+            if (tex != null)
+            {
+                var art = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                art.transform.SetParent(root.transform, false);
+                var artRt = (RectTransform)art.transform; artRt.sizeDelta = new Vector2(210, 360); artRt.anchoredPosition = new Vector2(0, 0);
+                var img = art.GetComponent<Image>();
+                img.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+                img.preserveAspect = true;
+            }
+            else
+            {
+                CreateBox("Body", root.transform, color, new Vector2(0, -50), new Vector2(135, 210), "");
+                CreateBox("Head", root.transform, new Color(0.96f, 0.78f, 0.62f), new Vector2(0, 100), new Vector2(100, 100), "");
+            }
+            AddLabel(root.transform, name, 24, new Vector2(0, -215), new Vector2(190, 50));
             var view = root.AddComponent<CharacterView>(); view.characterName = name;
         }
 
