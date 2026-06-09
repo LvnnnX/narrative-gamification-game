@@ -65,10 +65,17 @@ namespace APBN.EditorTools
             fade.GetComponent<CanvasGroup>().blocksRaycasts = false;
             fade.transform.SetAsLastSibling();
 
-            var dialog = Panel("DialogRoot", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.92f), new Vector2(0, -690), new Vector2(1000, 420));
-            var speaker = Label(dialog.transform, "Speaker", 36, new Vector2(-350, 140), new Vector2(260, 70));
-            var body = Label(dialog.transform, "Text", 34, new Vector2(0, 20), new Vector2(880, 180));
-            var next = Button("NextButton", dialog.transform, "Next", new Vector2(350, -140), new Vector2(220, 80));
+            var dialogShadow = Panel("DialogShadow", canvasGo.transform, new Color(0.03f, 0.02f, 0.01f, 0.45f), new Vector2(0, -705), new Vector2(1020, 430));
+            dialogShadow.GetComponent<Image>().raycastTarget = false;
+            var dialog = Panel("DialogRoot", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.94f), new Vector2(0, -690), new Vector2(1000, 420));
+            var speakerBadge = Panel("SpeakerBadge", dialog.transform, new Color(1f, 0.78f, 0.28f, 0.96f), new Vector2(-345, 145), new Vector2(300, 72));
+            var speaker = Label(speakerBadge.transform, "Speaker", 34, Vector2.zero, new Vector2(280, 64));
+            speaker.color = new Color(0.16f, 0.09f, 0.03f);
+            var textCard = Panel("StoryTextCard", dialog.transform, new Color(0.96f, 0.92f, 0.82f, 0.96f), new Vector2(0, 10), new Vector2(900, 205));
+            var body = Label(textCard.transform, "Text", 32, Vector2.zero, new Vector2(840, 170));
+            body.color = new Color(0.12f, 0.08f, 0.04f);
+            body.alignment = TextAlignmentOptions.MidlineLeft;
+            var next = Button("NextButton", dialog.transform, "Next", new Vector2(350, -145), new Vector2(230, 86));
             fade.transform.SetAsLastSibling();
 
             var tutorialRoot = Panel("TutorialOverlay", canvasGo.transform, new Color(0.04f, 0.03f, 0.02f, 0.82f), Vector2.zero, new Vector2(1080, 1920));
