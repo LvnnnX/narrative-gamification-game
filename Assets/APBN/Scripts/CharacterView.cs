@@ -4,52 +4,178 @@ using UnityEngine.UI;
 
 namespace APBN
 {
+    /// <summary>
+    /// Visual-novel speaker portrait. Three visual states:
+    ///   Active    — slid forward, full alpha, subtle "talking bob"
+    ///   Resting   — visible on-screen at rest position, dimmed, no motion
+    ///   Offscreen — fully off-screen and transparent (used when sharing a side
+    ///               with the current active speaker)
+    /// All animations use unscaled time so they work even when Time.timeScale=0
+    /// (pause overlay, fade transitions).
+    /// </summary>
     public class CharacterView : MonoBehaviour
     {
-        public string characterName;
-        [SerializeField] private Image[] images;
-        [SerializeField] private float transitionDuration = 0.18f;
+        public enum Side { Left, Right }
+        public enum State { Offscreen, Resting, Active }
 
-        private Coroutine transition;
+        public string characterName;
+        public Side side = Side.Left;
+
+        [SerializeField] private Image[] images;
+        [SerializeField] private float slideDuration = 0.32f;
+        [SerializeField] private float fadeDuration = 0.18f;
+        [SerializeField] private float bobAmplitude = 6f;
+        [SerializeField] private float bobPeriod = 0.85f;
+
+        public Vector2 restingPos;
+        public Vector2 activePos;
+        public Vector2 offscreenPos;
+
+        private RectTransform rt;
+        private Coroutine motion;
+        private Coroutine bob;
+        private State currentState = State.Offscreen;
+
+        private const float OffscreenAlpha = 0f;
+        private const float RestingAlpha = 0.5f;
+        private const float ActiveAlpha = 1f;
+        private const float ActiveScale = 1.05f;
 
         private void Awake()
         {
+            rt = (RectTransform)transform;
             if (images == null || images.Length == 0) images = GetComponentsInChildren<Image>(true);
+            // Only force offscreen-on-init if ConfigureStage has been called.
+            // (Legacy debug scenes spawn CharacterView without configured anchors and
+            // expect their parent's pre-set position/alpha to remain.)
+            if (offscreenPos != Vector2.zero || activePos != Vector2.zero || restingPos != Vector2.zero)
+            {
+                rt.anchoredPosition = offscreenPos;
+                ApplyAlpha(OffscreenAlpha);
+            }
+            transform.localScale = Vector3.one;
         }
 
+        public void ConfigureStage(Side side, Vector2 resting, Vector2 active, Vector2 offscreen)
+        {
+            this.side = side;
+            this.restingPos = resting;
+            this.activePos = active;
+            this.offscreenPos = offscreen;
+            if (rt == null) rt = (RectTransform)transform;
+            rt.anchoredPosition = offscreen;
+            ApplyAlpha(OffscreenAlpha);
+            currentState = State.Offscreen;
+        }
+
+        /// <summary>Legacy binary helper: true → Active, false → Resting.</summary>
         public void SetActiveSpeaker(bool active)
         {
-            var targetAlpha = active ? 1f : 0.45f;
-            var targetScale = active ? 1.08f : 1f;
+            SetVisualState(active ? State.Active : State.Resting);
+        }
+
+        public void SetVisualState(State target)
+        {
+            if (target == currentState && Application.isPlaying) return;
+            currentState = target;
             if (!gameObject.activeInHierarchy)
             {
-                // can't run a coroutine on an inactive object; apply instantly
-                ApplyState(targetAlpha, targetScale);
+                ApplyStateInstant(target);
                 return;
             }
-            if (transition != null) StopCoroutine(transition);
-            transition = StartCoroutine(Transition(targetAlpha, targetScale));
+            if (motion != null) StopCoroutine(motion);
+            motion = StartCoroutine(MotionRoutine(target));
+            if (target == State.Active)
+            {
+                if (bob == null) bob = StartCoroutine(BobRoutine());
+            }
+            else
+            {
+                if (bob != null) { StopCoroutine(bob); bob = null; }
+            }
         }
 
-        private IEnumerator Transition(float targetAlpha, float targetScale)
+        private void ApplyStateInstant(State target)
         {
-            var startScale = transform.localScale.x;
-            var startAlpha = (images != null && images.Length > 0) ? images[0].color.a : targetAlpha;
-            float t = 0f;
-            while (t < transitionDuration)
+            if (rt == null) rt = (RectTransform)transform;
+            switch (target)
             {
-                t += Time.deltaTime;
-                var k = t / transitionDuration;
-                ApplyState(Mathf.Lerp(startAlpha, targetAlpha, k), Mathf.Lerp(startScale, targetScale, k));
+                case State.Active:
+                    rt.anchoredPosition = activePos;
+                    ApplyAlpha(ActiveAlpha);
+                    transform.localScale = Vector3.one * ActiveScale;
+                    break;
+                case State.Resting:
+                    rt.anchoredPosition = restingPos;
+                    ApplyAlpha(RestingAlpha);
+                    transform.localScale = Vector3.one;
+                    break;
+                default:
+                    rt.anchoredPosition = offscreenPos;
+                    ApplyAlpha(OffscreenAlpha);
+                    transform.localScale = Vector3.one;
+                    break;
+            }
+        }
+
+        private IEnumerator MotionRoutine(State target)
+        {
+            if (rt == null) rt = (RectTransform)transform;
+            Vector2 startPos = rt.anchoredPosition;
+            float startAlpha = CurrentAlpha();
+            float startScale = transform.localScale.x;
+
+            Vector2 endPos;
+            float endAlpha, endScale;
+            switch (target)
+            {
+                case State.Active:
+                    endPos = activePos; endAlpha = ActiveAlpha; endScale = ActiveScale; break;
+                case State.Resting:
+                    endPos = restingPos; endAlpha = RestingAlpha; endScale = 1f; break;
+                default:
+                    endPos = offscreenPos; endAlpha = OffscreenAlpha; endScale = 1f; break;
+            }
+
+            float duration = (target == State.Active || target == State.Offscreen) ? slideDuration : fadeDuration;
+
+            float t = 0f;
+            while (t < duration)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.Clamp01(t / duration);
+                float eased = EaseOutCubic(k);
+                rt.anchoredPosition = Vector2.Lerp(startPos, endPos, eased);
+                ApplyAlpha(Mathf.Lerp(startAlpha, endAlpha, eased));
+                transform.localScale = Vector3.one * Mathf.Lerp(startScale, endScale, eased);
                 yield return null;
             }
-            ApplyState(targetAlpha, targetScale);
-            transition = null;
+            rt.anchoredPosition = endPos;
+            ApplyAlpha(endAlpha);
+            transform.localScale = Vector3.one * endScale;
+            motion = null;
         }
 
-        private void ApplyState(float alpha, float scale)
+        private IEnumerator BobRoutine()
         {
-            transform.localScale = Vector3.one * scale;
+            float phase = 0f;
+            float two_pi_over_period = (Mathf.PI * 2f) / bobPeriod;
+            while (currentState == State.Active)
+            {
+                phase += Time.unscaledDeltaTime;
+                if (rt == null) yield break;
+                if (motion == null)
+                {
+                    float yOffset = Mathf.Sin(phase * two_pi_over_period) * bobAmplitude;
+                    rt.anchoredPosition = new Vector2(activePos.x, activePos.y + yOffset);
+                }
+                yield return null;
+            }
+            bob = null;
+        }
+
+        private void ApplyAlpha(float alpha)
+        {
             if (images == null) return;
             foreach (var image in images)
             {
@@ -59,5 +185,17 @@ namespace APBN
                 image.color = c;
             }
         }
+
+        private float CurrentAlpha()
+        {
+            if (images == null || images.Length == 0) return 1f;
+            foreach (var image in images)
+            {
+                if (image != null) return image.color.a;
+            }
+            return 1f;
+        }
+
+        private static float EaseOutCubic(float t) => 1f - Mathf.Pow(1f - t, 3f);
     }
 }

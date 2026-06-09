@@ -110,7 +110,7 @@ namespace APBN
                         if (typeRoutine != null) StopCoroutine(typeRoutine);
                         typeRoutine = StartCoroutine(TypeText(currentFullText));
                         foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                            view.SetActiveSpeaker(false);
+                            view.SetVisualState(CharacterView.State.Resting);
                         return;
                     }
                     StartCoroutine(ShowTitleCardThenDialog());
@@ -161,16 +161,7 @@ namespace APBN
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
-            if (!string.IsNullOrEmpty(line.speaker))
-            {
-                foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                    view.SetActiveSpeaker(view.characterName == line.speaker);
-            }
-            else
-            {
-                foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                    view.SetActiveSpeaker(false);
-            }
+            UpdateActiveSpeaker(line.speaker);
         }
 
         private void ShowDialog()
@@ -181,8 +172,7 @@ namespace APBN
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
-            foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                view.SetActiveSpeaker(view.characterName == line.speaker);
+            UpdateActiveSpeaker(line.speaker);
         }
 
         private IEnumerator TypeText(string text)
@@ -254,7 +244,7 @@ namespace APBN
             branchBtn3Text.text = chapter.dialogBranch.choices[2].label;
             branchChoiceRoot.SetActive(true);
             foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                view.SetActiveSpeaker(false);
+                view.SetVisualState(CharacterView.State.Resting);
         }
 
         public void OnBranchChoice(int idx)
@@ -329,6 +319,7 @@ namespace APBN
             Clear(characterRoot);
 
             // Only show characters who actually speak in this chapter, in first-appearance order.
+            // Use base names so parenthetical variants like "Agus (lirih)" share one stage portrait.
             var speakers = new System.Collections.Generic.List<string>();
             if (chapter.prolog != null)
                 CollectSpeakers(chapter.prolog, speakers);
@@ -338,15 +329,13 @@ namespace APBN
                 CollectSpeakers(chapter.epilog, speakers);
             if (speakers.Count == 0) return;
 
-            // Spread evenly across stage width based on how many speakers there are.
-            const float spread = 360f;
-            float step = speakers.Count > 1 ? (spread * 2f) / (speakers.Count - 1) : 0f;
-            float startX = speakers.Count > 1 ? -spread : 0f;
+            // Visual-novel side assignment: first-appearance speaker on RIGHT (protagonist
+            // convention), then alternate. If 3+ speakers, surplus shares a side and only
+            // appears when actually talking (others on that side go offscreen).
             for (int i = 0; i < speakers.Count; i++)
             {
-                float x = startX + step * i;
-                float y = (i % 2 == 0) ? -40f : -70f; // slight stagger so heads don't align flat
-                AddCharacter(speakers[i], new Vector2(x, y), CharacterColor(speakers[i]));
+                var side = (i % 2 == 0) ? CharacterView.Side.Right : CharacterView.Side.Left;
+                AddCharacter(speakers[i], side);
             }
         }
 
@@ -354,8 +343,45 @@ namespace APBN
         {
             foreach (var line in lines)
             {
-                if (!string.IsNullOrEmpty(line.speaker) && !speakers.Contains(line.speaker))
-                    speakers.Add(line.speaker);
+                var baseName = BaseSpeakerName(line.speaker);
+                if (!string.IsNullOrEmpty(baseName) && !speakers.Contains(baseName))
+                    speakers.Add(baseName);
+            }
+        }
+
+        private static string BaseSpeakerName(string speaker)
+        {
+            if (string.IsNullOrEmpty(speaker)) return speaker;
+            int paren = speaker.IndexOf('(');
+            return paren > 0 ? speaker.Substring(0, paren).Trim() : speaker.Trim();
+        }
+
+        /// <summary>
+        /// Update all character portraits on stage based on the current speaker.
+        /// Active speaker slides forward + bobs; same-side roommates go offscreen;
+        /// other side rests dimmed. Empty/narrator speaker rests everyone.
+        /// </summary>
+        private void UpdateActiveSpeaker(string speakerName)
+        {
+            if (characterRoot == null) return;
+            var views = characterRoot.GetComponentsInChildren<CharacterView>(true);
+            if (views == null || views.Length == 0) return;
+            var baseName = BaseSpeakerName(speakerName);
+            if (string.IsNullOrEmpty(baseName))
+            {
+                foreach (var v in views) v.SetVisualState(CharacterView.State.Resting);
+                return;
+            }
+            CharacterView.Side? activeSide = null;
+            foreach (var v in views)
+            {
+                if (v.characterName == baseName) { activeSide = v.side; break; }
+            }
+            foreach (var v in views)
+            {
+                if (v.characterName == baseName) v.SetVisualState(CharacterView.State.Active);
+                else if (activeSide.HasValue && v.side == activeSide.Value) v.SetVisualState(CharacterView.State.Offscreen);
+                else v.SetVisualState(CharacterView.State.Resting);
             }
         }
 
@@ -666,16 +692,7 @@ namespace APBN
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
-            if (!string.IsNullOrEmpty(line.speaker))
-            {
-                foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                    view.SetActiveSpeaker(view.characterName == line.speaker);
-            }
-            else
-            {
-                foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                    view.SetActiveSpeaker(false);
-            }
+            UpdateActiveSpeaker(line.speaker);
         }
 
         private IEnumerator TransitionToCompletePanel()
@@ -869,41 +886,68 @@ namespace APBN
         {
             if (string.IsNullOrWhiteSpace(name)) return "agus";
             var lower = name.ToLowerInvariant();
-            if (lower.Contains("ayah")) return "paman"; // prototype fallback for VO father
-            if (lower.Contains("pak made")) return "paman";
-            if (lower.Contains("anak")) return "agus";
-            if (lower.Contains("nenek")) return "nenek";
-            if (lower.Contains("agus")) return "agus";
+            // Order matters: more specific names first.
+            if (lower.Contains("ibu agus") || lower.Contains("mama agus") || lower.Contains("ibu")) return "ibu_agus";
+            if (lower.Contains("ayah")) return "ayah_agus";
+            if (lower.Contains("pak made")) return "pak_made";
+            if (lower.Contains("dadong") || lower.Contains("nenek")) return "nenek";
             if (lower.Contains("ayu")) return "ayu";
-            if (lower.Contains("paman")) return "paman";
-            if (lower.Contains("warga")) return "warga";
+            if (lower.Contains("agus")) return "agus";
+            if (lower.Contains("anak")) return "anak";
             if (lower.Contains("pedagang")) return "pedagang";
+            if (lower.Contains("warga")) return "agus"; // neutral fallback, no dedicated art yet
             return lower.Replace(" ", "_");
         }
 
-        private void AddCharacter(string name, Vector2 pos, Color color)
+        private void AddCharacter(string name, CharacterView.Side side)
         {
             var root = new GameObject("Character_" + name, typeof(RectTransform));
             root.transform.SetParent(characterRoot, false);
-            var rt = (RectTransform)root.transform; rt.sizeDelta = new Vector2(210, 390); rt.anchoredPosition = pos;
+            var rt = (RectTransform)root.transform;
+            rt.sizeDelta = new Vector2(560, 840);
+
+            // Stage anchors (canvas frame, characterRoot is full-canvas).
+            // Active position pushes the speaker slightly toward center and lifts the bob.
+            // Resting position sits a bit further out and dimmer.
+            // Offscreen sits well beyond the canvas edge.
+            bool isLeft = side == CharacterView.Side.Left;
+            float activeX = isLeft ? -300f : 300f;
+            float restingX = isLeft ? -340f : 340f;
+            float offscreenX = isLeft ? -820f : 820f;
+            // Center the 840-tall portrait so its bottom sits just above the dialog box top
+            // (dialog top ≈ y=-480; portrait bottom = y - 420). y=-100 gives bottom y=-520
+            // which sits comfortably behind the dialog frame.
+            float y = -100f;
+
+            var activePos = new Vector2(activeX, y);
+            var restingPos = new Vector2(restingX, y);
+            var offscreenPos = new Vector2(offscreenX, y);
+            rt.anchoredPosition = offscreenPos;
 
             var tex = Resources.Load<Texture2D>($"APBN/Characters/char_{CharacterPortraitSlug(name)}");
             if (tex != null)
             {
                 var art = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 art.transform.SetParent(root.transform, false);
-                var artRt = (RectTransform)art.transform; artRt.sizeDelta = new Vector2(210, 360); artRt.anchoredPosition = new Vector2(0, 0);
+                var artRt = (RectTransform)art.transform;
+                artRt.sizeDelta = new Vector2(560, 840);
+                artRt.anchoredPosition = Vector2.zero;
                 var img = art.GetComponent<Image>();
                 img.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
                 img.preserveAspect = true;
+                img.raycastTarget = false;
             }
             else
             {
-                CreateBox("Body", root.transform, color, new Vector2(0, -50), new Vector2(135, 210), "");
-                CreateBox("Head", root.transform, new Color(0.96f, 0.78f, 0.62f), new Vector2(0, 100), new Vector2(100, 100), "");
+                // Fallback geometric placeholder so the stage never breaks if art is missing.
+                var color = CharacterColor(name);
+                CreateBox("Body", root.transform, color, new Vector2(0, -110), new Vector2(320, 500), "");
+                CreateBox("Head", root.transform, new Color(0.96f, 0.78f, 0.62f), new Vector2(0, 240), new Vector2(240, 240), "");
             }
-            AddLabel(root.transform, name, 24, new Vector2(0, -215), new Vector2(190, 50));
-            var view = root.AddComponent<CharacterView>(); view.characterName = name;
+
+            var view = root.AddComponent<CharacterView>();
+            view.characterName = name;
+            view.ConfigureStage(side, restingPos, activePos, offscreenPos);
         }
 
         private TMP_Text AddLabel(Transform parent, string text, int size, Vector2 pos, Vector2 wh)

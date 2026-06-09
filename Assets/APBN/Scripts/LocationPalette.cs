@@ -23,39 +23,52 @@ namespace APBN
 
         public static Sprite BackgroundSprite(string location)
         {
-            var slug = location switch
+            var slug = LocationSlug(location);
+            var tex = string.IsNullOrEmpty(slug) ? null : Resources.Load<Texture2D>($"APBN/Backgrounds/bg_{slug}");
+            return tex == null ? null : Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        private static string LocationSlug(string location)
+        {
+            if (string.IsNullOrWhiteSpace(location)) return null;
+            return location switch
             {
                 "rumah lama Agus" => "rumah_lama_agus",
-                    "rumah lama Agus, hujan" => "rumah_lama_agus",
+                "rumah lama Agus, hujan" => "rumah_lama_agus",
+                "rumah kota lama Agus" => "rumah_lama_agus",
                 "depan rumah Nenek" => "depan_rumah_nenek",
-                "kamar lama ayah" => "kamar_lama_ayah",
-                    "kamar ayah, sore" => "kamar_lama_ayah",
-                    "kamar ayah, malam, hujan" => "kamar_lama_ayah",
+                "kamar lama ayah" => "kamar_ayah_nostalgia",
+                "kamar ayah, sore" => "kamar_ayah_nostalgia",
+                "kamar ayah, malam" => "kamar_ayah_malam",
+                "kamar ayah, malam, hujan" => "kamar_ayah_malam",
                 "paon/dapur" => "paon_dapur",
-                    "paon (dapur)" => "paon_dapur",
-                    "dapur" => "paon_dapur",
-                "natah rumah" => "natah_rumah",
-                    "halaman rumah" => "natah_rumah",
-                    "natah" => "natah_rumah",
-                    "natah, rumah Nenek" => "natah_rumah",
+                "paon (dapur)" => "paon_dapur",
+                "dapur" => "paon_dapur",
+                "natah rumah" => "natah_pagi",
+                "halaman rumah" => "natah_pagi",
+                "natah" => "natah_pagi",
+                "natah pagi" => "natah_pagi",
+                "natah, rumah Nenek" => "natah_pagi",
                 "pasar desa" => "pasar_desa",
                 "bale banjar" => "bale_banjar",
-                    "banjar" => "bale_banjar",
+                "banjar" => "bale_banjar",
                 "natah sore hari" => "natah_sore_hari",
-                    "natah malam" => "natah_sore_hari",
-                    "natah, sore" => "natah_sore_hari",
-                    "sungai" => "natah_sore_hari",
-                "area banten" => "area_banten",
-                    "pura desa" => "area_banten",
+                "natah malam" => "natah_sore_hari",
+                "natah, sore" => "natah_sore_hari",
+                "sungai" => "natah_sore_hari",
+                "area banten" => "merajan",
+                "pura desa" => "merajan",
+                "merajan" => "merajan",
                 "rumah tetangga" => "rumah_tetangga",
-                    "jalan menuju rumah tetangga" => "rumah_tetangga",
+                "jalan desa" => "jalan_desa",
+                "jalan menuju rumah tetangga" => "jalan_desa",
                 "teras rumah" => "teras_rumah",
-                    "teras malam → natah pagi" => "teras_rumah",
+                "teras rumah Nenek" => "teras_rumah",
+                "teras malam" => "teras_rumah",
+                "teras malam → natah pagi" => "teras_rumah",
                 "rumah Nenek + epilog" => "rumah_nenek_epilog",
                 _ => null
             };
-            var tex = string.IsNullOrEmpty(slug) ? null : Resources.Load<Texture2D>($"APBN/Backgrounds/bg_{slug}");
-            return tex == null ? null : Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
         }
 
         public static Color AccentColor(string location) => location switch

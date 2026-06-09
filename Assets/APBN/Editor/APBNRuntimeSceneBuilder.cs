@@ -56,8 +56,8 @@ namespace APBN.EditorTools
 
             var charRoot = new GameObject("Characters", typeof(RectTransform));
             charRoot.transform.SetParent(canvasGo.transform, false);
-            ((RectTransform)charRoot.transform).sizeDelta = new Vector2(1080, 600);
-            ((RectTransform)charRoot.transform).anchoredPosition = new Vector2(0, 250);
+            ((RectTransform)charRoot.transform).sizeDelta = new Vector2(1080, 1920);
+            ((RectTransform)charRoot.transform).anchoredPosition = Vector2.zero;
 
             var puzzleRoot = Panel("PuzzleRoot", canvasGo.transform, new Color(0.86f, 0.72f, 0.48f), new Vector2(0, 0), new Vector2(1080, 1920));
             AddBaliMotif(puzzleRoot.transform, new Vector2(0, 910), 980);
