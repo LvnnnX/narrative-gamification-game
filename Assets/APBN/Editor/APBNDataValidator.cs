@@ -35,8 +35,10 @@ namespace APBN.EditorTools
                 if (string.IsNullOrWhiteSpace(chapter.title)) issues.Add($"{path}: empty title.");
                 if (string.IsNullOrWhiteSpace(chapter.location)) issues.Add($"{path}: empty location.");
                 if (chapter.introDialog == null || chapter.introDialog.Length == 0) issues.Add($"{path}: introDialog empty.");
+                else CheckDialogAssets(path, chapter.introDialog, issues);
                 if (chapter.puzzleItems == null || chapter.puzzleItems.Length < 2) issues.Add($"{path}: puzzleItems needs at least 2 items.");
                 if (chapter.vocab == null || chapter.vocab.Length == 0) issues.Add($"{path}: vocab empty.");
+                CheckLocationBackground(path, chapter.location, issues);
                 CheckDuplicate(path, "puzzleItems", chapter.puzzleItems, issues);
                 CheckDuplicate(path, "vocab", chapter.vocab, issues);
             }
@@ -45,6 +47,45 @@ namespace APBN.EditorTools
                 Debug.Log($"APBN chapter data OK. Checked {files.Length} chapters.");
             else
                 Debug.LogError("APBN chapter data issues:\n" + string.Join("\n", issues));
+        }
+
+        private static void CheckLocationBackground(string path, string location, List<string> issues)
+        {
+            var slug = location switch
+            {
+                "rumah lama Agus" => "rumah_lama_agus",
+                "depan rumah Nenek" => "depan_rumah_nenek",
+                "kamar lama ayah" => "kamar_lama_ayah",
+                "paon/dapur" => "paon_dapur",
+                "natah rumah" => "natah_rumah",
+                "pasar desa" => "pasar_desa",
+                "bale banjar" => "bale_banjar",
+                "natah sore hari" => "natah_sore_hari",
+                "area banten" => "area_banten",
+                "rumah tetangga" => "rumah_tetangga",
+                "teras rumah" => "teras_rumah",
+                "rumah Nenek + epilog" => "rumah_nenek_epilog",
+                _ => string.Empty
+            };
+
+            if (string.IsNullOrEmpty(slug))
+            {
+                issues.Add($"{path}: no background mapping for location '{location}'.");
+                return;
+            }
+
+            var assetPath = $"Assets/Resources/APBN/Backgrounds/bg_{slug}.png";
+            if (!File.Exists(assetPath)) issues.Add($"{path}: missing background {assetPath}.");
+        }
+
+        private static void CheckDialogAssets(string path, DialogLine[] lines, List<string> issues)
+        {
+            foreach (var line in lines)
+            {
+                if (line == null || string.IsNullOrWhiteSpace(line.speaker)) continue;
+                var assetPath = $"Assets/Resources/APBN/Characters/char_{line.speaker.ToLowerInvariant()}.png";
+                if (!File.Exists(assetPath)) issues.Add($"{path}: missing portrait {assetPath}.");
+            }
         }
 
         private static void CheckDuplicate(string path, string field, string[] values, List<string> issues)
