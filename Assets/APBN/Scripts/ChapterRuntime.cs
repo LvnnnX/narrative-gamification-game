@@ -250,15 +250,46 @@ namespace APBN
         {
             filledCount++;
             SfxBus.Instance?.Correct();
-            feedbackText.text = chapter.puzzleType == "choice" ? "Becik. Pilihanmu tepat." : "Becik. Cocok.";
+            ShowFeedback(chapter.puzzleType == "choice" ? "Becik. Pilihanmu tepat." : "Becik. Cocok.", new Color(0.32f, 0.72f, 0.42f));
             if (filledCount >= chapter.puzzleItems.Length) CompleteChapter();
         }
 
         public void OnWrongDrop(DraggableItem item)
         {
             SfxBus.Instance?.Wrong();
-            feedbackText.text = "Coba lagi. Dengarkan konteks cerita dan kosakata buku ayah.";
+            ShowFeedback("Coba lagi. Dengarkan konteks cerita dan kosakata buku ayah.", new Color(0.85f, 0.42f, 0.32f));
             StartCoroutine(item.Shake());
+        }
+
+        private Coroutine feedbackRoutine;
+        private Color feedbackBaseColor;
+        private bool feedbackBaseCaptured;
+
+        private void ShowFeedback(string message, Color flash)
+        {
+            if (feedbackText == null) return;
+            if (!feedbackBaseCaptured)
+            {
+                feedbackBaseColor = feedbackText.color;
+                feedbackBaseCaptured = true;
+            }
+            feedbackText.text = message;
+            if (feedbackRoutine != null) StopCoroutine(feedbackRoutine);
+            feedbackRoutine = StartCoroutine(FlashFeedback(flash));
+        }
+
+        private IEnumerator FlashFeedback(Color flash)
+        {
+            float t = 0f, d = 0.45f;
+            while (t < d)
+            {
+                t += Time.deltaTime;
+                // snap to flash color, then ease back to the label's original color
+                feedbackText.color = Color.Lerp(flash, feedbackBaseColor, t / d);
+                yield return null;
+            }
+            feedbackText.color = feedbackBaseColor;
+            feedbackRoutine = null;
         }
 
         private void CompleteChapter()
