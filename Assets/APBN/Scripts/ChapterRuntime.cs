@@ -161,7 +161,7 @@ namespace APBN
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
-            UpdateActiveSpeaker(line.speaker);
+            UpdateActiveSpeaker(line.speaker, line.emotion);
         }
 
         private void ShowDialog()
@@ -172,7 +172,7 @@ namespace APBN
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
-            UpdateActiveSpeaker(line.speaker);
+            UpdateActiveSpeaker(line.speaker, line.emotion);
         }
 
         private IEnumerator TypeText(string text)
@@ -358,10 +358,10 @@ namespace APBN
 
         /// <summary>
         /// Update all character portraits on stage based on the current speaker.
-        /// Active speaker slides forward + bobs; same-side roommates go offscreen;
-        /// other side rests dimmed. Empty/narrator speaker rests everyone.
+        /// Active speaker slides forward + bobs; same-side roommates hide offscreen;
+        /// other side rests dimmed. Narrator hides same-side stacks to avoid overlap.
         /// </summary>
-        private void UpdateActiveSpeaker(string speakerName)
+        private void UpdateActiveSpeaker(string speakerName, string emotion)
         {
             if (characterRoot == null) return;
             var views = characterRoot.GetComponentsInChildren<CharacterView>(true);
@@ -369,7 +369,8 @@ namespace APBN
             var baseName = BaseSpeakerName(speakerName);
             if (string.IsNullOrEmpty(baseName))
             {
-                foreach (var v in views) v.SetVisualState(CharacterView.State.Resting);
+                for (int i = 0; i < views.Length; i++)
+                    views[i].SetVisualState(i < 2 ? CharacterView.State.Resting : CharacterView.State.Offscreen);
                 return;
             }
             CharacterView.Side? activeSide = null;
@@ -379,7 +380,12 @@ namespace APBN
             }
             foreach (var v in views)
             {
-                if (v.characterName == baseName) v.SetVisualState(CharacterView.State.Active);
+                if (v.characterName == baseName)
+                {
+                    var pose = CharacterPoseSprite(v.characterName, emotion);
+                    if (pose != null) v.SetPortraitSprite(pose);
+                    v.SetVisualState(CharacterView.State.Active);
+                }
                 else if (activeSide.HasValue && v.side == activeSide.Value) v.SetVisualState(CharacterView.State.Offscreen);
                 else v.SetVisualState(CharacterView.State.Resting);
             }
@@ -692,7 +698,7 @@ namespace APBN
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
-            UpdateActiveSpeaker(line.speaker);
+            UpdateActiveSpeaker(line.speaker, line.emotion);
         }
 
         private IEnumerator TransitionToCompletePanel()
@@ -842,7 +848,9 @@ namespace APBN
             go.transform.SetParent(parent, false);
             var rt = (RectTransform)go.transform;
             rt.sizeDelta = size; rt.anchoredPosition = pos;
-            go.GetComponent<Image>().color = color;
+            var img = go.GetComponent<Image>();
+            img.color = color;
+            img.raycastTarget = false;
             AddLabel(go.transform, label, 28, Vector2.zero, size);
             return go;
         }
@@ -899,6 +907,39 @@ namespace APBN
             return lower.Replace(" ", "_");
         }
 
+        private static Sprite CharacterPoseSprite(string speakerName, string emotion)
+        {
+            var slug = CharacterPortraitSlug(speakerName);
+            var pose = PoseIndexForEmotion(emotion);
+            var sprite = LoadSpriteResource($"APBN/CharacterPoses/{slug}/pose_{pose:00}");
+            if (sprite != null) return sprite;
+            sprite = LoadSpriteResource($"APBN/CharacterPoses/{slug}/pose_01");
+            if (sprite != null) return sprite;
+            return LoadSpriteResource($"APBN/Characters/char_{slug}");
+        }
+
+        private static Sprite LoadSpriteResource(string path)
+        {
+            var sprite = Resources.Load<Sprite>(path);
+            if (sprite != null) return sprite;
+            var tex = Resources.Load<Texture2D>(path);
+            return tex == null ? null : Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        private static int PoseIndexForEmotion(string emotion)
+        {
+            if (string.IsNullOrWhiteSpace(emotion)) return 1;
+            var lower = emotion.ToLowerInvariant();
+            if (lower.Contains("narrate")) return 1;
+            if (lower.Contains("angry") || lower.Contains("stern") || lower.Contains("firm") || lower.Contains("frustrated") || lower.Contains("defensive")) return 4;
+            if (lower.Contains("sad") || lower.Contains("remorse") || lower.Contains("vulnerable") || lower.Contains("fear") || lower.Contains("concern") || lower.Contains("nervous")) return 3;
+            if (lower.Contains("happy") || lower.Contains("warm") || lower.Contains("gentle") || lower.Contains("proud") || lower.Contains("hope") || lower.Contains("support")) return 2;
+            if (lower.Contains("play") || lower.Contains("teas") || lower.Contains("curious") || lower.Contains("impressed") || lower.Contains("shocked")) return 5;
+            if (lower.Contains("confident") || lower.Contains("determin") || lower.Contains("teach") || lower.Contains("focusing") || lower.Contains("wise") || lower.Contains("honest")) return 6;
+            if (lower.Contains("emotional") || lower.Contains("reflective") || lower.Contains("wistful") || lower.Contains("forgiving")) return 7;
+            return 1;
+        }
+
         private void AddCharacter(string name, CharacterView.Side side)
         {
             var root = new GameObject("Character_" + name, typeof(RectTransform));
@@ -924,8 +965,8 @@ namespace APBN
             var offscreenPos = new Vector2(offscreenX, y);
             rt.anchoredPosition = offscreenPos;
 
-            var tex = Resources.Load<Texture2D>($"APBN/Characters/char_{CharacterPortraitSlug(name)}");
-            if (tex != null)
+            var sprite = CharacterPoseSprite(name, null);
+            if (sprite != null)
             {
                 var art = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 art.transform.SetParent(root.transform, false);
@@ -933,7 +974,7 @@ namespace APBN
                 artRt.sizeDelta = new Vector2(560, 840);
                 artRt.anchoredPosition = Vector2.zero;
                 var img = art.GetComponent<Image>();
-                img.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+                img.sprite = sprite;
                 img.preserveAspect = true;
                 img.raycastTarget = false;
             }
@@ -955,7 +996,7 @@ namespace APBN
             var go = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             go.transform.SetParent(parent, false);
             var rt = (RectTransform)go.transform; rt.sizeDelta = wh; rt.anchoredPosition = pos;
-            var tmp = go.GetComponent<TextMeshProUGUI>(); tmp.text = text; tmp.fontSize = size; tmp.alignment = TextAlignmentOptions.Center; tmp.color = Color.black;
+            var tmp = go.GetComponent<TextMeshProUGUI>(); tmp.text = text; tmp.fontSize = size; tmp.alignment = TextAlignmentOptions.Center; tmp.color = Color.black; tmp.raycastTarget = false;
             return tmp;
         }
 

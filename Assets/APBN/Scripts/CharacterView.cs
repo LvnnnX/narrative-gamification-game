@@ -32,6 +32,7 @@ namespace APBN
         public Vector2 offscreenPos;
 
         private RectTransform rt;
+        private Image portraitImage;
         private Coroutine motion;
         private Coroutine bob;
         private State currentState = State.Offscreen;
@@ -45,6 +46,8 @@ namespace APBN
         {
             rt = (RectTransform)transform;
             if (images == null || images.Length == 0) images = GetComponentsInChildren<Image>(true);
+            portraitImage = transform.Find("Portrait")?.GetComponent<Image>();
+            if (portraitImage == null && images != null && images.Length > 0) portraitImage = images[0];
             // Only force offscreen-on-init if ConfigureStage has been called.
             // (Legacy debug scenes spawn CharacterView without configured anchors and
             // expect their parent's pre-set position/alpha to remain.)
@@ -72,6 +75,15 @@ namespace APBN
         public void SetActiveSpeaker(bool active)
         {
             SetVisualState(active ? State.Active : State.Resting);
+        }
+
+        public void SetPortraitSprite(Sprite sprite)
+        {
+            if (sprite == null) return;
+            if (portraitImage == null) portraitImage = transform.Find("Portrait")?.GetComponent<Image>();
+            if (portraitImage == null) return;
+            portraitImage.sprite = sprite;
+            portraitImage.preserveAspect = true;
         }
 
         public void SetVisualState(State target)
