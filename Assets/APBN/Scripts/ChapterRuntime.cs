@@ -45,6 +45,7 @@ namespace APBN
         private int dialogIndex;
         private int filledCount;
         private int chapterIndex;
+        private bool branchCorrectionPending;
         private enum Phase { Prolog, AyahNote, Title, Branch, Dialog, Puzzle, Epilog, Complete }
         private Phase phase;
 
@@ -60,8 +61,25 @@ namespace APBN
         {
             Time.timeScale = 1f; // safety: reset from pause/transition edge cases
             chapterIndex = index;
+            if (chapterJsonFiles == null || chapterJsonFiles.Length == 0)
+            {
+                Debug.LogError("No chapter JSON assets assigned to ChapterRuntime.");
+                return;
+            }
+            index = Mathf.Clamp(index, 0, chapterJsonFiles.Length - 1);
+            if (chapterJsonFiles[index] == null)
+            {
+                Debug.LogError($"Missing chapter JSON asset at index {index}.");
+                return;
+            }
             chapter = JsonUtility.FromJson<ChapterJsonData>(chapterJsonFiles[index].text);
+            if (chapter == null)
+            {
+                Debug.LogError($"Unable to parse chapter JSON at index {index}.");
+                return;
+            }
             dialogIndex = 0;
+            branchCorrectionPending = false;
             filledCount = 0;
             titleText.text = $"Chapter {chapter.chapterId} — {chapter.title}";
             UpdateChapterProgressLabel();
@@ -130,6 +148,14 @@ namespace APBN
             {
                 dialogIndex++;
                 ShowEpilogLine();
+                return;
+            }
+
+            if (branchCorrectionPending)
+            {
+                branchCorrectionPending = false;
+                dialogIndex = 0;
+                ShowDialog();
                 return;
             }
 
@@ -263,9 +289,11 @@ namespace APBN
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
-            // After branch, continue to normal dialog
+            // Keep the correction visible until the player taps Lanjut, then continue
+            // to the first normal dialog line without skipping introDialog[0].
             phase = Phase.Dialog;
             dialogIndex = 0;
+            branchCorrectionPending = true;
         }
 
         public void BranchChoice0() => OnBranchChoice(0);
