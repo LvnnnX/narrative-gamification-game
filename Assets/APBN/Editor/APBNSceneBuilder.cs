@@ -106,7 +106,7 @@ namespace APBN.EditorTools
             dso.FindProperty("bodyText").objectReferenceValue = body;
             dso.FindProperty("dialogRoot").objectReferenceValue = dialogPanel;
             dso.FindProperty("puzzleRoot").objectReferenceValue = puzzleRoot;
-            var chapterJson = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/APBN/Data/chapter_02_tiba_di_desa.json");
+            var chapterJson = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/APBN/Data/chapter_02.json");
             dso.FindProperty("chapterJson").objectReferenceValue = chapterJson;
             var chars = dso.FindProperty("characters");
             chars.arraySize = 3;
