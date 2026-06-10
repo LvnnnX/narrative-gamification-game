@@ -85,10 +85,11 @@ namespace APBN
             portraitImage.sprite = sprite;
             portraitImage.SetNativeSize();
             portraitImage.preserveAspect = true;
+            var displaySize = sprite.rect.size * 1.5f;
             var portraitRt = portraitImage.transform as RectTransform;
-            if (portraitRt != null) portraitRt.sizeDelta = sprite.rect.size;
+            if (portraitRt != null) portraitRt.sizeDelta = displaySize;
             if (rt == null) rt = (RectTransform)transform;
-            if (rt != null) rt.sizeDelta = sprite.rect.size;
+            if (rt != null) rt.sizeDelta = displaySize;
         }
 
         public void SetVisualState(State target)

@@ -1038,13 +1038,13 @@ namespace APBN
             rt.sizeDelta = new Vector2(320, 500);
 
             // Stage anchors (canvas frame, characterRoot is full-canvas).
-            // Native PNG is kept 1:1: no container stretch, no active scale.
-            // Y≈200 lifts feet behind the dialog area while keeping face readable.
+            // Character PNG is displayed at 1.5x its native sprite rect, with no active-state scaling.
+            // Y=-200 keeps the pose low and grounded in the VN stage.
             bool isLeft = side == CharacterView.Side.Left;
             float activeX = isLeft ? -300f : 300f;
             float restingX = isLeft ? -340f : 340f;
             float offscreenX = isLeft ? -900f : 900f;
-            float y = 200f;
+            float y = -200f;
 
             var activePos = new Vector2(activeX, y);
             var restingPos = new Vector2(restingX, y);
@@ -1054,16 +1054,17 @@ namespace APBN
             var sprite = CharacterPoseSprite(name, null);
             if (sprite != null)
             {
-                var nativeSize = sprite.rect.size;
-                rt.sizeDelta = nativeSize;
+                var displaySize = sprite.rect.size * 1.5f;
+                rt.sizeDelta = displaySize;
                 var art = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 art.transform.SetParent(root.transform, false);
                 var artRt = (RectTransform)art.transform;
-                artRt.sizeDelta = nativeSize;
+                artRt.sizeDelta = displaySize;
                 artRt.anchoredPosition = Vector2.zero;
                 var img = art.GetComponent<Image>();
                 img.sprite = sprite;
                 img.SetNativeSize();
+                artRt.sizeDelta = displaySize;
                 img.preserveAspect = true;
                 img.raycastTarget = false;
             }
