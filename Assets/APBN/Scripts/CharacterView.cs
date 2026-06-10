@@ -40,7 +40,7 @@ namespace APBN
         private const float OffscreenAlpha = 0f;
         private const float RestingAlpha = 0.5f;
         private const float ActiveAlpha = 1f;
-        private const float ActiveScale = 1.05f;
+        private const float ActiveScale = 1f;
 
         private void Awake()
         {
@@ -83,7 +83,12 @@ namespace APBN
             if (portraitImage == null) portraitImage = transform.Find("Portrait")?.GetComponent<Image>();
             if (portraitImage == null) return;
             portraitImage.sprite = sprite;
+            portraitImage.SetNativeSize();
             portraitImage.preserveAspect = true;
+            var portraitRt = portraitImage.transform as RectTransform;
+            if (portraitRt != null) portraitRt.sizeDelta = sprite.rect.size;
+            if (rt == null) rt = (RectTransform)transform;
+            if (rt != null) rt.sizeDelta = sprite.rect.size;
         }
 
         public void SetVisualState(State target)

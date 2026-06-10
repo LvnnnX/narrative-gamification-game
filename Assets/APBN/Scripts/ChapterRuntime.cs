@@ -910,10 +910,10 @@ namespace APBN
         private static Sprite CharacterPoseSprite(string speakerName, string emotion)
         {
             var slug = CharacterPortraitSlug(speakerName);
-            var pose = PoseIndexForEmotion(emotion);
-            var sprite = LoadSpriteResource($"APBN/CharacterPoses/{slug}/pose_{pose:00}");
+            var pose = PoseNameForEmotion(slug, emotion);
+            var sprite = LoadSpriteResource($"APBN/CharacterPoses/{slug}/{pose}");
             if (sprite != null) return sprite;
-            sprite = LoadSpriteResource($"APBN/CharacterPoses/{slug}/pose_01");
+            sprite = LoadSpriteResource($"APBN/CharacterPoses/{slug}/{DefaultPoseName(slug)}");
             if (sprite != null) return sprite;
             return LoadSpriteResource($"APBN/Characters/char_{slug}");
         }
@@ -926,18 +926,108 @@ namespace APBN
             return tex == null ? null : Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
         }
 
-        private static int PoseIndexForEmotion(string emotion)
+        private static string DefaultPoseName(string slug) => slug switch
         {
-            if (string.IsNullOrWhiteSpace(emotion)) return 1;
+            "agus" => "berdiri",
+            "ayu" => "berdiri",
+            "nenek" => "senang",
+            "ayah_agus" => "berdiri_bacasurat",
+            "anak" => "berdiri_bacabuku",
+            "pak_made" => "berdiri",
+            "pedagang" => "berdiri",
+            "ibu_agus" => "duduk",
+            _ => "berdiri"
+        };
+
+        private static string PoseNameForEmotion(string slug, string emotion)
+        {
+            if (string.IsNullOrWhiteSpace(emotion) || emotion.ToLowerInvariant().Contains("narrate")) return DefaultPoseName(slug);
             var lower = emotion.ToLowerInvariant();
-            if (lower.Contains("narrate")) return 1;
-            if (lower.Contains("angry") || lower.Contains("stern") || lower.Contains("firm") || lower.Contains("frustrated") || lower.Contains("defensive")) return 4;
-            if (lower.Contains("sad") || lower.Contains("remorse") || lower.Contains("vulnerable") || lower.Contains("fear") || lower.Contains("concern") || lower.Contains("nervous")) return 3;
-            if (lower.Contains("happy") || lower.Contains("warm") || lower.Contains("gentle") || lower.Contains("proud") || lower.Contains("hope") || lower.Contains("support")) return 2;
-            if (lower.Contains("play") || lower.Contains("teas") || lower.Contains("curious") || lower.Contains("impressed") || lower.Contains("shocked")) return 5;
-            if (lower.Contains("confident") || lower.Contains("determin") || lower.Contains("teach") || lower.Contains("focusing") || lower.Contains("wise") || lower.Contains("honest")) return 6;
-            if (lower.Contains("emotional") || lower.Contains("reflective") || lower.Contains("wistful") || lower.Contains("forgiving")) return 7;
-            return 1;
+            return slug switch
+            {
+                "agus" => AgusPose(lower),
+                "ayu" => AyuPose(lower),
+                "nenek" => NenekPose(lower),
+                "ayah_agus" => AyahPose(lower),
+                "anak" => AnakPose(lower),
+                "pak_made" => PakMadePose(lower),
+                "pedagang" => PedagangPose(lower),
+                "ibu_agus" => IbuAgusPose(lower),
+                _ => DefaultPoseName(slug)
+            };
+        }
+
+        private static string AgusPose(string e)
+        {
+            if (HasAny(e, "sad", "sedih", "remorse", "vulnerable", "fear", "concern", "nervous", "despair", "crying", "melancholy")) return "sedih";
+            if (HasAny(e, "confident", "determin", "proud", "hope", "encouraging", "transformed", "semangat")) return "semangat";
+            if (HasAny(e, "curious", "confused", "uncertain", "shocked", "surprised", "frustrated", "bingung")) return "bingung";
+            if (HasAny(e, "teach", "focusing", "thinking", "reflective")) return "bacabuku";
+            return "berdiri";
+        }
+
+        private static string AyuPose(string e)
+        {
+            if (HasAny(e, "gentle", "warm", "happy", "friendly", "support", "understanding", "grateful", "senyum")) return "senyum";
+            if (HasAny(e, "concern", "nervous", "vulnerable", "honest", "sabar")) return "sabar";
+            if (HasAny(e, "curious", "confused", "uncertain", "shocked", "surprised", "bingung")) return "bingung";
+            if (HasAny(e, "teach", "idea", "dapat", "impressed", "thinking")) return "dapat_ide";
+            return "berdiri";
+        }
+
+        private static string NenekPose(string e)
+        {
+            if (HasAny(e, "emotional", "remorse", "touched", "crying", "forgiving", "wistful", "terharu")) return "terharu";
+            if (HasAny(e, "blessing", "banten", "canang")) return "bawacanang";
+            if (HasAny(e, "warm", "gentle", "proud", "wise", "support", "happy", "senang")) return "senang";
+            if (HasAny(e, "teach", "firm", "serious")) return "taruhkopi";
+            return "senang";
+        }
+
+        private static string AyahPose(string e)
+        {
+            if (HasAny(e, "sad", "remorse", "vulnerable", "melancholy", "despair", "crying", "sedih")) return "berdiri_sedih";
+            if (HasAny(e, "reflective", "wistful", "thinking", "touched")) return "berdiri_lihatfoto";
+            if (HasAny(e, "focusing", "honest", "teach")) return "berdiri_nulisbuku";
+            return "berdiri_bacasurat";
+        }
+
+        private static string AnakPose(string e)
+        {
+            if (HasAny(e, "focusing", "write", "menulis", "teach")) return "menulisbuku";
+            if (HasAny(e, "curious", "thinking", "reflective")) return "duduk_bacabuku";
+            return "berdiri_bacabuku";
+        }
+
+        private static string PakMadePose(string e)
+        {
+            if (HasAny(e, "teach", "wise", "serious")) return "menjelaskan";
+            if (HasAny(e, "firm", "stern", "defensive", "concern")) return "memberitahu";
+            if (HasAny(e, "friendly", "warm", "gentle")) return "menyapa";
+            if (HasAny(e, "teas", "play", "impressed", "happy")) return "tertawa";
+            return "berdiri";
+        }
+
+        private static string PedagangPose(string e)
+        {
+            if (HasAny(e, "friendly", "warm", "offer")) return "bawabuah";
+            if (HasAny(e, "teach", "serious")) return "berdirimeja";
+            return "berdiri";
+        }
+
+        private static string IbuAgusPose(string e)
+        {
+            if (HasAny(e, "sad", "remorse", "melancholy", "despair", "crying", "sedih")) return "sedih";
+            if (HasAny(e, "blessing", "banten", "canang")) return "bawacanang";
+            if (HasAny(e, "reflective", "thinking", "letter")) return "bacasurat";
+            return "duduk";
+        }
+
+        private static bool HasAny(string value, params string[] needles)
+        {
+            foreach (var needle in needles)
+                if (value.Contains(needle)) return true;
+            return false;
         }
 
         private void AddCharacter(string name, CharacterView.Side side)
@@ -945,20 +1035,16 @@ namespace APBN
             var root = new GameObject("Character_" + name, typeof(RectTransform));
             root.transform.SetParent(characterRoot, false);
             var rt = (RectTransform)root.transform;
-            rt.sizeDelta = new Vector2(560, 840);
+            rt.sizeDelta = new Vector2(320, 500);
 
             // Stage anchors (canvas frame, characterRoot is full-canvas).
-            // Active position pushes the speaker slightly toward center and lifts the bob.
-            // Resting position sits a bit further out and dimmer.
-            // Offscreen sits well beyond the canvas edge.
+            // Native PNG is kept 1:1: no container stretch, no active scale.
+            // Y≈200 lifts feet behind the dialog area while keeping face readable.
             bool isLeft = side == CharacterView.Side.Left;
             float activeX = isLeft ? -300f : 300f;
             float restingX = isLeft ? -340f : 340f;
-            float offscreenX = isLeft ? -820f : 820f;
-            // Center the 840-tall portrait so its bottom sits just above the dialog box top
-            // (dialog top ≈ y=-480; portrait bottom = y - 420). y=-100 gives bottom y=-520
-            // which sits comfortably behind the dialog frame.
-            float y = -100f;
+            float offscreenX = isLeft ? -900f : 900f;
+            float y = 200f;
 
             var activePos = new Vector2(activeX, y);
             var restingPos = new Vector2(restingX, y);
@@ -968,13 +1054,16 @@ namespace APBN
             var sprite = CharacterPoseSprite(name, null);
             if (sprite != null)
             {
+                var nativeSize = sprite.rect.size;
+                rt.sizeDelta = nativeSize;
                 var art = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 art.transform.SetParent(root.transform, false);
                 var artRt = (RectTransform)art.transform;
-                artRt.sizeDelta = new Vector2(560, 840);
+                artRt.sizeDelta = nativeSize;
                 artRt.anchoredPosition = Vector2.zero;
                 var img = art.GetComponent<Image>();
                 img.sprite = sprite;
+                img.SetNativeSize();
                 img.preserveAspect = true;
                 img.raycastTarget = false;
             }
