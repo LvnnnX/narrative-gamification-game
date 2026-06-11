@@ -85,7 +85,7 @@ namespace APBN
             portraitImage.sprite = sprite;
             portraitImage.SetNativeSize();
             portraitImage.preserveAspect = true;
-            var displaySize = sprite.rect.size * 1.5f;
+            var displaySize = CharacterDisplaySizeForName(characterName, sprite);
             var portraitRt = portraitImage.transform as RectTransform;
             if (portraitRt != null) portraitRt.sizeDelta = displaySize;
             if (rt == null) rt = (RectTransform)transform;
@@ -215,5 +215,22 @@ namespace APBN
         }
 
         private static float EaseOutCubic(float t) => 1f - Mathf.Pow(1f - t, 3f);
+
+        /// <summary>
+        /// Per-character display size based on native sprite size and per-character XY scale.
+        /// Agus:  scaleX=1.0, scaleY=2.5
+        /// Ayu:   scaleX=2.0, scaleY=1.25
+        /// Nenek: scaleX=1.5, scaleY=2.5
+        /// Others: uniform 1.5x
+        /// </summary>
+        private static Vector2 CharacterDisplaySizeForName(string name, Sprite sprite)
+        {
+            var native = sprite.rect.size;
+            var lower = (name ?? "").ToLowerInvariant();
+            if (lower.Contains("agus"))  return new Vector2(native.x * 1.0f,  native.y * 2.5f);
+            if (lower.Contains("ayu"))   return new Vector2(native.x * 2.0f,  native.y * 1.25f);
+            if (lower.Contains("nenek") || lower.Contains("dadong")) return new Vector2(native.x * 1.5f, native.y * 2.5f);
+            return native * 1.5f;
+        }
     }
 }

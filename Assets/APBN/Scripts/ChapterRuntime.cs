@@ -1051,6 +1051,26 @@ namespace APBN
             return "duduk";
         }
 
+        /// <summary>
+        /// Per-character display size override.
+        /// Agus:  X=1.0, Y=2.5  (native width × 1.0, native height × 2.5)
+        /// Ayu:   X=2.0, Y=1.25
+        /// Nenek: X=1.5, Y=2.5
+        /// All others: legacy 1.5× uniform scale.
+        /// </summary>
+        private static Vector2 CharacterDisplaySize(string name, Sprite sprite)
+        {
+            var slug = CharacterPortraitSlug(name);
+            var native = sprite.rect.size;
+            switch (slug)
+            {
+                case "agus":  return new Vector2(native.x * 1.0f,  native.y * 2.5f);
+                case "ayu":   return new Vector2(native.x * 2.0f,  native.y * 1.25f);
+                case "nenek": return new Vector2(native.x * 1.5f,  native.y * 2.5f);
+                default:      return native * 1.5f;
+            }
+        }
+
         private static bool HasAny(string value, params string[] needles)
         {
             foreach (var needle in needles)
@@ -1082,7 +1102,7 @@ namespace APBN
             var sprite = CharacterPoseSprite(name, null);
             if (sprite != null)
             {
-                var displaySize = sprite.rect.size * 1.5f;
+                var displaySize = CharacterDisplaySize(name, sprite);
                 rt.sizeDelta = displaySize;
                 var art = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 art.transform.SetParent(root.transform, false);
