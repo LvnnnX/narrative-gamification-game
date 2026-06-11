@@ -228,7 +228,7 @@ namespace APBN
         {
             var native = sprite.rect.size;
             var lower = (name ?? "").ToLowerInvariant();
-            if (lower.Contains("agus"))  return new Vector2(native.x * 1.0f,  native.y * 2.5f);
+            if (lower.Contains("agus"))  return new Vector2(native.x * 2.5f,  native.y * 2.5f);
             if (lower.Contains("ayu"))   return new Vector2(native.x * 2.0f,  native.y * 1.25f);
             if (lower.Contains("nenek") || lower.Contains("dadong")) return new Vector2(native.x * 1.5f, native.y * 2.5f);
             return native * 1.5f;
