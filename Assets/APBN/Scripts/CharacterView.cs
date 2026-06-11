@@ -238,7 +238,7 @@ namespace APBN
                 if      (poseName.Contains("belakang"))  { scaleX = 3.017f; scaleY = 1.671f; }
                 else if (poseName.Contains("berjalan"))  { scaleX = 2.634f; scaleY = 1.707f; }
                 else if (poseName.Contains("bingung"))   { scaleX = 3.195f; scaleY = 1.654f; }
-                else if (poseName.Contains("dapat_ide") || poseName.Contains("dapat ide")) { scaleX = 2.259f; scaleY = 1.584f; }
+                else if (poseName.Contains("dapat_ide") || poseName.Contains("dapat ide")) { scaleX = 1.1295f; scaleY = 0.792f; }
                 else if (poseName.Contains("sabar"))     { scaleX = 3.253f; scaleY = 1.604f; }
                 else if (poseName.Contains("senyum"))    { scaleX = 3.176f; scaleY = 1.604f; }
                 else                                     { scaleX = 3.121f; scaleY = 1.654f; } // berdiri
