@@ -131,6 +131,9 @@ namespace APBN
                             view.SetVisualState(CharacterView.State.Offscreen);
                         return;
                     }
+                    StartCoroutine(ShowTitleCardThenDialog());
+                    return;
+                }
                 ShowPrologLine();
                 return;
             }
@@ -810,6 +813,13 @@ namespace APBN
             bgImage.sprite = sprite;
             bgImage.color = sprite != null ? Color.white : LocationPalette.BgColor(location);
             bgImage.preserveAspect = true;
+            // Scale BG X to 1.2 for wider coverage
+            var bgRt = bgImage.transform as RectTransform;
+            if (bgRt != null)
+            {
+                var s = bgRt.localScale;
+                bgRt.localScale = new Vector3(1.2f, s.y, s.z);
+            }
         }
         public void NextChapter()
         {
