@@ -232,18 +232,18 @@ namespace APBN
 
             if (lower.Contains("agus") && !lower.Contains("ayah") && !lower.Contains("ibu"))
             {
-                // Agus: X=1.2, Y=2.21 (verified in Unity)
-                scaleX = 1.2f; scaleY = 2.21f;
+                // Agus: X=1.2*1.5=1.8, Y=2.21 (verified in Unity)
+                scaleX = 1.8f; scaleY = 2.21f;
             }
             else if (lower.Contains("ayu"))
             {
-                // Ayu: canvas 239x404, same scale as Agus for consistency
-                scaleX = 1.2f; scaleY = 2.21f;
+                // Ayu: canvas 239x404
+                scaleX = 1.8f; scaleY = 2.21f;
             }
             else if (lower.Contains("nenek") || lower.Contains("dadong"))
             {
-                // Nenek: canvas 252x391, same scale as Agus for consistency
-                scaleX = 1.2f; scaleY = 2.21f;
+                // Nenek: canvas 252x391
+                scaleX = 1.8f; scaleY = 2.21f;
             }
             else
             {
