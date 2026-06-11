@@ -83,8 +83,7 @@ namespace APBN
             if (portraitImage == null) portraitImage = transform.Find("Portrait")?.GetComponent<Image>();
             if (portraitImage == null) return;
             portraitImage.sprite = sprite;
-            portraitImage.SetNativeSize();
-            portraitImage.preserveAspect = true;
+            portraitImage.preserveAspect = false;
             var displaySize = CharacterView.DisplaySize(characterName, sprite);
             var portraitRt = portraitImage.transform as RectTransform;
             if (portraitRt != null) portraitRt.sizeDelta = displaySize;

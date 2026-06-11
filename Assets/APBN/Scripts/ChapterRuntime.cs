@@ -1099,9 +1099,8 @@ namespace APBN
                 artRt.anchoredPosition = Vector2.zero;
                 var img = art.GetComponent<Image>();
                 img.sprite = sprite;
-                img.SetNativeSize();
                 artRt.sizeDelta = displaySize;
-                img.preserveAspect = true;
+                img.preserveAspect = false;
                 img.raycastTarget = false;
             }
             else
