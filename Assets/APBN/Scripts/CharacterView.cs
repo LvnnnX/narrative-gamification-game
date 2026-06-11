@@ -219,7 +219,8 @@ namespace APBN
         /// <summary>
         /// Single source of truth for per-character display size.
         /// Called by both CharacterView.SetPortraitSprite and ChapterRuntime.AddCharacter.
-        /// Target height: 960px (half of 1920px canvas). Scale preserves aspect ratio per pose.
+        /// Target: 540px wide (half of 1080px canvas X), 640px tall (one third of 1920px canvas Y).
+        /// scaleX and scaleY are calculated per pose to fill the target exactly.
         /// </summary>
         public static Vector2 DisplaySize(string name, Sprite sprite)
         {
@@ -229,42 +230,38 @@ namespace APBN
 
             if (lower.Contains("agus") && !lower.Contains("ayah") && !lower.Contains("ibu"))
             {
-                // Agus per-pose scale (target height 960px)
                 var poseName = sprite.name.ToLowerInvariant();
-                if      (poseName.Contains("bacabuku"))     { scaleX = 2.474f; scaleY = 2.474f; }
-                else if (poseName.Contains("belakang"))     { scaleX = 2.540f; scaleY = 2.540f; }
-                else if (poseName.Contains("berjalan"))     { scaleX = 2.533f; scaleY = 2.533f; }
-                else if (poseName.Contains("bingung"))      { scaleX = 2.546f; scaleY = 2.546f; }
-                else if (poseName.Contains("sedih"))        { scaleX = 2.553f; scaleY = 2.553f; }
-                else if (poseName.Contains("semangat"))     { scaleX = 2.553f; scaleY = 2.553f; }
-                else                                        { scaleX = 2.520f; scaleY = 2.520f; } // berdiri fallback
+                if      (poseName.Contains("bacabuku"))  { scaleX = 2.559f; scaleY = 1.649f; }
+                else if (poseName.Contains("belakang"))  { scaleX = 3.103f; scaleY = 1.693f; }
+                else if (poseName.Contains("berjalan"))  { scaleX = 2.647f; scaleY = 1.689f; }
+                else if (poseName.Contains("bingung"))   { scaleX = 2.559f; scaleY = 1.698f; }
+                else if (poseName.Contains("sedih"))     { scaleX = 2.784f; scaleY = 1.702f; }
+                else if (poseName.Contains("semangat"))  { scaleX = 2.827f; scaleY = 1.702f; }
+                else                                     { scaleX = 3.068f; scaleY = 1.680f; } // berdiri
             }
             else if (lower.Contains("ayu"))
             {
-                // Ayu per-pose scale (target height 720px = 0.75 x 960px half-screen)
                 var poseName = sprite.name.ToLowerInvariant();
-                if      (poseName.Contains("belakang"))     { scaleX = 1.880f; scaleY = 1.880f; }
-                else if (poseName.Contains("berjalan"))     { scaleX = 1.920f; scaleY = 1.920f; }
-                else if (poseName.Contains("bingung"))      { scaleX = 1.860f; scaleY = 1.860f; }
-                else if (poseName.Contains("dapat_ide") || poseName.Contains("dapat ide")) { scaleX = 1.782f; scaleY = 1.782f; }
-                else if (poseName.Contains("sabar"))        { scaleX = 1.805f; scaleY = 1.805f; }
-                else if (poseName.Contains("senyum"))       { scaleX = 1.805f; scaleY = 1.805f; }
-                else                                        { scaleX = 1.860f; scaleY = 1.860f; } // berdiri fallback
+                if      (poseName.Contains("belakang"))  { scaleX = 3.017f; scaleY = 1.671f; }
+                else if (poseName.Contains("berjalan"))  { scaleX = 2.634f; scaleY = 1.707f; }
+                else if (poseName.Contains("bingung"))   { scaleX = 3.195f; scaleY = 1.654f; }
+                else if (poseName.Contains("dapat_ide") || poseName.Contains("dapat ide")) { scaleX = 2.259f; scaleY = 1.584f; }
+                else if (poseName.Contains("sabar"))     { scaleX = 3.253f; scaleY = 1.604f; }
+                else if (poseName.Contains("senyum"))    { scaleX = 3.176f; scaleY = 1.604f; }
+                else                                     { scaleX = 3.121f; scaleY = 1.654f; } // berdiri
             }
             else if (lower.Contains("nenek") || lower.Contains("dadong"))
             {
-                // Nenek per-pose scale (target height 720px, scaleX = scaleY * 1.2)
                 var poseName = sprite.name.ToLowerInvariant();
-                if      (poseName.Contains("bawacanang"))   { scaleX = 2.209f; scaleY = 1.841f; }
-                else if (poseName.Contains("belakang"))     { scaleX = 2.286f; scaleY = 1.905f; }
-                else if (poseName.Contains("berjalan"))     { scaleX = 2.298f; scaleY = 1.915f; }
-                else if (poseName.Contains("taruhkopi"))    { scaleX = 2.400f; scaleY = 2.000f; }
-                else if (poseName.Contains("terharu"))      { scaleX = 2.268f; scaleY = 1.890f; }
-                else                                        { scaleX = 2.227f; scaleY = 1.856f; } // senang fallback
+                if      (poseName.Contains("bawacanang")) { scaleX = 2.298f; scaleY = 1.637f; }
+                else if (poseName.Contains("belakang"))   { scaleX = 3.068f; scaleY = 1.693f; }
+                else if (poseName.Contains("berjalan"))   { scaleX = 2.609f; scaleY = 1.702f; }
+                else if (poseName.Contains("taruhkopi"))  { scaleX = 2.143f; scaleY = 1.778f; }
+                else if (poseName.Contains("terharu"))    { scaleX = 3.354f; scaleY = 1.680f; }
+                else                                      { scaleX = 3.068f; scaleY = 1.649f; } // senang
             }
             else
             {
-                // Karakter lain: uniform 1.5x
                 return native * 1.5f;
             }
 
