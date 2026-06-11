@@ -85,7 +85,7 @@ namespace APBN
             portraitImage.sprite = sprite;
             portraitImage.SetNativeSize();
             portraitImage.preserveAspect = true;
-            var displaySize = CharacterDisplaySizeForName(characterName, sprite);
+            var displaySize = CharacterView.DisplaySize(characterName, sprite);
             var portraitRt = portraitImage.transform as RectTransform;
             if (portraitRt != null) portraitRt.sizeDelta = displaySize;
             if (rt == null) rt = (RectTransform)transform;
@@ -217,13 +217,14 @@ namespace APBN
         private static float EaseOutCubic(float t) => 1f - Mathf.Pow(1f - t, 3f);
 
         /// <summary>
-        /// Per-character display size based on native sprite size and per-character XY scale.
+        /// Single source of truth for per-character display size.
+        /// Called by both CharacterView.SetPortraitSprite and ChapterRuntime.AddCharacter.
         /// Agus:  scaleX=1.0, scaleY=2.5
         /// Ayu:   scaleX=2.0, scaleY=1.25
         /// Nenek: scaleX=1.5, scaleY=2.5
         /// Others: uniform 1.5x
         /// </summary>
-        private static Vector2 CharacterDisplaySizeForName(string name, Sprite sprite)
+        public static Vector2 DisplaySize(string name, Sprite sprite)
         {
             var native = sprite.rect.size;
             var lower = (name ?? "").ToLowerInvariant();
