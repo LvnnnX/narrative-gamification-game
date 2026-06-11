@@ -229,14 +229,8 @@ namespace APBN
 
             if (lower.Contains("agus") && !lower.Contains("ayah") && !lower.Contains("ibu"))
             {
-                var poseName = sprite.name.ToLowerInvariant();
-                if      (poseName.Contains("bacabuku"))  { scaleX = 2.559f; scaleY = 1.649f; }
-                else if (poseName.Contains("belakang"))  { scaleX = 3.103f; scaleY = 1.693f; }
-                else if (poseName.Contains("berjalan"))  { scaleX = 2.647f; scaleY = 1.689f; }
-                else if (poseName.Contains("bingung"))   { scaleX = 2.559f; scaleY = 1.698f; }
-                else if (poseName.Contains("sedih"))     { scaleX = 2.784f; scaleY = 1.702f; }
-                else if (poseName.Contains("semangat"))  { scaleX = 2.827f; scaleY = 1.702f; }
-                else                                     { scaleX = 3.068f; scaleY = 1.680f; } // berdiri
+                // Agus: X=1.2, Y=2.21 (verified in Unity)
+                scaleX = 1.2f; scaleY = 2.21f;
             }
             else if (lower.Contains("ayu"))
             {
