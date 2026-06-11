@@ -218,8 +218,11 @@ namespace APBN
         /// <summary>
         /// Single source of truth for per-character display size.
         /// Called by both CharacterView.SetPortraitSprite and ChapterRuntime.AddCharacter.
-        /// Target: 540px wide (half of 1080px canvas X), 640px tall (one third of 1920px canvas Y).
-        /// scaleX and scaleY are calculated per pose to fill the target exactly.
+        /// All poses per character now have identical canvas size (padded to largest pose):
+        ///   Agus:  211x388px canvas -> uniform scale X=1.2 Y=2.21 (verified in Unity)
+        ///   Ayu:   239x404px canvas -> uniform scale applied
+        ///   Nenek: 252x391px canvas -> uniform scale applied
+        /// scaleX and scaleY applied uniformly per character (no per-pose branching needed).
         /// </summary>
         public static Vector2 DisplaySize(string name, Sprite sprite)
         {
@@ -234,24 +237,13 @@ namespace APBN
             }
             else if (lower.Contains("ayu"))
             {
-                var poseName = sprite.name.ToLowerInvariant();
-                if      (poseName.Contains("belakang"))  { scaleX = 3.017f; scaleY = 1.671f; }
-                else if (poseName.Contains("berjalan"))  { scaleX = 2.634f; scaleY = 1.707f; }
-                else if (poseName.Contains("bingung"))   { scaleX = 3.195f; scaleY = 1.654f; }
-                else if (poseName.Contains("dapat_ide") || poseName.Contains("dapat ide")) { scaleX = 1.1295f; scaleY = 0.792f; }
-                else if (poseName.Contains("sabar"))     { scaleX = 3.253f; scaleY = 1.604f; }
-                else if (poseName.Contains("senyum"))    { scaleX = 3.176f; scaleY = 1.604f; }
-                else                                     { scaleX = 3.121f; scaleY = 1.654f; } // berdiri
+                // Ayu: canvas 239x404, same scale as Agus for consistency
+                scaleX = 1.2f; scaleY = 2.21f;
             }
             else if (lower.Contains("nenek") || lower.Contains("dadong"))
             {
-                var poseName = sprite.name.ToLowerInvariant();
-                if      (poseName.Contains("bawacanang")) { scaleX = 2.298f; scaleY = 1.637f; }
-                else if (poseName.Contains("belakang"))   { scaleX = 3.068f; scaleY = 1.693f; }
-                else if (poseName.Contains("berjalan"))   { scaleX = 2.609f; scaleY = 1.702f; }
-                else if (poseName.Contains("taruhkopi"))  { scaleX = 2.143f; scaleY = 1.778f; }
-                else if (poseName.Contains("terharu"))    { scaleX = 3.354f; scaleY = 1.680f; }
-                else                                      { scaleX = 3.068f; scaleY = 1.649f; } // senang
+                // Nenek: canvas 252x391, same scale as Agus for consistency
+                scaleX = 1.2f; scaleY = 2.21f;
             }
             else
             {
