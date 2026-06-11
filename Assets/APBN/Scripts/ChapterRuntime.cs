@@ -128,12 +128,9 @@ namespace APBN
                         if (typeRoutine != null) StopCoroutine(typeRoutine);
                         typeRoutine = StartCoroutine(TypeText(currentFullText));
                         foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                            view.SetVisualState(CharacterView.State.Resting);
+                            view.SetVisualState(CharacterView.State.Offscreen);
                         return;
                     }
-                    StartCoroutine(ShowTitleCardThenDialog());
-                    return;
-                }
                 ShowPrologLine();
                 return;
             }
@@ -270,7 +267,7 @@ namespace APBN
             branchBtn3Text.text = chapter.dialogBranch.choices[2].label;
             branchChoiceRoot.SetActive(true);
             foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                view.SetVisualState(CharacterView.State.Resting);
+                view.SetVisualState(CharacterView.State.Offscreen);
         }
 
         public void OnBranchChoice(int idx)
@@ -397,8 +394,9 @@ namespace APBN
             var baseName = BaseSpeakerName(speakerName);
             if (string.IsNullOrEmpty(baseName))
             {
+                // Narrator line — hide all characters
                 for (int i = 0; i < views.Length; i++)
-                    views[i].SetVisualState(i < 2 ? CharacterView.State.Resting : CharacterView.State.Offscreen);
+                    views[i].SetVisualState(CharacterView.State.Offscreen);
                 return;
             }
             CharacterView.Side? activeSide = null;
@@ -415,7 +413,7 @@ namespace APBN
                     v.SetVisualState(CharacterView.State.Active);
                 }
                 else if (activeSide.HasValue && v.side == activeSide.Value) v.SetVisualState(CharacterView.State.Offscreen);
-                else v.SetVisualState(CharacterView.State.Resting);
+                else v.SetVisualState(CharacterView.State.Offscreen);
             }
         }
 
