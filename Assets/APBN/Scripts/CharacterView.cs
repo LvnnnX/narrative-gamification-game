@@ -253,14 +253,14 @@ namespace APBN
             }
             else if (lower.Contains("nenek") || lower.Contains("dadong"))
             {
-                // Nenek per-pose scale (target height 960px)
+                // Nenek per-pose scale (target height 720px = 0.75 x 960px half-screen)
                 var poseName = sprite.name.ToLowerInvariant();
-                if      (poseName.Contains("bawacanang"))   { scaleX = 2.455f; scaleY = 2.455f; }
-                else if (poseName.Contains("belakang"))     { scaleX = 2.540f; scaleY = 2.540f; }
-                else if (poseName.Contains("berjalan"))     { scaleX = 2.553f; scaleY = 2.553f; }
-                else if (poseName.Contains("taruhkopi"))    { scaleX = 2.667f; scaleY = 2.667f; }
-                else if (poseName.Contains("terharu"))      { scaleX = 2.520f; scaleY = 2.520f; }
-                else                                        { scaleX = 2.474f; scaleY = 2.474f; } // senang fallback
+                if      (poseName.Contains("bawacanang"))   { scaleX = 1.841f; scaleY = 1.841f; }
+                else if (poseName.Contains("belakang"))     { scaleX = 1.905f; scaleY = 1.905f; }
+                else if (poseName.Contains("berjalan"))     { scaleX = 1.915f; scaleY = 1.915f; }
+                else if (poseName.Contains("taruhkopi"))    { scaleX = 2.000f; scaleY = 2.000f; }
+                else if (poseName.Contains("terharu"))      { scaleX = 1.890f; scaleY = 1.890f; }
+                else                                        { scaleX = 1.856f; scaleY = 1.856f; } // senang fallback
             }
             else
             {
