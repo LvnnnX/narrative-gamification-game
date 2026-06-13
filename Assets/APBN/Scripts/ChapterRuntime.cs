@@ -45,6 +45,7 @@ namespace APBN
         private int dialogIndex;
         private int filledCount;
         private int chapterIndex;
+        private bool branchCorrectionPending;
         private enum Phase { Prolog, AyahNote, Title, Branch, Dialog, Puzzle, Epilog, Complete }
         private Phase phase;
 
@@ -60,8 +61,25 @@ namespace APBN
         {
             Time.timeScale = 1f; // safety: reset from pause/transition edge cases
             chapterIndex = index;
+            if (chapterJsonFiles == null || chapterJsonFiles.Length == 0)
+            {
+                Debug.LogError("No chapter JSON assets assigned to ChapterRuntime.");
+                return;
+            }
+            index = Mathf.Clamp(index, 0, chapterJsonFiles.Length - 1);
+            if (chapterJsonFiles[index] == null)
+            {
+                Debug.LogError($"Missing chapter JSON asset at index {index}.");
+                return;
+            }
             chapter = JsonUtility.FromJson<ChapterJsonData>(chapterJsonFiles[index].text);
+            if (chapter == null)
+            {
+                Debug.LogError($"Unable to parse chapter JSON at index {index}.");
+                return;
+            }
             dialogIndex = 0;
+            branchCorrectionPending = false;
             filledCount = 0;
             titleText.text = $"Chapter {chapter.chapterId} — {chapter.title}";
             UpdateChapterProgressLabel();
@@ -110,7 +128,7 @@ namespace APBN
                         if (typeRoutine != null) StopCoroutine(typeRoutine);
                         typeRoutine = StartCoroutine(TypeText(currentFullText));
                         foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                            view.SetVisualState(CharacterView.State.Resting);
+                            view.SetVisualState(CharacterView.State.Offscreen);
                         return;
                     }
                     StartCoroutine(ShowTitleCardThenDialog());
@@ -130,6 +148,14 @@ namespace APBN
             {
                 dialogIndex++;
                 ShowEpilogLine();
+                return;
+            }
+
+            if (branchCorrectionPending)
+            {
+                branchCorrectionPending = false;
+                dialogIndex = 0;
+                ShowDialog();
                 return;
             }
 
@@ -244,7 +270,7 @@ namespace APBN
             branchBtn3Text.text = chapter.dialogBranch.choices[2].label;
             branchChoiceRoot.SetActive(true);
             foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
-                view.SetVisualState(CharacterView.State.Resting);
+                view.SetVisualState(CharacterView.State.Offscreen);
         }
 
         public void OnBranchChoice(int idx)
@@ -263,9 +289,11 @@ namespace APBN
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
-            // After branch, continue to normal dialog
+            // Keep the correction visible until the player taps Lanjut, then continue
+            // to the first normal dialog line without skipping introDialog[0].
             phase = Phase.Dialog;
             dialogIndex = 0;
+            branchCorrectionPending = true;
         }
 
         public void BranchChoice0() => OnBranchChoice(0);
@@ -369,8 +397,9 @@ namespace APBN
             var baseName = BaseSpeakerName(speakerName);
             if (string.IsNullOrEmpty(baseName))
             {
+                // Narrator line — hide all characters
                 for (int i = 0; i < views.Length; i++)
-                    views[i].SetVisualState(i < 2 ? CharacterView.State.Resting : CharacterView.State.Offscreen);
+                    views[i].SetVisualState(CharacterView.State.Offscreen);
                 return;
             }
             CharacterView.Side? activeSide = null;
@@ -387,7 +416,7 @@ namespace APBN
                     v.SetVisualState(CharacterView.State.Active);
                 }
                 else if (activeSide.HasValue && v.side == activeSide.Value) v.SetVisualState(CharacterView.State.Offscreen);
-                else v.SetVisualState(CharacterView.State.Resting);
+                else v.SetVisualState(CharacterView.State.Offscreen);
             }
         }
 
@@ -784,6 +813,13 @@ namespace APBN
             bgImage.sprite = sprite;
             bgImage.color = sprite != null ? Color.white : LocationPalette.BgColor(location);
             bgImage.preserveAspect = true;
+            // Scale BG X to 1.2 for wider coverage
+            var bgRt = bgImage.transform as RectTransform;
+            if (bgRt != null)
+            {
+                var s = bgRt.localScale;
+                bgRt.localScale = new Vector3(1.2f, s.y, s.z);
+            }
         }
         public void NextChapter()
         {
@@ -1039,7 +1075,7 @@ namespace APBN
             var sprite = CharacterPoseSprite(name, null);
             if (sprite != null)
             {
-                var displaySize = sprite.rect.size * 1.5f;
+                var displaySize = CharacterView.DisplaySize(name, sprite);
                 rt.sizeDelta = displaySize;
                 var art = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
                 art.transform.SetParent(root.transform, false);
@@ -1048,9 +1084,8 @@ namespace APBN
                 artRt.anchoredPosition = Vector2.zero;
                 var img = art.GetComponent<Image>();
                 img.sprite = sprite;
-                img.SetNativeSize();
                 artRt.sizeDelta = displaySize;
-                img.preserveAspect = true;
+                img.preserveAspect = false;
                 img.raycastTarget = false;
             }
             else

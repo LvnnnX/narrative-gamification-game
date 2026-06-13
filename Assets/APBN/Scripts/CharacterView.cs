@@ -83,9 +83,8 @@ namespace APBN
             if (portraitImage == null) portraitImage = transform.Find("Portrait")?.GetComponent<Image>();
             if (portraitImage == null) return;
             portraitImage.sprite = sprite;
-            portraitImage.SetNativeSize();
-            portraitImage.preserveAspect = true;
-            var displaySize = sprite.rect.size * 1.5f;
+            portraitImage.preserveAspect = false;
+            var displaySize = CharacterView.DisplaySize(characterName, sprite);
             var portraitRt = portraitImage.transform as RectTransform;
             if (portraitRt != null) portraitRt.sizeDelta = displaySize;
             if (rt == null) rt = (RectTransform)transform;
@@ -215,5 +214,43 @@ namespace APBN
         }
 
         private static float EaseOutCubic(float t) => 1f - Mathf.Pow(1f - t, 3f);
+
+        /// <summary>
+        /// Single source of truth for per-character display size.
+        /// Called by both CharacterView.SetPortraitSprite and ChapterRuntime.AddCharacter.
+        /// All poses per character now have identical canvas size (padded to largest pose):
+        ///   Agus:  211x388px canvas -> uniform scale X=1.2 Y=2.21 (verified in Unity)
+        ///   Ayu:   239x404px canvas -> uniform scale applied
+        ///   Nenek: 252x391px canvas -> uniform scale applied
+        /// scaleX and scaleY applied uniformly per character (no per-pose branching needed).
+        /// </summary>
+        public static Vector2 DisplaySize(string name, Sprite sprite)
+        {
+            var native = sprite.rect.size;
+            var lower = (name ?? "").ToLowerInvariant();
+            float scaleX, scaleY;
+
+            if (lower.Contains("agus") && !lower.Contains("ayah") && !lower.Contains("ibu"))
+            {
+                // Agus: X=1.2*1.5=1.8, Y=2.21 (verified in Unity)
+                scaleX = 1.8f; scaleY = 2.21f;
+            }
+            else if (lower.Contains("ayu"))
+            {
+                // Ayu: canvas 239x404
+                scaleX = 1.8f; scaleY = 2.21f;
+            }
+            else if (lower.Contains("nenek") || lower.Contains("dadong"))
+            {
+                // Nenek: canvas 252x391
+                scaleX = 1.8f; scaleY = 2.21f;
+            }
+            else
+            {
+                return native * 1.5f;
+            }
+
+            return new Vector2(native.x * scaleX, native.y * scaleY);
+        }
     }
 }

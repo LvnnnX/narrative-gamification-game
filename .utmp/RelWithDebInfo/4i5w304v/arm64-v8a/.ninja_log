@@ -1,0 +1,12 @@
+# ninja log v5
+128	505	8026361684839668	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	2a73bfb477c5da1c
+507	873	8026361688498192	C:/Coding/Python/Gamification-Game/narrative-gamification-game/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4i5w304v/obj/arm64-v8a/libswappywrapper.so	c19b38d0d0786237
+65	1633	8026361696178376	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	c146d6f8aca01774
+40	1647	8026361696244633	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	68e4f0deef4ef753
+1	1672	8026361696540210	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	9fa0a257c876f11e
+84	1677	8026361696597175	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	27d3e176bfac570f
+52	1732	8026361697165043	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	4e4c4cff7a78d6e4
+111	1803	8026361697890206	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	683898703448ea20
+28	1933	8026361699204386	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	f1bfc8b1ccba02bb
+12	2016	8026361700007745	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	9023155571ed577e
+2017	2276	8026361702640111	C:/Coding/Python/Gamification-Game/narrative-gamification-game/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/4i5w304v/obj/arm64-v8a/libgame.so	2cd7fe051d1a8500
