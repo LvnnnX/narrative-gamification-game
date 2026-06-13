@@ -890,22 +890,7 @@ namespace APBN
         }
 
 
-        private static string CharacterPortraitSlug(string name)
-        {
-            if (string.IsNullOrWhiteSpace(name)) return "agus";
-            var lower = name.ToLowerInvariant();
-            // Order matters: more specific names first.
-            if (lower.Contains("ibu agus") || lower.Contains("mama agus") || lower.Contains("ibu")) return "ibu_agus";
-            if (lower.Contains("ayah")) return "ayah_agus";
-            if (lower.Contains("pak made")) return "pak_made";
-            if (lower.Contains("dadong") || lower.Contains("nenek")) return "nenek";
-            if (lower.Contains("ayu")) return "ayu";
-            if (lower.Contains("agus")) return "agus";
-            if (lower.Contains("anak")) return "anak";
-            if (lower.Contains("pedagang")) return "pedagang";
-            if (lower.Contains("warga")) return "agus"; // neutral fallback, no dedicated art yet
-            return lower.Replace(" ", "_");
-        }
+        private static string CharacterPortraitSlug(string name) => CharacterAssets.PortraitSlug(name);
 
         private static Sprite CharacterPoseSprite(string speakerName, string emotion)
         {

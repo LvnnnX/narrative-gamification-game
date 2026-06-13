@@ -117,21 +117,7 @@ namespace APBN.EditorTools
             }
         }
 
-        private static string CharacterPortraitSlug(string speaker)
-        {
-            if (string.IsNullOrWhiteSpace(speaker)) return "agus";
-            var lower = speaker.ToLowerInvariant();
-            if (lower.Contains("ibu agus") || lower.Contains("mama agus") || lower.Contains("ibu")) return "ibu_agus";
-            if (lower.Contains("ayah")) return "ayah_agus";
-            if (lower.Contains("pak made")) return "pak_made";
-            if (lower.Contains("dadong") || lower.Contains("nenek")) return "nenek";
-            if (lower.Contains("ayu")) return "ayu";
-            if (lower.Contains("agus")) return "agus";
-            if (lower.Contains("anak")) return "anak";
-            if (lower.Contains("pedagang")) return "pedagang";
-            if (lower.Contains("warga")) return "agus";
-            return lower.Replace(" ", "_");
-        }
+        private static string CharacterPortraitSlug(string speaker) => CharacterAssets.PortraitSlug(speaker);
 
         private static void CheckDuplicate(string path, string field, string[] values, List<string> issues)
         {
