@@ -1,0 +1,8 @@
+C:/Coding/Python/Gamification-Game/narrative-gamification-game/.utmp/RelWithDebInfo/4i5w304v/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Coding/Python/Gamification-Game/narrative-gamification-game/.utmp/RelWithDebInfo/4i5w304v/arm64-v8a/CMakeFiles/rebuild_cache.dir
+C:/Coding/Python/Gamification-Game/narrative-gamification-game/.utmp/RelWithDebInfo/4i5w304v/arm64-v8a/GameActivity/CMakeFiles/game.dir
+C:/Coding/Python/Gamification-Game/narrative-gamification-game/.utmp/RelWithDebInfo/4i5w304v/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+C:/Coding/Python/Gamification-Game/narrative-gamification-game/.utmp/RelWithDebInfo/4i5w304v/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir
+C:/Coding/Python/Gamification-Game/narrative-gamification-game/.utmp/RelWithDebInfo/4i5w304v/arm64-v8a/FramePacing/CMakeFiles/swappywrapper.dir
+C:/Coding/Python/Gamification-Game/narrative-gamification-game/.utmp/RelWithDebInfo/4i5w304v/arm64-v8a/FramePacing/CMakeFiles/edit_cache.dir
+C:/Coding/Python/Gamification-Game/narrative-gamification-game/.utmp/RelWithDebInfo/4i5w304v/arm64-v8a/FramePacing/CMakeFiles/rebuild_cache.dir
