@@ -93,7 +93,7 @@ namespace APBN.EditorTools
 
         private static void CheckLocationBackground(string path, string location, List<string> issues)
         {
-            var slug = BackgroundSlug(location);
+            var slug = LocationPalette.LocationSlug(location);
 
             if (string.IsNullOrEmpty(slug))
             {
@@ -104,48 +104,6 @@ namespace APBN.EditorTools
             var assetPath = $"Assets/Resources/APBN/Backgrounds/bg_{slug}.png";
             if (!File.Exists(assetPath))
                 issues.Add($"{path}: missing background {assetPath}.");
-        }
-
-        private static string BackgroundSlug(string location)
-        {
-            return location switch
-            {
-                "rumah lama Agus" => "rumah_lama_agus",
-                "rumah lama Agus, hujan" => "rumah_lama_agus",
-                "rumah kota lama Agus" => "rumah_lama_agus",
-                "depan rumah Nenek" => "depan_rumah_nenek",
-                "kamar lama ayah" => "kamar_ayah_nostalgia",
-                "kamar ayah, sore" => "kamar_ayah_nostalgia",
-                "kamar ayah, malam" => "kamar_ayah_malam",
-                "kamar ayah, malam, hujan" => "kamar_ayah_malam",
-                "paon/dapur" => "paon_dapur",
-                "paon (dapur)" => "paon_dapur",
-                "dapur" => "paon_dapur",
-                "natah rumah" => "natah_pagi",
-                "halaman rumah" => "natah_pagi",
-                "natah" => "natah_pagi",
-                "natah pagi" => "natah_pagi",
-                "natah, rumah Nenek" => "natah_pagi",
-                "pasar desa" => "pasar_desa",
-                "bale banjar" => "bale_banjar",
-                "banjar" => "bale_banjar",
-                "natah sore hari" => "natah_sore_hari",
-                "natah, sore" => "natah_sore_hari",
-                "natah malam" => "natah_sore_hari",
-                "sungai" => "natah_sore_hari",
-                "area banten" => "merajan",
-                "pura desa" => "merajan",
-                "merajan" => "merajan",
-                "rumah tetangga" => "rumah_tetangga",
-                "jalan desa" => "jalan_desa",
-                "jalan menuju rumah tetangga" => "jalan_desa",
-                "teras rumah" => "teras_rumah",
-                "teras rumah Nenek" => "teras_rumah",
-                "teras malam" => "teras_rumah",
-                "teras malam → natah pagi" => "teras_rumah",
-                "rumah Nenek + epilog" => "rumah_nenek_epilog",
-                _ => string.Empty
-            };
         }
 
         private static void CheckDialogAssets(string path, DialogLine[] lines, List<string> issues)
@@ -159,21 +117,7 @@ namespace APBN.EditorTools
             }
         }
 
-        private static string CharacterPortraitSlug(string speaker)
-        {
-            if (string.IsNullOrWhiteSpace(speaker)) return "agus";
-            var lower = speaker.ToLowerInvariant();
-            if (lower.Contains("ibu agus") || lower.Contains("mama agus") || lower.Contains("ibu")) return "ibu_agus";
-            if (lower.Contains("ayah")) return "ayah_agus";
-            if (lower.Contains("pak made")) return "pak_made";
-            if (lower.Contains("dadong") || lower.Contains("nenek")) return "nenek";
-            if (lower.Contains("ayu")) return "ayu";
-            if (lower.Contains("agus")) return "agus";
-            if (lower.Contains("anak")) return "anak";
-            if (lower.Contains("pedagang")) return "pedagang";
-            if (lower.Contains("warga")) return "agus";
-            return lower.Replace(" ", "_");
-        }
+        private static string CharacterPortraitSlug(string speaker) => CharacterAssets.PortraitSlug(speaker);
 
         private static void CheckDuplicate(string path, string field, string[] values, List<string> issues)
         {

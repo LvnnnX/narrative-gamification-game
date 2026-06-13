@@ -28,7 +28,13 @@ namespace APBN
             return tex == null ? null : Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
         }
 
-        private static string LocationSlug(string location)
+        /// <summary>
+        /// Canonical location -> background-resource slug map. Editor validators
+        /// (APBNDataValidator, APBNQaReport) call this so there is one source of
+        /// truth for which backgrounds a location can resolve to. Returns null for
+        /// an unmapped location.
+        /// </summary>
+        public static string LocationSlug(string location)
         {
             if (string.IsNullOrWhiteSpace(location)) return null;
             return location switch

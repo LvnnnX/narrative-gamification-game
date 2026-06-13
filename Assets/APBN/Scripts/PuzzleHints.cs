@@ -12,7 +12,7 @@ namespace APBN
             return chapter.puzzleType switch
             {
                 "fill" => Safe(data.fillHint, "Isi kata yang hilang dari kalimat cerita."),
-                "pick" => PickHint(data),
+                "pick" => PickHint(),
                 "pairs" => "Pilih satu kata Bali di kiri, lalu pilih arti Indonesianya di kanan.",
                 "dialog" => "Pilih respons yang paling sopan dan sesuai konteks percakapan.",
                 "scramble" => Safe(data.scrambleHint, "Susun huruf sampai menjadi kata Bali yang benar."),
@@ -26,7 +26,7 @@ namespace APBN
             label.color = new Color(0.32f, 0.24f, 0.12f);
         }
 
-        private static string PickHint(PuzzleData data)
+        private static string PickHint()
         {
             return "Eliminasi pilihan yang tidak sesuai cerita, lalu pilih makna yang paling pas.";
         }

@@ -1,4 +1,3 @@
-using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,7 +15,7 @@ namespace APBN
             rt.ClearTray();
 
             var data = chapter.puzzleData;
-            var card = rt.Panel("PickCard", puzzleArea, new Color(0.94f, 0.88f, 0.68f), new Vector2(0, 0), new Vector2(860, 700));
+            var card = rt.Panel("PickCard", puzzleArea, BaliPalette.PuzzleCardBg, new Vector2(0, 0), new Vector2(860, 700));
 
             // Question
             rt.Label(card.transform, data.pickQuestion, 34, new Vector2(0, 250), new Vector2(760, 110))
@@ -38,14 +37,14 @@ namespace APBN
                     if (correct)
                     {
                         SfxBus.Instance?.Correct();
-                        rt.ShowFeedback("Becik. Tepat sekali!", new Color(0.32f, 0.72f, 0.42f));
+                        rt.ShowFeedback("Becik. Tepat sekali!", BaliPalette.FeedbackCorrect);
                         rt.SetInteractable(card, false);
                         rt.StartCoroutine(rt.CompleteChapterDelayed(0.8f));
                     }
                     else
                     {
                         SfxBus.Instance?.Wrong();
-                        rt.ShowFeedback("Coba lagi. Baca baik-baik pertanyaannya.", new Color(0.85f, 0.42f, 0.32f));
+                        rt.ShowFeedback("Coba lagi. Baca baik-baik pertanyaannya.", BaliPalette.FeedbackWrong);
                         btn.GetComponent<Button>().interactable = false;
                         // Dim the wrong button
                         var img = btn.GetComponent<Image>();
