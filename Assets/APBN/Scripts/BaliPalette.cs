@@ -26,5 +26,12 @@ namespace APBN
         public static Color ItemTray => new(0.38f, 0.28f, 0.18f, 0.95f);
         public static Color ButtonColor => new(0.88f, 0.72f, 0.22f);
         public static Color CompleteGreen => new(0.22f, 0.52f, 0.32f, 0.96f);
+
+        // Puzzle feedback + card tones (shared across all puzzle modules so the
+        // correct/wrong flash and card backgrounds stay consistent everywhere).
+        public static Color FeedbackCorrect => new(0.32f, 0.72f, 0.42f);
+        public static Color FeedbackWrong => new(0.85f, 0.42f, 0.32f);
+        public static Color MechanicTip => new(0.88f, 0.54f, 0.18f);
+        public static Color PuzzleCardBg => new(0.94f, 0.88f, 0.68f);
     }
 }

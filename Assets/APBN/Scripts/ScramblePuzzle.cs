@@ -17,7 +17,7 @@ namespace APBN
             rt.ClearTray();
 
             var data = chapter.puzzleData;
-            var card = rt.Panel("ScrambleCard", puzzleArea, new Color(0.94f, 0.88f, 0.68f), new Vector2(0, 0), new Vector2(860, 600));
+            var card = rt.Panel("ScrambleCard", puzzleArea, BaliPalette.PuzzleCardBg, new Vector2(0, 0), new Vector2(860, 600));
 
             // Hint
             rt.Label(card.transform, "Susun huruf menjadi kata Bali:", 28, new Vector2(0, 245), new Vector2(760, 50))
@@ -95,7 +95,7 @@ namespace APBN
                     if (new string(placedLetters.ToArray()) == data.scrambleAnswer)
                     {
                         SfxBus.Instance?.Correct();
-                        rt.ShowFeedback("Becik. Jawabanmu tepat!", new Color(0.32f, 0.72f, 0.42f));
+                        rt.ShowFeedback("Becik. Jawabanmu tepat!", BaliPalette.FeedbackCorrect);
                         rt.SetInteractable(card, false);
                         rt.StartCoroutine(rt.CompleteChapterDelayed(0.8f));
                     }
@@ -103,7 +103,7 @@ namespace APBN
                     {
                         // Wrong — reset
                         SfxBus.Instance?.Wrong();
-                        rt.ShowFeedback($"Coba lagi. Jawaban: {data.scrambleAnswer}", new Color(0.85f, 0.42f, 0.32f));
+                        rt.ShowFeedback($"Coba lagi. Jawaban: {data.scrambleAnswer}", BaliPalette.FeedbackWrong);
                         rt.StartCoroutine(ResetTiles(tileButtons, placedLetters, answerLabel));
                     }
                 });

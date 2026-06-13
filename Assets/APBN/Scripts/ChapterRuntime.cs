@@ -543,14 +543,14 @@ namespace APBN
         {
             filledCount++;
             SfxBus.Instance?.Correct();
-            ShowFeedback(chapter.puzzleType == "choice" ? "Becik. Pilihanmu tepat." : "Becik. Cocok.", new Color(0.32f, 0.72f, 0.42f));
+            ShowFeedback(chapter.puzzleType == "choice" ? "Becik. Pilihanmu tepat." : "Becik. Cocok.", BaliPalette.FeedbackCorrect);
             if (filledCount >= chapter.puzzleItems.Length) CompleteChapter();
         }
 
         public void OnWrongDrop(DraggableItem item)
         {
             SfxBus.Instance?.Wrong();
-            ShowFeedback("Coba lagi. Dengarkan konteks cerita dan kosakata buku ayah.", new Color(0.85f, 0.42f, 0.32f));
+            ShowFeedback("Coba lagi. Dengarkan konteks cerita dan kosakata buku ayah.", BaliPalette.FeedbackWrong);
             StartCoroutine(item.Shake());
         }
 
@@ -813,7 +813,7 @@ namespace APBN
             if (PlayerPrefs.GetInt(key, 0) == 1) return;
             PlayerPrefs.SetInt(key, 1);
             PlayerPrefs.Save();
-            ShowFeedback(MechanicTip(type), new Color(0.88f, 0.54f, 0.18f));
+            ShowFeedback(MechanicTip(type), BaliPalette.MechanicTip);
         }
 
         private string MechanicTip(string type) => type switch

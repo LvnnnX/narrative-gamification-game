@@ -1,5 +1,3 @@
-using System.Collections;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +15,7 @@ namespace APBN
             rt.ClearTray();
 
             var data = chapter.puzzleData;
-            var card = rt.Panel("DialogCard", puzzleArea, new Color(0.94f, 0.88f, 0.68f), new Vector2(0, 0), new Vector2(860, 700));
+            var card = rt.Panel("DialogCard", puzzleArea, BaliPalette.PuzzleCardBg, new Vector2(0, 0), new Vector2(860, 700));
 
             // NPC chat bubble
             var bubble = rt.Panel("DialogBubble", card.transform, new Color(0.2f, 0.15f, 0.1f), new Vector2(0, 260), new Vector2(700, 130));
@@ -50,7 +48,7 @@ namespace APBN
                     {
                         SfxBus.Instance?.Correct();
                         Affinity.AddAyu(1);
-                        rt.ShowFeedback("Becik. Jawabanmu sopan dan tepat. " + Affinity.AyuPhase(), new Color(0.32f, 0.72f, 0.42f));
+                        rt.ShowFeedback("Becik. Jawabanmu sopan dan tepat. " + Affinity.AyuPhase(), BaliPalette.FeedbackCorrect);
                         rt.SetInteractable(card, false);
                         rt.StartCoroutine(rt.CompleteChapterDelayed(1f));
                     }
@@ -59,7 +57,7 @@ namespace APBN
                         SfxBus.Instance?.Wrong();
                         var feedback = (data.dialogueFeedback != null && idx < data.dialogueFeedback.Length)
                             ? data.dialogueFeedback[idx] : "Coba lagi.";
-                        rt.ShowFeedback(feedback, new Color(0.85f, 0.42f, 0.32f));
+                        rt.ShowFeedback(feedback, BaliPalette.FeedbackWrong);
                     }
                 });
                 y -= gap;

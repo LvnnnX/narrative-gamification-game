@@ -79,7 +79,7 @@ namespace APBN
                         matched.Add(selectedIndex);
                         matched.Add(rightActual);
                         rt.ShowFeedback($"Cocok! {data.matchLeft[selectedIndex]} = {data.matchRight[selectedIndex]}",
-                            new Color(0.32f, 0.72f, 0.42f));
+                            BaliPalette.FeedbackCorrect);
 
                         // Highlight both green
                         if (selectedObj != null) selectedObj.GetComponent<Image>().color = new Color(0.5f, 0.85f, 0.55f);
@@ -94,7 +94,7 @@ namespace APBN
                     else
                     {
                         SfxBus.Instance?.Wrong();
-                        rt.ShowFeedback("Belum cocok. Coba lagi.", new Color(0.85f, 0.42f, 0.32f));
+                        rt.ShowFeedback("Belum cocok. Coba lagi.", BaliPalette.FeedbackWrong);
                         if (selectedObj != null) selectedObj.GetComponent<Image>().color = BaliPalette.ItemColor(selectedIndex);
                         selectedIndex = -1;
                         selectedObj = null;
