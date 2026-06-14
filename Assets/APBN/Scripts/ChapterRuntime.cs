@@ -490,6 +490,9 @@ namespace APBN
                 case "spotmistake":
                     SpotMistakePuzzle.Build(this, chapter, puzzleArea, itemTray);
                     break;
+                case "album":
+                    AlbumPuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
                 default:
                     BuildDragPuzzle();
                     break;
@@ -1257,6 +1260,7 @@ namespace APBN
             "sentence" => "Tip: ketuk frasa sesuai urutan kalimat sopan. Pakai Hapus kalau salah.",
             "categorize" => "Tip: tap kata di bawah, lalu tap kategori di atas yang cocok.",
             "spotmistake" => "Tip: tap benda yang menurutmu salah letaknya. Setelah itu kamu pilih cara minta maaf.",
+            "album" => "Tip: seret tiap foto ke bingkai album yang cocok dengan ceritanya.",
             _ => "Tip: selesaikan puzzle sesuai instruksi di layar."
         };
 
@@ -1271,6 +1275,7 @@ namespace APBN
             "sentence" => "Susun frasa menjadi kalimat sopan.",
             "categorize" => "Sortir kata ke kategori yang tepat.",
             "spotmistake" => "Tap benda yang salah letaknya, lalu pilih cara minta maaf.",
+            "album" => "Susun album keluarga: seret tiap foto ke bingkainya.",
             "order" => "Susun urutan yang paling masuk akal menurut cerita.",
             "choice" => "Pilih benda/kata yang tepat sesuai dialog.",
             "match" => "Cocokkan kata Bali dengan maknanya.",

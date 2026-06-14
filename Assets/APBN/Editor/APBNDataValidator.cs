@@ -169,6 +169,31 @@ namespace APBN.EditorTools
                     if (pd.pickOptions != null && (pd.pickCorrect < 0 || pd.pickCorrect >= pd.pickOptions.Length))
                         issues.Add($"{path}: spotmistake pickCorrect out of range.");
                     break;
+                case "album":
+                    if (pd.albumPhotoIds == null || pd.albumPhotoIds.Length < 2)
+                        issues.Add($"{path}: puzzleData.albumPhotoIds needs >= 2.");
+                    if (pd.albumSlotCaptions == null || pd.albumSlotCaptions.Length < 2)
+                        issues.Add($"{path}: puzzleData.albumSlotCaptions needs >= 2.");
+                    if (pd.albumSlotPhotoIds == null || pd.albumSlotPhotoIds.Length < 2)
+                        issues.Add($"{path}: puzzleData.albumSlotPhotoIds needs >= 2.");
+                    if (pd.albumSlotCaptions != null && pd.albumSlotPhotoIds != null &&
+                        pd.albumSlotCaptions.Length != pd.albumSlotPhotoIds.Length)
+                        issues.Add($"{path}: albumSlotCaptions/albumSlotPhotoIds length mismatch.");
+                    if (pd.albumPhotoIds != null && pd.albumSlotPhotoIds != null)
+                    {
+                        // every slot's expected photo must exist in the tray pool
+                        var pool = new HashSet<string>();
+                        foreach (var p in pd.albumPhotoIds)
+                            if (!string.IsNullOrWhiteSpace(p)) pool.Add(p.Trim());
+                        foreach (var s in pd.albumSlotPhotoIds)
+                        {
+                            if (string.IsNullOrWhiteSpace(s))
+                                issues.Add($"{path}: albumSlotPhotoIds contains empty id.");
+                            else if (!pool.Contains(s.Trim()))
+                                issues.Add($"{path}: albumSlotPhotoIds '{s}' missing from albumPhotoIds.");
+                        }
+                    }
+                    break;
                 case "order":
                 case "choice":
                 case "match":

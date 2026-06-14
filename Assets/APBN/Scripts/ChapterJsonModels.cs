@@ -137,6 +137,18 @@ namespace APBN
         // BETWEEN spot-mistake and apology-pick). Each line shown as a
         // tap-to-advance overlay; speaker name appears in bold above text.
         public DialogLine[] interStageLines;
+
+        // Photo Album / Collage  (puzzleType: "album")  — vault UI §14.
+        // Ch8 "susun album keluarga": player drags each family photo card
+        // from the tray into the album slot that matches its caption. Each
+        // album slot carries the caption the player is arranging toward; the
+        // photo card whose id matches albumSlotPhotoIds[i] is the correct drop.
+        public string albumPrompt;            // e.g. "Susun album keluarga sesuai cerita Nenek."
+        public string[] albumPhotoIds;        // tray photo ids (couple/wedding/baby/natah/mother)
+        public string[] albumSlotCaptions;    // caption shown under/above each slot
+        public string[] albumSlotPhotoIds;    // correct photo id for slot i (index-paired with captions)
+        public string albumHint;              // shown in the hint band
+        public string albumDoneText;          // feedback line when the album is complete
     }
 
     /// <summary>

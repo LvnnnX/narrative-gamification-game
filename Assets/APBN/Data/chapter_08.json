@@ -2,8 +2,8 @@
   "chapterId": 8,
   "title": "Cerita tentang Ibu",
   "location": "natah, sore",
-  "puzzleType": "fill",
-  "puzzleId": "chapter_08_fill",
+  "puzzleType": "album",
+  "puzzleId": "chapter_08_album",
   "vocab": [
     "meme/ibu",
     "tresna/cinta",
@@ -144,8 +144,17 @@
     ]
   },
   "puzzleData": {
-    "fillText": "\"Cening, yen suba bisa mabasa Bali, orahang teken dadong: ___ suba ngempu titiang.\"",
-    "fillAnswer": "suksma",
-    "fillHint": "Kata yang berarti terima kasih"
+    "albumPrompt": "Susun album keluarga sesuai cerita Nenek.",
+    "albumPhotoIds": ["couple", "wedding", "baby", "natah", "mother"],
+    "albumSlotCaptions": [
+      "Ibu & Ayah pertama bertemu",
+      "Hari pernikahan di Bali",
+      "Agus baru lahir",
+      "Bermain di natah",
+      "Ibu dengan canang"
+    ],
+    "albumSlotPhotoIds": ["couple", "wedding", "baby", "natah", "mother"],
+    "albumHint": "Dengarkan urutan cerita Nenek: pertemuan, pernikahan, kelahiran, masa kecil, lalu Ibu sendiri.",
+    "albumDoneText": "Sampun. Album keluargane suba lengkap, Gus."
   }
 }
