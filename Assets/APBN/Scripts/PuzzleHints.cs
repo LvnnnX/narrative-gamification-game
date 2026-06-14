@@ -21,6 +21,7 @@ namespace APBN
                 "categorize" => Safe(data.categorizeHint, "Lihat tiap kata: dimakan, diminum, atau wadahnya? Tap kata, lalu tap kategori yang cocok."),
                 "spotmistake" => Safe(data.spotHint, "Salah satu benda tidak pada tempatnya. Tap yang salah sebelum Ayu menegur."),
                 "album" => Safe(data.albumHint, "Seret tiap foto ke bingkai yang cocok dengan urutan cerita Nenek."),
+                "gesture" => Safe(data.gestureHint, "Lihat tangan Nenek dulu, baru cocokkan dengan ikon arah. Belajar dari gerak, baru kata."),
                 _ => "Baca instruksi puzzle baik-baik, lalu cocokkan dengan cerita."
             };
         }

@@ -493,6 +493,9 @@ namespace APBN
                 case "album":
                     AlbumPuzzle.Build(this, chapter, puzzleArea, itemTray);
                     break;
+                case "gesture":
+                    GestureMatchPuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
                 default:
                     BuildDragPuzzle();
                     break;
@@ -1261,6 +1264,7 @@ namespace APBN
             "categorize" => "Tip: tap kata di bawah, lalu tap kategori di atas yang cocok.",
             "spotmistake" => "Tip: tap benda yang menurutmu salah letaknya. Setelah itu kamu pilih cara minta maaf.",
             "album" => "Tip: seret tiap foto ke bingkai album yang cocok dengan ceritanya.",
+            "gesture" => "Tip: lihat tangan Nenek dulu, lalu pilih ikon arah yang cocok dengan gerakannya.",
             _ => "Tip: selesaikan puzzle sesuai instruksi di layar."
         };
 
@@ -1276,6 +1280,7 @@ namespace APBN
             "categorize" => "Sortir kata ke kategori yang tepat.",
             "spotmistake" => "Tap benda yang salah letaknya, lalu pilih cara minta maaf.",
             "album" => "Susun album keluarga: seret tiap foto ke bingkainya.",
+            "gesture" => "Cocokkan gestur tangan Nenek dengan ikon arah yang tepat.",
             "order" => "Susun urutan yang paling masuk akal menurut cerita.",
             "choice" => "Pilih benda/kata yang tepat sesuai dialog.",
             "match" => "Cocokkan kata Bali dengan maknanya.",
