@@ -149,6 +149,18 @@ namespace APBN
         public string[] albumSlotPhotoIds;    // correct photo id for slot i (index-paired with captions)
         public string albumHint;              // shown in the hint band
         public string albumDoneText;          // feedback line when the album is complete
+
+        // Gesture / Direction Match  (puzzleType: "gesture")  — vault UI §18.
+        // Ch2 N2.4: Nenek menunjuk pelan ke satu arah; pemain memilih ikon
+        // arah (§18.1) yang cocok dengan gesturnya. A gesture-cue overlay
+        // (§18.2) gently points the indicated way. Teaches Balinese = word +
+        // gesture, distinct from text-based fill/pick.
+        public string gesturePrompt;          // instruction line
+        public string[] gestureDirections;    // option dirs: left/right/up/down (or kiwa/tengen/ajeng)
+        public int gestureCorrect;            // index of the correct direction
+        public string[] gestureLabels;        // optional caption under each arrow icon
+        public string gestureHint;            // hint band
+        public string gestureCueDirection;    // optional cue overlay dir; defaults to the correct one
     }
 
     /// <summary>

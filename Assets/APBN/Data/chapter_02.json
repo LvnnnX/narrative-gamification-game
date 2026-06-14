@@ -2,7 +2,7 @@
   "chapterId": 2,
   "title": "Tiba di Rumah Nenek",
   "location": "depan rumah Nenek",
-  "puzzleType": "pick",
+  "puzzleType": "gesture",
   "puzzleId": "chapter_02_gesture",
   "vocab": [
     "natah/halaman",
@@ -100,13 +100,11 @@
     }
   ],
   "puzzleData": {
-    "pickQuestion": "Nenek menunjuk pelan ke satu arah. Pilih ikon arah yang match dengan tangan Nenek — bukan menebak kata.",
-    "pickOptions": [
-      "← Kiri (kiwa)",
-      "→ Kanan (tengen)",
-      "↑ Depan (ajeng)"
-    ],
-    "pickCorrect": 0,
-    "pickHint": "Lihat tangan Nenek dulu, baru cocokkan dengan ikon arah. Belajar dari gerak, baru kata."
+    "gesturePrompt": "Nenek menunjuk pelan ke satu arah sambil bicara. Pilih ikon arah yang cocok dengan tangannya — bukan menebak kata.",
+    "gestureDirections": ["left", "right", "up"],
+    "gestureCorrect": 0,
+    "gestureLabels": ["Kiri (kiwa)", "Kanan (tengen)", "Depan (ajeng)"],
+    "gestureCueDirection": "left",
+    "gestureHint": "Lihat tangan Nenek dulu, baru cocokkan dengan ikon arah. Belajar dari gerak, baru kata."
   }
 }

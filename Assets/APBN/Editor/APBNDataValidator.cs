@@ -194,6 +194,16 @@ namespace APBN.EditorTools
                         }
                     }
                     break;
+                case "gesture":
+                    if (pd.gestureDirections == null || pd.gestureDirections.Length < 2)
+                        issues.Add($"{path}: puzzleData.gestureDirections needs >= 2.");
+                    if (pd.gestureDirections != null &&
+                        (pd.gestureCorrect < 0 || pd.gestureCorrect >= pd.gestureDirections.Length))
+                        issues.Add($"{path}: gesture gestureCorrect out of range.");
+                    if (pd.gestureLabels != null && pd.gestureDirections != null &&
+                        pd.gestureLabels.Length > 0 && pd.gestureLabels.Length != pd.gestureDirections.Length)
+                        issues.Add($"{path}: gestureLabels length must match gestureDirections (or be empty).");
+                    break;
                 case "order":
                 case "choice":
                 case "match":
