@@ -13,11 +13,18 @@
     "suksma/terima kasih"
   ],
   "puzzleItems": [],
-  "ayahNote": "Gus, ada satu kalimat yang bertahun-tahun ingin aku ucapkan kepada Dadong tapi selalu tertunda. Aku terlalu takut kalimatnya tidak sempurna. Sekarang aku tahu: Dadong tidak menunggu kalimat yang sempurna — beliau menunggu kamu datang dan mencoba. Jangan tunda terlalu lama seperti aku.",
+  "puzzleGrantsLove": true,
+  "ayahNoteLines": [
+    "Gus, ada satu kalimat yang bertahun-tahun ingin aku ucapkan kepada Dadong tapi selalu tertunda.",
+    "Aku terlalu takut kalimatnya tidak sempurna.",
+    "Sekarang aku tahu: Dadong tidak menunggu kalimat yang sempurna.",
+    "Beliau menunggu kamu datang dan mencoba.",
+    "Jangan tunda terlalu lama seperti aku."
+  ],
   "prolog": [
     {
       "speaker": "",
-      "text": "Setelah konflik, ada kecanggungan kecil antara Agus dan Ayu.",
+      "text": "Setelah malam terberat, ada kecanggungan kecil antara Agus dan Ayu.",
       "emotion": "narrate"
     },
     {
@@ -39,12 +46,12 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Aku juga takut terlalu keras menegurmu.",
+      "text": "Aku juga takut kelewat keras negurnya.",
       "emotion": "vulnerable"
     },
     {
       "speaker": "Agus",
-      "text": "Kamu benar. Aku yang terlalu ingin terlihat bisa.",
+      "text": "Kamu bener. Aku yang kepengen banget keliatan bisa.",
       "emotion": "honest"
     },
     {
@@ -69,7 +76,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Aku akan diam saat kamu bicara nanti.",
+      "text": "Aku bakal diem pas kamu ngomong nanti.",
       "emotion": "supportive"
     },
     {
@@ -96,15 +103,88 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Aku bangga. Kamu tidak mencari aku saat kalimat pertama.",
+      "text": "Aku bangga. Kamu nggak nyari aku pas kalimat pertama.",
       "emotion": "proud"
     },
     {
       "speaker": "Agus",
-      "text": "Aku masih ingin mencari kamu. Tapi kali ini aku mencari kata dulu.",
+      "text": "Aku masih pengen nyari kamu. Tapi kali ini aku cari kata dulu.",
       "emotion": "honest"
     }
   ],
+  "interlude": {
+    "interludeId": "ch10_silent_terrace",
+    "title": "Momen sepi di teras",
+    "minAffinity": 2,
+    "grantsLove": true,
+    "lines": [
+      {
+        "speaker": "",
+        "text": "Malam. Tugas selesai. Nenek sudah masuk. Bintang terlihat.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "",
+        "text": "Agus dan Ayu duduk di teras. Tidak ada bahasa Bali yang harus dipelajari.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "",
+        "text": "Hanya dua orang yang kelelahan dan pelan-pelan nyaman.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Kamu tiap hari ke sini. Nggak bosen?",
+        "emotion": "honest"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Dulu aku bantu karena Nenek. Sekarang... aku nggak tau kapan persisnya berubah.",
+        "emotion": "vulnerable"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Aku juga nggak tau kapan desa ini mulai nggak asing lagi.",
+        "emotion": "reflective"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Mungkin pas kamu nggak langsung panik dengar kata Nenek.",
+        "emotion": "warm"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Atau pas kamu mulai manggil aku 'Gus'.",
+        "emotion": "honest"
+      },
+      {
+        "speaker": "",
+        "text": "Ayu terdiam sebentar.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Kamu ingat itu?",
+        "emotion": "vulnerable"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Aku inget semua yang kamu ajarin. Termasuk yang bukan kosakata.",
+        "emotion": "warm"
+      },
+      {
+        "speaker": "",
+        "text": "Tidak ada pilihan respons. Tidak ada puzzle. Hanya jeda.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "",
+        "text": "Supaya momen ini terasa milik mereka berdua, bukan milik mekanik game.",
+        "emotion": "narrate"
+      }
+    ]
+  },
   "puzzleData": {
     "fillText": "\"Pak Made, Nenek ngidih Bapak ___ ngajeng sareng wengi niki.\"",
     "fillAnswer": "rauh",

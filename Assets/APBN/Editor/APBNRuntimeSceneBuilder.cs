@@ -15,6 +15,13 @@ namespace APBN.EditorTools
         [MenuItem("APBN/Build Universal Chapter Scene")]
         public static void Build()
         {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                EditorUtility.DisplayDialog("APBN Build Scene",
+                    "Keluar dari Play Mode dulu sebelum menjalankan builder ini.\n\nTekan Stop ▣ di toolbar Editor, terus coba lagi.",
+                    "OK");
+                return;
+            }
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var canvasGo = NewCanvas();
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
@@ -31,28 +38,83 @@ namespace APBN.EditorTools
             Panel("BG", canvasGo.transform, new Color(0.48f, 0.68f, 0.48f), Vector2.zero, new Vector2(1080, 1920));
             var bg = canvasGo.transform.GetChild(canvasGo.transform.childCount - 1).GetComponent<Image>();
 
-            var titleCard = Panel("TitleCard", canvasGo.transform, new Color(0.05f, 0.04f, 0.02f, 0.94f), Vector2.zero, new Vector2(1080, 1920));
-            titleCard.AddComponent<CanvasGroup>();
-            Panel("TitleFrame", titleCard.transform, new Color(0.96f, 0.92f, 0.82f, 0.12f), Vector2.zero, new Vector2(900, 520));
-            AddBaliFrame(titleCard.transform, Vector2.zero, new Vector2(930, 550));
-            Label(titleCard.transform, "Adventure Paradise of Bali Nusantara", 30, new Vector2(0, 250), new Vector2(900, 60)).color = new Color(1f, 0.82f, 0.34f);
-            var title = Label(titleCard.transform, "Chapter", 54, new Vector2(0, 90), new Vector2(900, 150));
-            title.color = new Color(1f, 0.92f, 0.72f);
-            var locLabel = Label(titleCard.transform, "Location", 34, new Vector2(0, -80), new Vector2(900, 80));
+            var titleCard = APBNUIComponents.BuildChapterTitleCard(canvasGo.transform, Vector2.zero,
+                out var title, out var titleChapterId, out var titleRahajeng);
+            // Add a "Location" label inline beneath the chapter title (not in vault prompt
+            // but ChapterRuntime.locationLabel needs to point at something).
+            var locLabel = Label(titleCard.transform, "Location", 32, new Vector2(0, -30), new Vector2(820, 60));
             locLabel.color = new Color(0.96f, 0.92f, 0.82f);
-            Label(titleCard.transform, "Rahajeng Rawuh", 34, new Vector2(0, -210), new Vector2(700, 70)).color = new Color(1f, 0.86f, 0.38f);
             titleCard.SetActive(false);
 
-            var progressBadge = Panel("ChapterProgressBadge", canvasGo.transform, new Color(0.08f, 0.06f, 0.04f, 0.82f), new Vector2(0, 875), new Vector2(760, 70));
-            var chapterProgress = Label(progressBadge.transform, "Chapter 0/12", 28, Vector2.zero, new Vector2(560, 58));
-            chapterProgress.color = new Color(1f, 0.88f, 0.58f);
-            chapterProgress.alignment = TextAlignmentOptions.Left;
+            // ---- HUD top bar (sprite-backed) ----
+            // Background: hud_top_bar.png from vault. Replaces the old flat
+            // dark panel. Holds chapter progress label only — love meter and
+            // pause button are now standalone, anchored separately.
+            var hudSprite = Resources.Load<Sprite>("APBN/UI/hud_top_bar");
+            var progressBadge = new GameObject("ChapterProgressBadge",
+                typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            progressBadge.transform.SetParent(canvasGo.transform, false);
+            var hudRt = (RectTransform)progressBadge.transform;
+            hudRt.sizeDelta = new Vector2(1024, 110);
+            hudRt.anchoredPosition = new Vector2(0, 875);
+            var hudImg = progressBadge.GetComponent<Image>();
+            if (hudSprite != null)
+            {
+                hudImg.sprite = hudSprite;
+                hudImg.type = Image.Type.Simple;
+                hudImg.preserveAspect = false;
+                hudImg.color = Color.white;
+                hudImg.raycastTarget = false;
+            }
+            else
+            {
+                hudImg.color = new Color(0.08f, 0.06f, 0.04f, 0.82f);
+                Debug.LogWarning("[APBN] hud_top_bar.png not found at " +
+                    "Assets/Resources/APBN/UI/hud_top_bar.png");
+            }
+            var chapterProgress = Label(progressBadge.transform, "Chapter 0", 30, Vector2.zero, new Vector2(700, 90));
+            chapterProgress.color = new Color(1f, 0.92f, 0.66f);
+            chapterProgress.alignment = TextAlignmentOptions.Center;
+            chapterProgress.fontStyle = FontStyles.Bold;
 
-            var loveMeter = Label(progressBadge.transform, "Canang Love Meter [----] 0/4", 22, new Vector2(70, -2), new Vector2(430, 48));
-            loveMeter.color = new Color(1f, 0.72f, 0.76f);
-            loveMeter.alignment = TextAlignmentOptions.Center;
-            var pauseBtn = Button("PauseButton", progressBadge.transform, "II", new Vector2(345, 0), new Vector2(70, 58));
-            pauseBtn.GetComponentInChildren<TMP_Text>().fontSize = 36;
+            // Love meter label is no longer in the HUD (lives inside the
+            // standalone love container at top-right). Keep an inactive
+            // placeholder so existing wiring expectations don't break.
+            var loveMeter = Label(progressBadge.transform, "", 1, Vector2.zero, new Vector2(1, 1));
+            loveMeter.gameObject.SetActive(false);
+
+            // Pause button is now an independent top-right widget (not nested
+            // in the HUD bar) so it stays usable even if the bar is hidden.
+            // Sprite-based: pause_button.png (522x677 native, ≈3:4 portrait).
+            var pauseSprite = Resources.Load<Sprite>("APBN/UI/pause_button");
+            var pauseBtnGo = new GameObject("PauseButton",
+                typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            pauseBtnGo.transform.SetParent(canvasGo.transform, false);
+            var pauseRt = (RectTransform)pauseBtnGo.transform;
+            pauseRt.sizeDelta = new Vector2(100, 70);
+            pauseRt.anchoredPosition = new Vector2(480, 750);
+            var pauseImg = pauseBtnGo.GetComponent<Image>();
+            if (pauseSprite != null)
+            {
+                pauseImg.sprite = pauseSprite;
+                pauseImg.preserveAspect = true;
+            }
+            else
+            {
+                pauseImg.color = new Color(1f, 0.82f, 0.34f);
+                Debug.LogWarning("[APBN] pause_button.png missing at Assets/Resources/APBN/UI/pause_button.png");
+            }
+            // Hidden TMP shim — keeps any GetComponentInChildren<TMP_Text>() wiring lookups safe.
+            var pauseShim = new GameObject("LabelShim",
+                typeof(RectTransform), typeof(CanvasRenderer), typeof(TMPro.TextMeshProUGUI));
+            pauseShim.transform.SetParent(pauseBtnGo.transform, false);
+            pauseShim.SetActive(false);
+            var pauseBtn = pauseBtnGo;
+
+            // Love container — top-right corner, below the pause button.
+            // Visibility + stage swap is driven at runtime by ChapterRuntime
+            // based on Affinity.Ayu (hidden until first successful interaction).
+            var loveRefs = APBNUIComponents.BuildLoveContainer(canvasGo.transform, new Vector2(420, 760), new Vector2(220, 220));
 
             var charRoot = new GameObject("Characters", typeof(RectTransform));
             charRoot.transform.SetParent(canvasGo.transform, false);
@@ -75,41 +137,102 @@ namespace APBN.EditorTools
             var trayLabel = Label(tray.transform, "Pilihan Jawaban", 28, new Vector2(0, 145), new Vector2(860, 50));
             trayLabel.color = new Color(1f, 0.88f, 0.58f);
             trayLabel.raycastTarget = false;
-            var complete = Panel("CompleteRoot", puzzleRoot.transform, new Color(0.18f, 0.40f, 0.24f, 0.97f), Vector2.zero, new Vector2(940, 720));
-            AddBaliFrame(complete.transform, Vector2.zero, new Vector2(960, 740));
-            Label(complete.transform, "CHAPTER RAMPUNG", 44, new Vector2(0, 270), new Vector2(880, 80)).color = new Color(1f, 0.86f, 0.38f);
-            Label(complete.transform, "Rahayu", 38, new Vector2(0, 200), new Vector2(760, 70)).color = new Color(1f, 0.92f, 0.62f);
-            var rewardCard = Panel("RewardCard", complete.transform, new Color(0.96f, 0.92f, 0.82f, 0.96f), new Vector2(0, 30), new Vector2(820, 330));
-            Label(rewardCard.transform, "Kosakata Baru", 30, new Vector2(0, 125), new Vector2(760, 55)).color = new Color(0.22f, 0.14f, 0.06f);
-            var reward = Label(rewardCard.transform, "Kosakata", 24, new Vector2(0, -25), new Vector2(760, 245));
-            reward.color = new Color(0.12f, 0.08f, 0.04f);
+            // Chapter-complete panel — uses vocab_popup.png as background
+            // (same sprite as the in-chapter Kosakata popup).
+            var completePopupSprite = Resources.Load<Sprite>("APBN/UI/vocab_popup");
+            var complete = new GameObject("CompleteRoot",
+                typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            complete.transform.SetParent(puzzleRoot.transform, false);
+            var compRt = (RectTransform)complete.transform;
+            compRt.sizeDelta = new Vector2(940, 720);
+            compRt.anchoredPosition = Vector2.zero;
+            var compImg = complete.GetComponent<Image>();
+            if (completePopupSprite != null)
+            {
+                compImg.sprite = completePopupSprite;
+                compImg.type = Image.Type.Simple;
+                compImg.preserveAspect = false;
+                compImg.color = Color.white;
+            }
+            else
+            {
+                compImg.color = new Color(0.18f, 0.40f, 0.24f, 0.97f);
+                AddBaliFrame(complete.transform, Vector2.zero, new Vector2(960, 740));
+                Debug.LogWarning("[APBN] vocab_popup.png missing — CompleteRoot fell back to Bali frame.");
+            }
+
+            // Title + subtitle overlay sprite's top cartouche area.
+            Label(complete.transform, "CHAPTER RAMPUNG", 40, new Vector2(0, 250), new Vector2(820, 70))
+                .color = new Color(1f, 0.86f, 0.38f);
+            Label(complete.transform, "Rahayu", 30, new Vector2(0, 195), new Vector2(700, 50))
+                .color = new Color(1f, 0.92f, 0.62f);
+
+            // Stats line — single line just under the subtitle.
+            Label(complete.transform, "Kosakata Baru", 28, new Vector2(0, 145), new Vector2(700, 36))
+                .color = new Color(1f, 0.94f, 0.70f);
+            var reward = Label(complete.transform, "", 22, new Vector2(0, 110), new Vector2(700, 36));
+            reward.color = new Color(1f, 0.92f, 0.72f);
+
+            // Vocab list scroll viewport (filled at runtime via VocabRowBuilder).
+            var vocabViewport = Panel("VocabViewport", complete.transform,
+                new Color(0f, 0f, 0f, 0f), new Vector2(0, -50), new Vector2(780, 280));
+            vocabViewport.AddComponent<RectMask2D>();
+
+            var vocabContentGo = new GameObject("VocabContent",
+                typeof(RectTransform), typeof(VerticalLayoutGroup),
+                typeof(ContentSizeFitter));
+            vocabContentGo.transform.SetParent(vocabViewport.transform, false);
+            var vcRt = (RectTransform)vocabContentGo.transform;
+            vcRt.anchorMin = new Vector2(0.5f, 1f);
+            vcRt.anchorMax = new Vector2(0.5f, 1f);
+            vcRt.pivot     = new Vector2(0.5f, 1f);
+            vcRt.sizeDelta = new Vector2(780, 0);
+            vcRt.anchoredPosition = Vector2.zero;
+            var vlg = vocabContentGo.GetComponent<VerticalLayoutGroup>();
+            vlg.spacing = 12f;
+            vlg.padding = new RectOffset(0, 0, 4, 4);
+            vlg.childAlignment = TextAnchor.UpperCenter;
+            vlg.childControlWidth = false;
+            vlg.childControlHeight = false;
+            vlg.childForceExpandWidth = false;
+            vlg.childForceExpandHeight = false;
+            var vFitter = vocabContentGo.GetComponent<ContentSizeFitter>();
+            vFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var vScroll = vocabViewport.AddComponent<ScrollRect>();
+            vScroll.viewport   = (RectTransform)vocabViewport.transform;
+            vScroll.content    = vcRt;
+            vScroll.horizontal = false;
+            vScroll.vertical   = true;
+            vScroll.movementType = ScrollRect.MovementType.Clamped;
             var restart = Button("RestartButton", complete.transform, "Ulangi", new Vector2(-310, -275), new Vector2(230, 85));
             var nextChapter = Button("NextChapterButton", complete.transform, "Next", new Vector2(0, -275), new Vector2(230, 85));
             var menu = Button("MenuButton", complete.transform, "Menu", new Vector2(310, -275), new Vector2(230, 85));
             puzzleRoot.SetActive(false);
             complete.SetActive(false);
 
-            var fade = Panel("FadeOverlay", canvasGo.transform, Color.black, Vector2.zero, new Vector2(1080, 1920));
-            fade.AddComponent<CanvasGroup>().alpha = 0f;
-            fade.GetComponent<CanvasGroup>().blocksRaycasts = false;
-            fade.transform.SetAsLastSibling();
+            var fadeCg = APBNUIComponents.BuildFadeOverlay(canvasGo.transform, new Vector2(1080, 1920));
+            var fade = fadeCg.gameObject;
 
-            var dialogShadow = Panel("DialogShadow", canvasGo.transform, new Color(0.03f, 0.02f, 0.01f, 0.45f), new Vector2(0, -705), new Vector2(1020, 430));
-            dialogShadow.GetComponent<Image>().raycastTarget = false;
-            var dialog = Panel("DialogRoot", canvasGo.transform, new Color(0.10f, 0.055f, 0.025f, 0.95f), new Vector2(0, -690), new Vector2(1000, 420));
-            AddBaliFrame(canvasGo.transform, new Vector2(0, -690), new Vector2(1020, 440));
-            var speakerBadge = Panel("SpeakerBadge", dialog.transform, new Color(1f, 0.78f, 0.28f, 0.96f), new Vector2(-345, 145), new Vector2(300, 72));
-            var speaker = Label(speakerBadge.transform, "Speaker", 34, Vector2.zero, new Vector2(280, 64));
-            speaker.color = new Color(0.16f, 0.09f, 0.03f);
-            var textCard = Panel("StoryTextCard", dialog.transform, new Color(0.96f, 0.92f, 0.82f, 0.96f), new Vector2(0, 10), new Vector2(900, 205));
-            var body = Label(textCard.transform, "Text", 32, Vector2.zero, new Vector2(840, 170));
-            body.color = new Color(0.12f, 0.08f, 0.04f);
-            body.alignment = TextAlignmentOptions.MidlineLeft;
-            var skipHint = Label(dialog.transform, "Tap Next to skip typing", 22, new Vector2(-320, -145), new Vector2(310, 60));
-            skipHint.color = new Color(0.96f, 0.82f, 0.50f, 0.78f);
-            skipHint.alignment = TextAlignmentOptions.Left;
-            var figureOut = Button("FigureOutButton", dialog.transform, "Figure Out", new Vector2(60, -145), new Vector2(260, 86));
-            var next = Button("NextButton", dialog.transform, "Lanjut", new Vector2(350, -145), new Vector2(230, 86));
+            // Dialog box per vault spec: full-width (360px base × 3 = 1032px),
+            // 80-100px tall (×3 ≈ 270-300, kasih sedikit lebih buat readability
+            // Android = 320), bottom-anchored 24px margin (×3 of 8px). All
+            // text fields render EMPTY — runtime fills them per spec.
+            var dialogRefs = APBNUIComponents.BuildDialogBox(canvasGo.transform, new Vector2(0, -776), new Vector2(1032, 320));
+            var dialog = dialogRefs.root;
+            var speaker = dialogRefs.speakerText;
+            var body = dialogRefs.bodyText;
+            // Figure Out: pixel-art magnifying-glass icon button at top-right
+            // of dialog box. Active state is toggled by ChapterRuntime via
+            // figureOutButton.interactable (which our utility's SetActive
+            // helper also wraps for the glow halo).
+            var figureOutRefs = APBNUIComponents.BuildFigureOutButton(dialog.transform, new Vector2(450, 200), 80f);
+            figureOutRefs.root.transform.localScale = new Vector3(1.5f, 1.5f, 1f);
+            var figureOut = figureOutRefs.root;
+            var next = Button("NextButton", dialog.transform, "Lanjut", new Vector2(390, -100), new Vector2(200, 70));
+            // Use SF Pro for the inline "Lanjut" action button — readability
+            // beats SNES vibes for the always-visible advance button.
+            next.AddComponent<APBN.UseSFProFont>();
             fade.transform.SetAsLastSibling();
 
             var tutorialRoot = Panel("TutorialOverlay", canvasGo.transform, new Color(0.04f, 0.03f, 0.02f, 0.82f), Vector2.zero, new Vector2(1080, 1920));
@@ -142,27 +265,30 @@ namespace APBN.EditorTools
             achievementRoot.SetActive(false);
 
             // ---- Pause Overlay ----
-            var pauseRoot = Panel("PauseOverlay", canvasGo.transform, new Color(0.06f, 0.04f, 0.02f, 0.96f), Vector2.zero, new Vector2(1080, 1920));
-            AddBaliFrame(pauseRoot.transform, Vector2.zero, new Vector2(980, 740));
-            var pauseCard = Panel("PauseCard", pauseRoot.transform, new Color(0.14f, 0.08f, 0.04f, 0.95f), Vector2.zero, new Vector2(860, 620));
-            AddBaliFrame(pauseCard.transform, Vector2.zero, new Vector2(880, 640));
-            Label(pauseCard.transform, "Jeda", 56, new Vector2(0, 200), new Vector2(780, 90)).color = new Color(1f, 0.86f, 0.38f);
-            AddBaliMotif(pauseCard.transform, new Vector2(0, 120), 720);
-            var resumeBtn = Button("PauseResumeButton", pauseCard.transform, "Lanjutkan", new Vector2(0, 30), new Vector2(460, 110));
-            var pauseRestart = Button("PauseRestartButton", pauseCard.transform, "Ulangi Chapter", new Vector2(0, -120), new Vector2(460, 110));
-            var pauseMenu = Button("PauseMenuButton", pauseCard.transform, "Menu Utama", new Vector2(0, -270), new Vector2(460, 110));
-            pauseRoot.transform.SetAsLastSibling();
-            pauseRoot.SetActive(false);
+            var pauseRefs = APBNUIComponents.BuildPauseOverlay(canvasGo.transform, new Vector2(1080, 1920));
+            var pauseRoot = pauseRefs.root;
+            var resumeBtn = pauseRefs.resumeButton.gameObject;
+            var pauseRestart = pauseRefs.restartButton.gameObject;
+            var pauseMenu = pauseRefs.menuButton.gameObject;
+
+            // ---- Translation Popup (Figure Out) ----
+            var translationRefs = APBNUIComponents.BuildTranslationPopup(canvasGo.transform, new Vector2(1080, 1920));
 
             // ---- Branch Choice UI ----
             var branchRoot = Panel("BranchChoiceRoot", canvasGo.transform, new Color(0.10f, 0.06f, 0.03f, 0.96f), new Vector2(0, -690), new Vector2(1000, 420));
-            AddBaliFrame(canvasGo.transform, new Vector2(0, -690), new Vector2(1020, 440));
+            APBNUIComponents.OrnateBorder(branchRoot.transform, Vector2.zero, new Vector2(1020, 440), thickness: 5f);
             var branchQ = Label(branchRoot.transform, "Question", 30, new Vector2(0, 90), new Vector2(900, 100));
             branchQ.alignment = TextAlignmentOptions.Top;
             branchQ.color = new Color(0.96f, 0.92f, 0.82f);
-            var branchBtn1 = Button("BranchBtn1", branchRoot.transform, "Choice 1", new Vector2(0, -35), new Vector2(800, 75));
-            var branchBtn2 = Button("BranchBtn2", branchRoot.transform, "Choice 2", new Vector2(0, -130), new Vector2(800, 75));
-            var branchBtn3 = Button("BranchBtn3", branchRoot.transform, "Choice 3", new Vector2(0, -225), new Vector2(800, 75));
+            var branchBtn1Refs = APBNUIComponents.BuildChoiceButton(branchRoot.transform, "Choice 1", new Vector2(0, -35),  new Vector2(880, 80));
+            var branchBtn2Refs = APBNUIComponents.BuildChoiceButton(branchRoot.transform, "Choice 2", new Vector2(0, -130), new Vector2(880, 80));
+            var branchBtn3Refs = APBNUIComponents.BuildChoiceButton(branchRoot.transform, "Choice 3", new Vector2(0, -225), new Vector2(880, 80));
+            branchBtn1Refs.root.name = "BranchBtn1";
+            branchBtn2Refs.root.name = "BranchBtn2";
+            branchBtn3Refs.root.name = "BranchBtn3";
+            var branchBtn1 = branchBtn1Refs.root;
+            var branchBtn2 = branchBtn2Refs.root;
+            var branchBtn3 = branchBtn3Refs.root;
             branchRoot.transform.SetAsLastSibling();
             branchRoot.SetActive(false);
 
@@ -171,9 +297,11 @@ namespace APBN.EditorTools
             var so = new SerializedObject(runtime);
             so.FindProperty("titleText").objectReferenceValue = title;
             so.FindProperty("speakerText").objectReferenceValue = speaker;
+            so.FindProperty("nameBoxRoot").objectReferenceValue = dialogRefs.nameBoxRoot;
             so.FindProperty("bodyText").objectReferenceValue = body;
             so.FindProperty("feedbackText").objectReferenceValue = feedback;
             so.FindProperty("rewardText").objectReferenceValue = reward;
+            so.FindProperty("completeVocabContent").objectReferenceValue = vcRt;
             so.FindProperty("dialogRoot").objectReferenceValue = dialog;
             so.FindProperty("puzzleRoot").objectReferenceValue = puzzleRoot;
             so.FindProperty("completeRoot").objectReferenceValue = complete;
@@ -187,8 +315,31 @@ namespace APBN.EditorTools
             so.FindProperty("locationLabel").objectReferenceValue = locLabel;
             so.FindProperty("chapterProgressLabel").objectReferenceValue = chapterProgress;
             so.FindProperty("loveMeterLabel").objectReferenceValue = loveMeter;
+            so.FindProperty("loveContainerRoot").objectReferenceValue = loveRefs.root;
+            so.FindProperty("loveStageImage").objectReferenceValue = loveRefs.stageImage;
+            // Wire up stage 1..5 sprites array
+            var stagesProp = so.FindProperty("loveStageSprites");
+            stagesProp.arraySize = 5;
+            for (int i = 0; i < 5; i++)
+            {
+                var sp = Resources.Load<Sprite>($"APBN/UI/love_stage_{i + 1}");
+                stagesProp.GetArrayElementAtIndex(i).objectReferenceValue = sp;
+            }
+            // Wire up 5 horizontal pip indicators
+            var pipsProp = so.FindProperty("lovePipImages");
+            pipsProp.arraySize = loveRefs.pipImages != null ? loveRefs.pipImages.Length : 0;
+            for (int i = 0; i < pipsProp.arraySize; i++)
+            {
+                pipsProp.GetArrayElementAtIndex(i).objectReferenceValue = loveRefs.pipImages[i];
+            }
+            so.FindProperty("lovePipOnSprite").objectReferenceValue  = Resources.Load<Sprite>("APBN/UI/love_stage_on");
+            so.FindProperty("lovePipOffSprite").objectReferenceValue = Resources.Load<Sprite>("APBN/UI/love_stage_off");
             so.FindProperty("figureOutButton").objectReferenceValue = figureOut.GetComponent<Button>();
             so.FindProperty("figureOutLabel").objectReferenceValue = figureOut.GetComponentInChildren<TMP_Text>();
+            so.FindProperty("translationPopupRoot").objectReferenceValue = translationRefs.root;
+            so.FindProperty("translationPopupBody").objectReferenceValue = translationRefs.bodyText;
+            so.FindProperty("translationPopupContent").objectReferenceValue = translationRefs.bodyContent;
+            so.FindProperty("translationPopupCloseButton").objectReferenceValue = translationRefs.closeButton;
             so.FindProperty("titleCard").objectReferenceValue = titleCard;
             so.FindProperty("tutorialOverlay").objectReferenceValue = tutorial;
             so.FindProperty("pauseOverlay").objectReferenceValue = pauseRoot;
@@ -198,11 +349,12 @@ namespace APBN.EditorTools
             so.FindProperty("branchBtn2Text").objectReferenceValue = branchBtn2.GetComponentInChildren<TMP_Text>();
             so.FindProperty("branchBtn3Text").objectReferenceValue = branchBtn3.GetComponentInChildren<TMP_Text>();
             var arr = so.FindProperty("chapterJsonFiles");
-            arr.arraySize = 13;
-            for (int i = 0; i < 13; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i:00}.json");
+            arr.arraySize = 14;
+            for (int i = 0; i < 14; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>($"Assets/APBN/Data/chapter_{i:00}.json");
             so.ApplyModifiedProperties();
             UnityEventTools.AddPersistentListener(next.GetComponent<Button>().onClick, runtime.NextDialog);
             UnityEventTools.AddPersistentListener(figureOut.GetComponent<Button>().onClick, runtime.FigureOut);
+            UnityEventTools.AddPersistentListener(translationRefs.closeButton.onClick, runtime.CloseTranslationPopup);
             UnityEventTools.AddPersistentListener(restart.GetComponent<Button>().onClick, runtime.RestartChapter);
             UnityEventTools.AddPersistentListener(nextChapter.GetComponent<Button>().onClick, runtime.NextChapter);
             UnityEventTools.AddPersistentListener(menu.GetComponent<Button>().onClick, runtime.BackToMenu);
@@ -248,13 +400,12 @@ namespace APBN.EditorTools
         }
         static GameObject Button(string name, Transform parent, string text, Vector2 pos, Vector2 size)
         {
-            var go = Panel(name, parent, new Color(1f, 0.78f, 0.28f), pos, size);
-            AddInnerLine(go.transform, size);
-            go.AddComponent<Button>();
-            var label = Label(go.transform, text, 32, Vector2.zero, size);
-            label.fontStyle = FontStyles.Bold;
-            label.color = new Color(0.16f, 0.09f, 0.03f);
-            return go;
+            // Sprite-based button using selection_bg.png. Falls back to flat
+            // gold panel automatically if the sprite is missing (handled in
+            // APBNUIComponents.BuildChoiceButton).
+            var refs = APBNUIComponents.BuildChoiceButton(parent, text, pos, size);
+            refs.root.name = name;
+            return refs.root;
         }
 
         static void AddBaliFrame(Transform parent, Vector2 pos, Vector2 size)

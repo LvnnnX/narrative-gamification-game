@@ -49,7 +49,12 @@
     },
     {
       "speaker": "Agus",
-      "text": "Om swastyastu. Matur suksma. Dadong. Umah. Kenapa kata-kata sederhana ini terasa seperti pintu yang terkunci?",
+      "text": "Om swastyastu. Matur suksma. Dadong. Umah.",
+      "emotion": "reflective"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Kenapa kata-kata sederhana ini terasa seperti pintu yang terkunci?",
       "emotion": "reflective"
     }
   ],

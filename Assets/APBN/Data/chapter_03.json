@@ -29,7 +29,7 @@
     },
     {
       "speaker": "Agus",
-      "text": "Ayah juga belajar dari nol?",
+      "text": "Ayah juga mulai dari nol?",
       "emotion": "surprised"
     },
     {
@@ -49,7 +49,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Bagus. Kamu tidak langsung panik.",
+      "text": "Bagus. Kamu nggak langsung panik.",
       "emotion": "encouraging"
     },
     {
@@ -71,7 +71,12 @@
   "epilog": [
     {
       "speaker": "",
-      "text": "Catatan terbaca utuh. Agus juga menemukan halaman dengan tulisan tangan berbeda — lebih kecil, lebih rapi.",
+      "text": "Catatan terbaca utuh.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Agus juga menemukan halaman dengan tulisan tangan berbeda — lebih kecil, lebih rapi.",
       "emotion": "narrate"
     },
     {
@@ -86,10 +91,53 @@
     },
     {
       "speaker": "Agus",
-      "text": "Aku pikir aku sendirian belajar bahasa ini. Ternyata Ayah pernah duduk di meja yang sama.",
+      "text": "Aku kira aku belajar bahasa ini sendirian. Ternyata Ayah pernah duduk di meja yang sama.",
       "emotion": "reflective"
     }
   ],
+  "interlude": {
+    "interludeId": "ch3_nenek_menahan_sedih",
+    "title": "Setelah meja ayah bersih",
+    "minAffinity": 0,
+    "grantsLove": false,
+    "lines": [
+      {
+        "speaker": "",
+        "text": "Setelah meja ayah selesai dibersihkan, Nenek duduk di tepi ranjang lama.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "",
+        "text": "Beliau menatap buku di tangan Agus.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "Nenek",
+        "text": "Gus, kadang Dadong sedih, dudu santukan ragane ten bisa.",
+        "emotion": "wistful"
+      },
+      {
+        "speaker": "Nenek",
+        "text": "Dadong sedih santukan keluarga iraga sue pisan ten saling mireng.",
+        "emotion": "wistful"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Nenek sedih bukan karena kamu belum bisa.",
+        "emotion": "gentle"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Tapi karena keluarga kalian terlalu lama tidak saling mendengar.",
+        "emotion": "gentle"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Kalau begitu, Agus mulai dari mendengar.",
+        "emotion": "determined"
+      }
+    ]
+  },
   "puzzleData": {
     "fillText": "Catatan ayah: \"Hari ini Dadong minta aku ___ meja di kamar. Aku salah ambil kain, bukan buku.\"",
     "fillAnswer": "resikin",

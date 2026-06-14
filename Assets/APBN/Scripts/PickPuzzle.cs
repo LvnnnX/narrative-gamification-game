@@ -31,6 +31,7 @@ namespace APBN
                 var btn = rt.Button($"Option_{i}", card.transform, data.pickOptions[i], new Vector2(0, y), new Vector2(660, 90));
                 btn.transform.SetParent(card.transform, false);
                 ((RectTransform)btn.transform).anchoredPosition = new Vector2(0, y);
+                SelectionButtonSprites.Apply(btn.GetComponent<Image>());
                 btn.GetComponent<Button>().onClick.AddListener(() =>
                 {
                     bool correct = idx == data.pickCorrect;

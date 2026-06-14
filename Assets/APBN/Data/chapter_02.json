@@ -2,8 +2,8 @@
   "chapterId": 2,
   "title": "Tiba di Rumah Nenek",
   "location": "depan rumah Nenek",
-  "puzzleType": "fill",
-  "puzzleId": "chapter_02_fill",
+  "puzzleType": "pick",
+  "puzzleId": "chapter_02_gesture",
   "vocab": [
     "natah/halaman",
     "paon/dapur",
@@ -13,7 +13,11 @@
     "merajan/pura keluarga"
   ],
   "puzzleItems": [],
-  "ayahNote": "Gus, hari pertamaku di rumah Dadong, aku bawa koper ke kamar yang salah tiga kali. Nenek tidak marah — beliau hanya diam sambil menunjuk. Lama-lama aku sadar: di sini, tangan lebih banyak bicara daripada kata.",
+  "ayahNoteLines": [
+    "Gus, hari pertamaku di rumah Dadong, aku bawa koper ke kamar yang salah tiga kali.",
+    "Nenek tidak marah — beliau hanya diam sambil menunjuk.",
+    "Lama-lama aku sadar: di sini, tangan lebih banyak bicara daripada kata."
+  ],
   "prolog": [
     {
       "speaker": "",
@@ -34,13 +38,18 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Nenek bilang kamu sudah datang. Ini rumahmu juga.",
+      "text": "Nenek bilang kamu udah dateng. Ini rumahmu juga.",
       "emotion": "friendly"
     },
     {
       "speaker": "Nenek",
-      "text": "Dadosang koper ring kamar aji, sisi kiwa. Yen bingung, mataken.",
+      "text": "Dadosang koper ring kamar aji, sisi puniki.",
       "emotion": "gentle"
+    },
+    {
+      "speaker": "",
+      "text": "Tangan Nenek menunjuk pelan ke salah satu arah.",
+      "emotion": "narrate"
     },
     {
       "speaker": "Agus",
@@ -49,17 +58,17 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Kiwa itu kiri. Selamat, kamu hampir memulai hidup baru di kamar yang salah.",
+      "text": "Kiwa itu kiri loh. Selamat, dikit lagi kamu salah kamar.",
       "emotion": "teasing"
     },
     {
       "speaker": "Ayu",
-      "text": "Jangan hafal kata sendirian. Lihat tangan Nenek. Beliau menunjuk kiri.",
+      "text": "Jangan hafal kata sendirian. Liat tangan Nenek. Beliau nunjuk kiri.",
       "emotion": "gentle"
     },
     {
       "speaker": "Agus",
-      "text": "Jadi bahasa itu juga ada di gerakan?",
+      "text": "Jadi bahasa itu juga ada di gerakan, ya?",
       "emotion": "curious"
     },
     {
@@ -86,13 +95,18 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Besok pintunya mungkin bicara lebih banyak.",
+      "text": "Besok pintunya mungkin ngomong lebih banyak.",
       "emotion": "playful"
     }
   ],
   "puzzleData": {
-    "fillText": "Nenek: \"Dadosang koper ring kamar aji, sisi ___.\"",
-    "fillAnswer": "kiwa",
-    "fillHint": "Lihat tangan Nenek — beliau menunjuk ke arah ini"
+    "pickQuestion": "Nenek menunjuk pelan ke satu arah. Pilih ikon arah yang match dengan tangan Nenek — bukan menebak kata.",
+    "pickOptions": [
+      "← Kiri (kiwa)",
+      "→ Kanan (tengen)",
+      "↑ Depan (ajeng)"
+    ],
+    "pickCorrect": 0,
+    "pickHint": "Lihat tangan Nenek dulu, baru cocokkan dengan ikon arah. Belajar dari gerak, baru kata."
   }
 }

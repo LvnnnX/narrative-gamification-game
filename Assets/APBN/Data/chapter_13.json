@@ -1,0 +1,229 @@
+{
+  "chapterId": 13,
+  "title": "Restu",
+  "location": "natah, pagi",
+  "puzzleType": "sentence",
+  "puzzleId": "chapter_13_sentence",
+  "vocab": [
+    "restu",
+    "tresna/cinta",
+    "rahayu/selamat",
+    "jaga",
+    "mulih/pulang",
+    "ngajegang/menjaga",
+    "keluarga"
+  ],
+  "puzzleItems": [],
+  "ayahNoteLines": [
+    "Gus, kalau kamu membaca halaman terakhir ini, berarti kamu sudah sampai.",
+    "Bukan hanya di desa, tapi di tempat yang lebih dalam dari itu.",
+    "Aji bangga.",
+    "Dan kalau ada seseorang yang menemanimu sampai di sini —",
+    "jaga dia baik-baik, seperti Dadong menjaga kenangan tentang Ibu."
+  ],
+  "prolog": [
+    {
+      "speaker": "",
+      "text": "Pagi. Agus bangun sebelum Nenek.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Ia menyiapkan yeh dan canang kecil dengan hati-hati — tanpa disuruh.",
+      "emotion": "narrate"
+    }
+  ],
+  "introDialog": [
+    {
+      "speaker": "Nenek",
+      "text": "Gus, sampun bangun? Puniki ragane sane dadosang?",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Inggih, Nek. Agus nyoba alon-alon.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Dulu buku ini milik Ayah. Sekarang rasanya seperti jembatan.",
+      "emotion": "reflective"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Jembatan ke mana?",
+      "emotion": "gentle"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Ke rumah. Ke Nenek. Ke kamu juga.",
+      "emotion": "honest"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Nek, Agus ingin tetap dekat dengan Ayu. Agus tidak mau terburu-buru.",
+      "emotion": "earnest"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Agus hanya ingin menjalaninya dengan cara yang baik.",
+      "emotion": "earnest"
+    },
+    {
+      "speaker": "",
+      "text": "Nenek menatap Ayu, lalu menatap Agus.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Yen ragane sareng Ayu saling ngajenin, saling ngajahin, sareng jaga keluarga, Dadong ngicen restu.",
+      "emotion": "blessing"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Tresna sane becik kedah madue rasa hormat.",
+      "emotion": "blessing"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Matur suksma, Nek.",
+      "emotion": "grateful"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Matur suksma, Nek. Agus akan jaga bahasa, keluarga, dan hati.",
+      "emotion": "determined"
+    },
+    {
+      "speaker": "",
+      "text": "Buku ayah terbuka di halaman kosong terakhir. Saatnya Agus menulis kalimat penutup perjalanannya.",
+      "emotion": "narrate"
+    }
+  ],
+  "epilog": [
+    {
+      "speaker": "",
+      "text": "Beberapa tahun kemudian.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Natah rumah Nenek, pagi hari. Suara ayam, aroma canang.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Rumah yang dulu terasa asing bagi Agus kini penuh.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Seorang anak kecil duduk di pangkuan Agus.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Buku kosakata ayah di tangannya — sampul makin usang, halaman bertambah.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Anak",
+      "text": "Aji, niki napi?",
+      "emotion": "curious"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Niki 'umah', Nak. Artine: tongos iraga mulih.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "",
+      "text": "Halaman yang ditunjuk anak adalah halaman 1.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Halaman yang sama yang dulu terasa seperti pintu terkunci bagi Agus di Chapter 1.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Anak",
+      "text": "Aji bisa basa Bali uli pidan?",
+      "emotion": "curious"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Uli Aji malajah teken Dadong... lan teken meme ceninge.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "",
+      "text": "Kamera bergerak ke teras.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Ayu mengawasi sambil tersenyum, persis seperti dulu ia mengawasi Agus belajar.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Di sebelahnya, foto Nenek terpajang dengan canang segar di depannya.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Nenek sudah tiada, tetapi tetap hadir lewat kebiasaan yang Agus jaga.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "Ayu",
+      "text": "Kamu ngajarinnya persis kayak Nenek ngajarin kamu.",
+      "emotion": "warm"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Aku cuma nerusin. Buku ini nggak pernah bener-bener punyaku. Aku cuma jagain biar tetep kebuka.",
+      "emotion": "reflective"
+    },
+    {
+      "speaker": "",
+      "text": "Anak menulis sesuatu di halaman kosong buku dengan tulisan yang masih berantakan.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Layar menutup pada halaman itu.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Mulih.",
+      "emotion": "narrate"
+    }
+  ],
+  "puzzleData": {
+    "sentenceTiles": [
+      "Titiang",
+      "sampun",
+      "mulih",
+      "lan",
+      "ngajegang",
+      "basa",
+      "keluarga",
+      "tresna",
+      "antuk"
+    ],
+    "sentenceAnswer": [
+      "Titiang",
+      "sampun",
+      "mulih",
+      "lan",
+      "ngajegang",
+      "basa",
+      "keluarga"
+    ],
+    "sentenceTranslation": "Aku sudah pulang dan menjaga bahasa keluarga.",
+    "sentenceHint": "Pulang dulu, lalu sebut tanggung jawabnya. Kalimat ini menutup buku ayah."
+  }
+}

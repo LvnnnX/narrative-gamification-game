@@ -21,6 +21,13 @@ namespace APBN.EditorTools
         [MenuItem("APBN/Build Main Menu Scene")]
         public static void BuildMainMenu()
         {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                EditorUtility.DisplayDialog("APBN Build Main Menu",
+                    "Keluar dari Play Mode dulu sebelum menjalankan builder ini.\n\nTekan Stop ▣ di toolbar Editor, terus coba lagi.",
+                    "OK");
+                return;
+            }
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var canvasGo = NewCanvas();
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
@@ -31,11 +38,8 @@ namespace APBN.EditorTools
             AddBaliMotif(canvasGo.transform, new Vector2(0, 900), 980);
             AddBaliMotif(canvasGo.transform, new Vector2(0, -900), 980);
             Panel("TitleShadow", canvasGo.transform, new Color(0.05f, 0.025f, 0.01f, 0.70f), new Vector2(0, 650), new Vector2(960, 340));
-            AddBaliFrame(canvasGo.transform, new Vector2(0, 650), new Vector2(980, 360));
-            var title = Label(canvasGo.transform, "Adventure Paradise\nof Bali Nusantara", 62, new Vector2(0, 710), new Vector2(980, 230));
-            title.color = new Color(1f, 0.92f, 0.72f);
-            var subtitle = Label(canvasGo.transform, "Rahajeng Rawuh - Belajar Bahasa & Budaya Bali", 30, new Vector2(0, 545), new Vector2(940, 70));
-            subtitle.color = new Color(1f, 0.86f, 0.52f);
+            APBNUIComponents.BuildTitleLogo(canvasGo.transform, "APBN Story", new Vector2(0, 700));
+            APBNUIComponents.BuildSubtitle(canvasGo.transform, "Belajar Bahasa Bali Lewat Cerita", new Vector2(0, 545));
             Panel("MenuCard", canvasGo.transform, new Color(0.12f, 0.06f, 0.025f, 0.74f), new Vector2(0, -120), new Vector2(760, 880));
             AddBaliFrame(canvasGo.transform, new Vector2(0, -120), new Vector2(790, 910));
 
@@ -341,7 +345,15 @@ namespace APBN.EditorTools
         static GameObject RawTexture(string n,Transform p,string assetPath,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(RawImage));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;var raw=go.GetComponent<RawImage>();raw.texture=AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);raw.color=raw.texture!=null?Color.white:BgTop;return go;}
         static GameObject Panel(string n,Transform p,Color c,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(Image));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;go.GetComponent<Image>().color=c;return go;}
         static TMP_Text Label(Transform p,string text,int size,Vector2 pos,Vector2 wh){var go=new GameObject("Label",typeof(RectTransform),typeof(CanvasRenderer),typeof(TextMeshProUGUI));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=wh;rt.anchoredPosition=pos;var tmp=go.GetComponent<TextMeshProUGUI>();tmp.text=text;tmp.fontSize=size;tmp.alignment=TextAlignmentOptions.Center;tmp.color=Color.black;return tmp;}
-        static GameObject Button(string n,Transform p,string text,Vector2 pos,Vector2 size){Panel(n+"Shadow",p,new Color(0.05f,0.03f,0.02f,0.45f),pos+new Vector2(0,-10),size);var go=Panel(n,p,ButtonGold,pos,size);AddInnerLine(go.transform,size);go.AddComponent<Button>();var label=Label(go.transform,text,30,Vector2.zero,size);label.fontStyle=FontStyles.Bold;label.color=new Color(0.16f,0.09f,0.03f);return go;}
+        static GameObject Button(string n, Transform p, string text, Vector2 pos, Vector2 size)
+        {
+            // Sprite-based button using selection_bg.png. Falls back to flat
+            // gold panel automatically if the sprite is missing (handled in
+            // APBNUIComponents.BuildChoiceButton).
+            var refs = APBN.EditorTools.APBNUIComponents.BuildChoiceButton(p, text, pos, size);
+            refs.root.name = n;
+            return refs.root;
+        }
 
         static void AddBaliFrame(Transform parent, Vector2 pos, Vector2 size)
         {

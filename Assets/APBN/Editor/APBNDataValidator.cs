@@ -14,8 +14,8 @@ namespace APBN.EditorTools
             var files = Directory.GetFiles("Assets/APBN/Data", "chapter_*.json");
             System.Array.Sort(files);
 
-            if (files.Length < 12)
-                issues.Add($"Expected at least 12 chapter files, found {files.Length}.");
+            if (files.Length < 13)
+                issues.Add($"Expected at least 13 chapter files, found {files.Length}.");
 
             var seenIds = new HashSet<int>();
 
@@ -27,7 +27,7 @@ namespace APBN.EditorTools
 
                 var cid = chapter.chapterId;
 
-                if (cid < 0 || cid > 12) issues.Add($"{path}: chapterId {cid} out of range 0-12.");
+                if (cid < 0 || cid > 13) issues.Add($"{path}: chapterId {cid} out of range 0-13.");
                 if (!seenIds.Add(cid)) issues.Add($"{path}: duplicate chapterId {cid}.");
                 if (string.IsNullOrWhiteSpace(chapter.title)) issues.Add($"{path}: empty title.");
                 if (string.IsNullOrWhiteSpace(chapter.location)) issues.Add($"{path}: empty location.");
@@ -77,6 +77,97 @@ namespace APBN.EditorTools
                 case "scramble":
                     if (string.IsNullOrWhiteSpace(pd.scrambleAnswer)) issues.Add($"{path}: puzzleData.scrambleAnswer empty.");
                     if (pd.scrambleAnswer?.Length < 2) issues.Add($"{path}: scrambleAnswer too short.");
+                    break;
+                case "fillmulti":
+                    if (pd.fillMultiBlanks == null || pd.fillMultiBlanks.Length < 2)
+                        issues.Add($"{path}: puzzleData.fillMultiBlanks needs >= 2 rows.");
+                    else
+                    {
+                        for (int i = 0; i < pd.fillMultiBlanks.Length; i++)
+                        {
+                            var b = pd.fillMultiBlanks[i];
+                            if (b == null) { issues.Add($"{path}: fillMultiBlanks[{i}] null."); continue; }
+                            if (string.IsNullOrWhiteSpace(b.prompt))
+                                issues.Add($"{path}: fillMultiBlanks[{i}].prompt empty.");
+                            if (b.options == null || b.options.Length < 2)
+                                issues.Add($"{path}: fillMultiBlanks[{i}].options needs >= 2.");
+                            else if (b.correct < 0 || b.correct >= b.options.Length)
+                                issues.Add($"{path}: fillMultiBlanks[{i}].correct out of range.");
+                        }
+                    }
+                    break;
+                case "sentence":
+                    if (pd.sentenceTiles == null || pd.sentenceTiles.Length < 2)
+                        issues.Add($"{path}: puzzleData.sentenceTiles needs >= 2.");
+                    if (pd.sentenceAnswer == null || pd.sentenceAnswer.Length < 2)
+                        issues.Add($"{path}: puzzleData.sentenceAnswer needs >= 2.");
+                    if (pd.sentenceTiles != null && pd.sentenceAnswer != null)
+                    {
+                        // every answer phrase must exist somewhere in the tile pool
+                        var pool = new HashSet<string>();
+                        foreach (var t in pd.sentenceTiles)
+                            if (!string.IsNullOrWhiteSpace(t)) pool.Add(t.Trim());
+                        foreach (var a in pd.sentenceAnswer)
+                        {
+                            if (string.IsNullOrWhiteSpace(a))
+                                issues.Add($"{path}: sentenceAnswer contains empty phrase.");
+                            else if (!pool.Contains(a.Trim()))
+                                issues.Add($"{path}: sentenceAnswer phrase '{a}' missing from sentenceTiles.");
+                        }
+                    }
+                    // Optional Stage B: if any of its fields are populated, all must be valid.
+                    bool hasB = (pd.sentenceTilesB != null && pd.sentenceTilesB.Length > 0)
+                              || (pd.sentenceAnswerB != null && pd.sentenceAnswerB.Length > 0);
+                    if (hasB)
+                    {
+                        if (pd.sentenceTilesB == null || pd.sentenceTilesB.Length < 2)
+                            issues.Add($"{path}: puzzleData.sentenceTilesB needs >= 2.");
+                        if (pd.sentenceAnswerB == null || pd.sentenceAnswerB.Length < 2)
+                            issues.Add($"{path}: puzzleData.sentenceAnswerB needs >= 2.");
+                        if (pd.sentenceTilesB != null && pd.sentenceAnswerB != null)
+                        {
+                            var poolB = new HashSet<string>();
+                            foreach (var t in pd.sentenceTilesB)
+                                if (!string.IsNullOrWhiteSpace(t)) poolB.Add(t.Trim());
+                            foreach (var a in pd.sentenceAnswerB)
+                            {
+                                if (string.IsNullOrWhiteSpace(a))
+                                    issues.Add($"{path}: sentenceAnswerB contains empty phrase.");
+                                else if (!poolB.Contains(a.Trim()))
+                                    issues.Add($"{path}: sentenceAnswerB phrase '{a}' missing from sentenceTilesB.");
+                            }
+                        }
+                    }
+                    break;
+                case "categorize":
+                    if (pd.categorizeTiles == null || pd.categorizeTiles.Length < 2)
+                        issues.Add($"{path}: puzzleData.categorizeTiles needs >= 2.");
+                    if (pd.categorizeBuckets == null || pd.categorizeBuckets.Length < 2)
+                        issues.Add($"{path}: puzzleData.categorizeBuckets needs >= 2.");
+                    if (pd.categorizeAnswer == null || pd.categorizeAnswer.Length != (pd.categorizeTiles?.Length ?? 0))
+                        issues.Add($"{path}: categorizeAnswer length must match categorizeTiles length.");
+                    if (pd.categorizeAnswer != null && pd.categorizeBuckets != null)
+                    {
+                        for (int i = 0; i < pd.categorizeAnswer.Length; i++)
+                        {
+                            int b = pd.categorizeAnswer[i];
+                            if (b < 0 || b >= pd.categorizeBuckets.Length)
+                                issues.Add($"{path}: categorizeAnswer[{i}]={b} out of bucket range.");
+                        }
+                    }
+                    break;
+                case "spotmistake":
+                    if (pd.spotItems == null || pd.spotItems.Length < 2)
+                        issues.Add($"{path}: puzzleData.spotItems needs >= 2.");
+                    if (pd.spotItems != null && (pd.spotMistakeIndex < 0 || pd.spotMistakeIndex >= pd.spotItems.Length))
+                        issues.Add($"{path}: spotMistakeIndex out of range.");
+                    // Stage 2 reuses pick* fields
+                    if (string.IsNullOrWhiteSpace(pd.pickQuestion))
+                        issues.Add($"{path}: spotmistake stage 2 needs pickQuestion.");
+                    if (pd.pickOptions == null || pd.pickOptions.Length < 2)
+                        issues.Add($"{path}: spotmistake stage 2 needs pickOptions >= 2.");
+                    if (pd.pickOptions != null && (pd.pickCorrect < 0 || pd.pickCorrect >= pd.pickOptions.Length))
+                        issues.Add($"{path}: spotmistake pickCorrect out of range.");
                     break;
                 case "order":
                 case "choice":

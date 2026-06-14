@@ -13,10 +13,13 @@ namespace APBN
         public string[] vocab;
         public string[] puzzleItems;
         public string ayahNote;
+        public string[] ayahNoteLines;
+        public bool puzzleGrantsLove;
         public DialogBranch dialogBranch;
         public DialogLine[] introDialog;
         public DialogLine[] prolog;
         public DialogLine[] epilog;
+        public Interlude interlude;
         public PuzzleData puzzleData;
     }
 
@@ -40,6 +43,23 @@ namespace APBN
     }
 
     /// <summary>
+    /// Optional bonus interlude that plays AFTER the chapter is complete and
+    /// BEFORE the complete panel — only shown when the player's Ayu affinity
+    /// is at or above <see cref="minAffinity"/>. Wires the vault's bonus nodes
+    /// (Agus-Ayu phases, Ayu hampir menyerah, Nenek-Ayu paon pagi, Nenek
+    /// menahan sedih) into the runtime without needing extra scenes.
+    /// </summary>
+    [Serializable]
+    public class Interlude
+    {
+        public string interludeId;     // stable id, e.g. "ch10_silent_terrace"
+        public string title;           // optional title card label
+        public int minAffinity;        // only show when Affinity.Ayu >= this
+        public bool grantsLove;        // if true, Affinity.AddAyu(1) when finished
+        public DialogLine[] lines;     // narrator/character dialog lines
+    }
+
+    /// <summary>
     /// Union type for puzzle-specific data. Only the fields matching
     /// puzzleType are populated. The runtime dispatches on puzzleType.
     /// </summary>
@@ -55,6 +75,7 @@ namespace APBN
         public string pickQuestion;
         public string[] pickOptions; // 3-4 choices
         public int pickCorrect;      // index of correct answer
+        public string pickHint;      // optional context-specific hint
 
         // Word Match  (puzzleType: "pairs")
         public string[] matchLeft;   // Bali words
@@ -70,5 +91,63 @@ namespace APBN
         // Word Scramble  (puzzleType: "scramble")
         public string scrambleAnswer; // word to unscramble
         public string scrambleHint;   // meaning hint
+
+        // Multi-blank Fill  (puzzleType: "fillmulti")
+        // Each blank is one row: prompt with ___, three options, one correct.
+        public FillMultiBlank[] fillMultiBlanks;
+        public string fillMultiHint;
+
+        // Sentence Builder  (puzzleType: "sentence")
+        // Player taps phrase tiles in order to build a sentence.
+        public string[] sentenceTiles;        // tile pool (will be shuffled)
+        public string[] sentenceAnswer;       // canonical correct order
+        public string sentenceTranslation;    // shown after correct
+        public string sentenceHint;           // shown in hint band
+
+        // Optional Stage B for two-part sentence builders (e.g. Ch11 vault
+        // patch: salam/maaf/terima kasih on stage 1, janji belajar/keluarga
+        // on stage 2, with a breath-line in between).
+        public string sentenceMidpointSpeaker;   // speaker for the breath line
+        public string sentenceMidpointText;      // dialog shown after Stage A passes
+        public string[] sentenceTilesB;
+        public string[] sentenceAnswerB;
+        public string sentenceTranslationB;
+        public string sentenceHintB;
+
+        // Categorize  (puzzleType: "categorize")
+        // Player drags or taps each tile into one of N buckets.
+        public string categorizePrompt;       // e.g. "Sortir 6 kata ke kategori yang tepat:"
+        public string[] categorizeTiles;      // pool of words to sort
+        public string[] categorizeBuckets;    // bucket display labels
+        public int[] categorizeAnswer;        // answer[i] = bucket index for tiles[i]
+        public string categorizeHint;
+
+        // Spot the Mistake  (puzzleType: "spotmistake")
+        // Player taps the wrong-placed item from N visible items, then a
+        // listen-respond stage runs (apologize-correctly).
+        public string spotPrompt;             // e.g. "Salah satu benda diletakkan keliru. Tap yang salah."
+        public string[] spotItems;            // visible items
+        public int spotMistakeIndex;          // which item is the wrong one
+        public string spotHint;
+        public int spotMaxAttempts;           // 0 = unlimited
+        // After spot stage finishes, the same JSON's pick* fields drive the
+        // follow-up listen-respond stage. Keeps puzzle data flat.
+
+        // Optional inter-stage dialog beat (Ch9 vault: Konflik Ayu plays
+        // BETWEEN spot-mistake and apology-pick). Each line shown as a
+        // tap-to-advance overlay; speaker name appears in bold above text.
+        public DialogLine[] interStageLines;
+    }
+
+    /// <summary>
+    /// One blank in a multi-blank fill puzzle.
+    /// </summary>
+    [Serializable]
+    public class FillMultiBlank
+    {
+        public string prompt;     // sentence with ___ marker
+        public string[] options;  // exactly 3 options
+        public int correct;       // index into options
+        public string feedback;   // optional explanation when wrong
     }
 }

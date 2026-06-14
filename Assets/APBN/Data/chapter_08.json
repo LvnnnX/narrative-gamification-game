@@ -34,7 +34,7 @@
     },
     {
       "speaker": "Agus",
-      "text": "Nenek menyebut Ibu, kan?",
+      "text": "Nenek nyebut Ibu, kan?",
       "emotion": "hopeful"
     },
     {
@@ -54,7 +54,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Kalau tidak ingat, kamu boleh mulai mengenal.",
+      "text": "Kalau nggak inget, kamu boleh mulai kenal.",
       "emotion": "wise"
     },
     {
@@ -101,7 +101,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Nenek bilang, justru karena itu ibumu ingin kamu belajar. Supaya kamu bisa mengucapkannya.",
+      "text": "Nenek bilang, justru karena itu ibumu mau kamu belajar. Biar kamu bisa ngucapinnya.",
       "emotion": "gentle"
     },
     {
@@ -110,6 +110,39 @@
       "emotion": "determined"
     }
   ],
+  "interlude": {
+    "interludeId": "nenek_mengingat_ibu",
+    "title": "Sore yang panjang",
+    "minAffinity": 1,
+    "grantsLove": false,
+    "lines": [
+      {
+        "speaker": "",
+        "text": "Setelah album keluarga tersusun, Nenek tetap duduk di natah, memandangi sebuah foto lama.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "Nenek",
+        "text": "Meme ragane yen kenyem, natah niki terasa becik pisan. Ragane mirip ipun yen bingung.",
+        "emotion": "wistful"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Nenek bilang aku mirip Ibu?",
+        "emotion": "surprised"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Iya. Terutama saat bingung.",
+        "emotion": "warm"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Untuk pertama kalinya, bingung terasa seperti warisan yang baik.",
+        "emotion": "reflective"
+      }
+    ]
+  },
   "puzzleData": {
     "fillText": "\"Cening, yen suba bisa mabasa Bali, orahang teken dadong: ___ suba ngempu titiang.\"",
     "fillAnswer": "suksma",

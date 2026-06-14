@@ -2,8 +2,8 @@
   "chapterId": 9,
   "title": "Salah Paham",
   "location": "area banten",
-  "puzzleType": "pick",
-  "puzzleId": "chapter_09_pick",
+  "puzzleType": "spotmistake",
+  "puzzleId": "chapter_09_spotmistake",
   "vocab": [
     "ampura/maaf",
     "salah",
@@ -13,7 +13,13 @@
     "malih/lagi"
   ],
   "puzzleItems": [],
-  "ayahNote": "Gus, aku pernah salah meletakkan perlengkapan banten karena sok tahu. Dadong tidak menegurku dengan kata-kata — beliau hanya memperbaiki dengan tangan sambil berbisik doa. Itu lebih berat dari teguran apapun. Belajar basa Bali bukan hanya soal kata, tapi tahu kapan harus diam dan mendengar.",
+  "ayahNoteLines": [
+    "Gus, aku pernah salah meletakkan perlengkapan banten karena sok tahu.",
+    "Dadong tidak menegurku dengan kata-kata.",
+    "Beliau hanya memperbaiki dengan tangan sambil berbisik doa.",
+    "Itu lebih berat dari teguran apapun.",
+    "Belajar basa Bali bukan hanya soal kata, tapi tahu kapan harus diam dan mendengar."
+  ],
   "prolog": [
     {
       "speaker": "",
@@ -34,38 +40,18 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Kamu yakin paham, atau cuma tidak mau tanya?",
+      "text": "Kamu yakin paham, atau cuma males tanya?",
       "emotion": "concerned"
     },
     {
       "speaker": "",
-      "text": "Agus menaruh benda di tempat keliru.",
+      "text": "Tiga benda terpampang di atas tikar. Salah satu ditaruh di posisi yang keliru.",
       "emotion": "narrate"
     },
     {
-      "speaker": "Ayu",
-      "text": "Gus, berhenti. Itu bukan tempatnya.",
-      "emotion": "stern"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Aku sedang mencoba.",
-      "emotion": "defensive"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Mencoba tidak sama dengan sok yakin.",
-      "emotion": "firm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Aku capek terlihat bodoh terus.",
-      "emotion": "frustrated"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Semua orang yang belajar pernah terlihat bodoh. Yang berbahaya itu pura-pura pintar di tempat yang harus dihormati.",
-      "emotion": "wise"
+      "speaker": "",
+      "text": "Ayu terlihat lebih tegang dari biasanya — ia tahu benda itu tidak boleh diperlakukan sembarangan.",
+      "emotion": "narrate"
     }
   ],
   "epilog": [
@@ -81,7 +67,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Nenek tidak marah. Nenek senang kamu berani mengaku.",
+      "text": "Nenek nggak marah. Nenek seneng kamu berani ngaku.",
       "emotion": "gentle"
     },
     {
@@ -91,12 +77,59 @@
     }
   ],
   "puzzleData": {
+    "spotPrompt": "Tiga benda di atas tikar. Tap yang menurutmu salah letaknya — sebelum Ayu menegur.",
+    "spotItems": [
+      "Canang ring natah",
+      "Bunga ring sisi pelangkiran",
+      "Tirta ring sisi merajan"
+    ],
+    "spotMistakeIndex": 1,
+    "spotHint": "Lihat dengan tenang — yang mana yang seharusnya tidak di sana? Posisi pelangkiran dan natah berbeda fungsi.",
+    "spotMaxAttempts": 0,
+    "interStageLines": [
+      {
+        "speaker": "Agus",
+        "text": "Aku... pikir aku sudah hafal urutannya.",
+        "emotion": "remorseful"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Hafal beda dengan paham. Mencoba tidak sama dengan sok yakin.",
+        "emotion": "firm"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Aku capek keliatan bodoh terus.",
+        "emotion": "frustrated"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Semua orang yang belajar pernah keliatan bodoh.",
+        "emotion": "wise"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Yang berbahaya itu pura-pura pintar di tempat yang harus dihormati.",
+        "emotion": "firm"
+      },
+      {
+        "speaker": "",
+        "text": "Agus terdiam karena tahu Ayu benar. Nenek menunggu.",
+        "emotion": "narrate"
+      }
+    ],
     "pickQuestion": "Agus harus meminta maaf kepada Nenek. Pilih kalimat yang TEPAT dalam bahasa Bali:",
     "pickOptions": [
       "Nek, ampura. Agus salah. Agus patut mataken dumun.",
       "Maaf ya, Nek. Aku tidak sengaja.",
       "Nek, Agus tidak tahu aturannya."
     ],
-    "pickCorrect": 0
+    "pickCorrect": 0,
+    "pickHint": "Permintaan maaf ke Nenek di tempat banten harus pakai bahasa Bali — bukan penjelasan, bukan basa Indonesia santai. 'Ampura' lalu akui salahnya.",
+    "dialogueFeedback": [
+      "",
+      "Nenek mengerti Indonesia, tapi momen ini lebih dalam dari sekadar 'maaf ya'. Coba dalam bahasa Bali.",
+      "Itu penjelasan, bukan permintaan maaf. Coba lagi."
+    ]
   }
 }

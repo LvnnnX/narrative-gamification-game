@@ -24,9 +24,16 @@ namespace APBN
                .color = new Color(0.1f, 0.06f, 0.03f);
             PuzzleHints.Add(rt, card.transform, chapter, new Vector2(0, 200), new Vector2(760, 50));
 
-            // Answer display area
+            // Answer display area — backed by wordslot pixel-art when bundled.
+            // Sprite tracks player progress:
+            //   Blank    — no letters placed
+            //   Faded    — letters in progress (some placed, not full word)
+            //   Revealed — full correct word locked in
+            //   Sparkle  — brief celebration on correct, reverts to Revealed
             var answerArea = rt.Panel("AnswerArea", card.transform,
                 new Color(0.85f, 0.82f, 0.72f), new Vector2(0, 100), new Vector2(600, 90));
+            var answerImg = answerArea.GetComponent<Image>();
+            WordSlotSprites.Apply(answerImg, WordSlotSprites.State.Blank);
             var answerLabel = rt.Label(answerArea.transform, "", 36, Vector2.zero, new Vector2(580, 80));
             answerLabel.color = new Color(0.1f, 0.06f, 0.03f);
 
@@ -90,6 +97,12 @@ namespace APBN
                     placedLetters.Add(letter);
                     tile.SetActive(false);
                     answerLabel.text = new string(placedLetters.ToArray());
+                    // Refresh wordslot state — Faded while assembling.
+                    if (WordSlotSprites.Available && placedLetters.Count > 0
+                        && placedLetters.Count < data.scrambleAnswer.Length)
+                    {
+                        WordSlotSprites.Apply(answerImg, WordSlotSprites.State.Faded);
+                    }
 
                     // Check if answer matches
                     if (new string(placedLetters.ToArray()) == data.scrambleAnswer)
@@ -97,6 +110,9 @@ namespace APBN
                         SfxBus.Instance?.Correct();
                         rt.ShowFeedback("Becik. Jawabanmu tepat!", BaliPalette.FeedbackCorrect);
                         rt.SetInteractable(card, false);
+                        // Sparkle celebration → Revealed lock-in.
+                        if (WordSlotSprites.Available)
+                            rt.StartCoroutine(WordSlotSprites.PlaySparkle(answerImg));
                         rt.StartCoroutine(rt.CompleteChapterDelayed(0.8f));
                     }
                     else if (placedLetters.Count >= data.scrambleAnswer.Length)
@@ -104,12 +120,13 @@ namespace APBN
                         // Wrong — reset
                         SfxBus.Instance?.Wrong();
                         rt.ShowFeedback($"Coba lagi. Jawaban: {data.scrambleAnswer}", BaliPalette.FeedbackWrong);
-                        rt.StartCoroutine(ResetTiles(tileButtons, placedLetters, answerLabel));
+                        rt.StartCoroutine(ResetTiles(tileButtons, placedLetters, answerLabel, answerImg));
                     }
                 });
             }
 
-            // Undo button
+            // Undo button — revert last letter, refresh wordslot to Blank
+            // when fully cleared, else stay Faded.
             var undo = rt.Button("UndoButton", tileArea.transform, "<- Hapus", new Vector2(0, -150), new Vector2(200, 60));
             undo.GetComponent<Button>().onClick.AddListener(() =>
             {
@@ -117,6 +134,13 @@ namespace APBN
                 char last = placedLetters[placedLetters.Count - 1];
                 placedLetters.RemoveAt(placedLetters.Count - 1);
                 answerLabel.text = placedLetters.Count > 0 ? new string(placedLetters.ToArray()) : "";
+                if (WordSlotSprites.Available)
+                {
+                    WordSlotSprites.Apply(answerImg,
+                        placedLetters.Count == 0
+                            ? WordSlotSprites.State.Blank
+                            : WordSlotSprites.State.Faded);
+                }
 
                 // Re-show the tile
                 foreach (var t in tileButtons)
@@ -131,11 +155,13 @@ namespace APBN
             });
         }
 
-        private static IEnumerator ResetTiles(List<GameObject> tiles, List<char> letters, TMP_Text label)
+        private static IEnumerator ResetTiles(List<GameObject> tiles, List<char> letters, TMP_Text label, Image answerImg = null)
         {
             yield return new WaitForSecondsRealtime(1f);
             letters.Clear();
             label.text = "";
+            if (answerImg != null && WordSlotSprites.Available)
+                WordSlotSprites.Apply(answerImg, WordSlotSprites.State.Blank);
             foreach (var t in tiles) t.SetActive(true);
         }
     }

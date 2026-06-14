@@ -2,8 +2,8 @@
   "chapterId": 7,
   "title": "Bale Banjar",
   "location": "bale banjar",
-  "puzzleType": "fill",
-  "puzzleId": "chapter_07_fill",
+  "puzzleType": "pick",
+  "puzzleId": "chapter_07_tone",
   "vocab": [
     "lugrayang/permisi",
     "sareng/bersama",
@@ -13,7 +13,12 @@
     "becik/baik"
   ],
   "puzzleItems": [],
-  "ayahNote": "Gus, di bale banjar aku belajar bahwa bahasa Bali punya lapisan yang tidak diajarkan di buku. Ada kata-kata yang hanya terasa benar kalau kamu sudah ada di ruangan itu, bergerak bersama warga. 'Lugrayang' adalah salah satunya. Aku butuh tiga minggu sebelum berani mengucapkannya tanpa takut salah.",
+  "ayahNoteLines": [
+    "Gus, di bale banjar aku belajar bahwa bahasa Bali punya lapisan yang tidak diajarkan di buku.",
+    "Ada kata-kata yang hanya terasa benar kalau kamu sudah ada di ruangan itu, bergerak bersama warga.",
+    "'Lugrayang' adalah salah satunya.",
+    "Aku butuh tiga minggu sebelum berani mengucapkannya tanpa takut salah."
+  ],
   "prolog": [
     {
       "speaker": "",
@@ -34,7 +39,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Tiga kata itu bisa membuatmu tidak terlihat seperti turis di rumah sendiri.",
+      "text": "Tiga kata itu bisa bikin kamu nggak keliatan kayak turis di rumah sendiri.",
       "emotion": "warm"
     },
     {
@@ -54,7 +59,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Lihat? Warga tidak menuntut kamu sempurna. Mereka lihat kamu mau ikut bergerak.",
+      "text": "Liat? Warga nggak nuntut kamu sempurna. Mereka liat kamu mau ikut gerak.",
       "emotion": "gentle"
     },
     {
@@ -90,9 +95,63 @@
       "emotion": "hopeful"
     }
   ],
+  "interlude": {
+    "interludeId": "ayu_hampir_menyerah",
+    "title": "Setelah keluar dari banjar",
+    "minAffinity": 1,
+    "grantsLove": false,
+    "lines": [
+      {
+        "speaker": "",
+        "text": "Setelah kegiatan banjar selesai, Ayu duduk lebih lama dari biasanya.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "",
+        "text": "Ekspresinya berbeda — ada lelah yang tidak ditampilkan ke warga.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Kadang aku juga capek, Gus. Orang kira aku selalu bisa jelasin semuanya karena dari sini.",
+        "emotion": "vulnerable"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Aku kira kamu nggak pernah bingung soal bahasa.",
+        "emotion": "surprised"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Aku juga pernah ditegur gara-gara kebanyakan pakai bahasa Indonesia.",
+        "emotion": "honest"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Jadi pas aku bantuin kamu, aku juga kayak ngingetin diri sendiri.",
+        "emotion": "honest"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Berarti kita sama-sama belajar pulang?",
+        "emotion": "warm"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Mungkin. Bedanya, kamu pulang dari jauh. Aku pulang dari kebiasaan lupa.",
+        "emotion": "reflective"
+      }
+    ]
+  },
   "puzzleData": {
-    "fillText": "\"___, titiang milu ngajahin.\" (___ , saya ikut membantu.)",
-    "fillAnswer": "lugrayang",
-    "fillHint": "Kata yang dipakai saat mau ikut atau masuk ke ruang orang lain"
+    "pickQuestion": "Agus mendekati warga banjar, ingin ikut bantu. Pilih kalimat yang paling tepat untuk konteks banjar — ruang publik dengan sor-singgih ketat.",
+    "pickOptions": [
+      "Halo Pak, aku ikut ya. (Indonesia + andap, terlalu kasual)",
+      "Permisi, saya ikut bantu. (Indonesia sopan, bukan bahasa banjar)",
+      "Lugrayang, titiang milu ngajahin. (Bali alus — register banjar)",
+      "Hai, gabung yuk. (Indonesia informal, tidak pantas)"
+    ],
+    "pickCorrect": 2,
+    "pickHint": "Banjar punya ruangnya sendiri. Pilih register Bali alus, bukan Indonesia kasual atau sopan biasa."
   }
 }

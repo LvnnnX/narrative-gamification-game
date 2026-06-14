@@ -12,10 +12,14 @@ namespace APBN
             return chapter.puzzleType switch
             {
                 "fill" => Safe(data.fillHint, "Isi kata yang hilang dari kalimat cerita."),
-                "pick" => PickHint(),
+                "pick" => Safe(data.pickHint, "Eliminasi pilihan yang tidak sesuai cerita, lalu pilih makna yang paling pas."),
                 "pairs" => "Pilih satu kata Bali di kiri, lalu pilih arti Indonesianya di kanan.",
                 "dialog" => "Pilih respons yang paling sopan dan sesuai konteks percakapan.",
                 "scramble" => Safe(data.scrambleHint, "Susun huruf sampai menjadi kata Bali yang benar."),
+                "fillmulti" => Safe(data.fillMultiHint, "Lengkapi tiap arahan Nenek satu per satu — kata benda dulu, baru arah."),
+                "sentence" => Safe(data.sentenceHint, "Susun frasa menjadi kalimat sopan. Mulai dari sapaan, akhiri dengan janji."),
+                "categorize" => Safe(data.categorizeHint, "Lihat tiap kata: dimakan, diminum, atau wadahnya? Tap kata, lalu tap kategori yang cocok."),
+                "spotmistake" => Safe(data.spotHint, "Salah satu benda tidak pada tempatnya. Tap yang salah sebelum Ayu menegur."),
                 _ => "Baca instruksi puzzle baik-baik, lalu cocokkan dengan cerita."
             };
         }
@@ -24,11 +28,6 @@ namespace APBN
         {
             var label = rt.Label(parent, "Hint: " + ForChapter(chapter), fontSize, pos, size);
             label.color = new Color(0.32f, 0.24f, 0.12f);
-        }
-
-        private static string PickHint()
-        {
-            return "Eliminasi pilihan yang tidak sesuai cerita, lalu pilih makna yang paling pas.";
         }
 
         private static string Safe(string value, string fallback) => string.IsNullOrWhiteSpace(value) ? fallback : value;

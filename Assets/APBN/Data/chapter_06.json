@@ -15,7 +15,12 @@
     "mulih/pulang"
   ],
   "puzzleItems": [],
-  "ayahNote": "Gus, pasar desa adalah ujian bahasa yang sesungguhnya. Tidak ada yang bisa kamu tunda, tidak ada yang bisa kamu minta ulang pelan-pelan. Pedagang bicara cepat, dan aku pernah pulang dengan membeli buah yang salah dua kali. Tapi dari kesalahan itu aku hafal: woh, baas, tumbas — tiga kata yang menyelamatkanku.",
+  "ayahNoteLines": [
+    "Gus, pasar desa adalah ujian bahasa yang sesungguhnya.",
+    "Tidak ada yang bisa kamu tunda, tidak ada yang bisa kamu minta ulang pelan-pelan.",
+    "Pedagang bicara cepat, dan aku pernah pulang dengan membeli buah yang salah dua kali.",
+    "Tapi dari kesalahan itu aku hafal: woh, baas, tumbas — tiga kata yang menyelamatkanku."
+  ],
   "prolog": [
     {
       "speaker": "",
@@ -31,7 +36,7 @@
     },
     {
       "speaker": "Agus",
-      "text": "Aku dengar pasar, buah, beras. Itu sudah cukup untuk bertahan hidup?",
+      "text": "Aku dengar pasar, buah, beras. Udah cukup buat bertahan hidup?",
       "emotion": "nervous"
     },
     {
@@ -51,7 +56,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Kalau benar, kita sampai pasar. Kalau salah, kita dapat chapter tambahan: tersesat.",
+      "text": "Kalau bener, kita sampai pasar. Kalau salah, kita dapet chapter tambahan: tersesat.",
       "emotion": "playful"
     },
     {
@@ -66,7 +71,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Bagus. Jangan lupa senyum. Senyum juga membantu tata bahasa.",
+      "text": "Bagus. Jangan lupa senyum. Senyum juga bantu tata bahasa.",
       "emotion": "warm"
     }
   ],
@@ -78,7 +83,7 @@
     },
     {
       "speaker": "Agus",
-      "text": "Aku bicara ke orang selain Nenek dan tidak hancur.",
+      "text": "Aku ngobrol sama orang selain Nenek dan masih utuh.",
       "emotion": "proud"
     },
     {
@@ -87,6 +92,39 @@
       "emotion": "teasing"
     }
   ],
+  "interlude": {
+    "interludeId": "ayu_fase3_saling_nyaman",
+    "title": "Pulang dari pasar",
+    "minAffinity": 1,
+    "grantsLove": false,
+    "lines": [
+      {
+        "speaker": "",
+        "text": "Dalam perjalanan pulang dari pasar, Agus menenteng baas, Ayu menenteng woh.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Kalau aku salah lagi, kamu marah?",
+        "emotion": "playful"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Salah karena belajar, tidak. Salah karena sok tahu, iya.",
+        "emotion": "warm"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Berarti tugasku tetap rendah hati.",
+        "emotion": "honest"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Akhirnya ada pelajaran yang langsung kamu pahami.",
+        "emotion": "teasing"
+      }
+    ]
+  },
   "puzzleData": {
     "pickQuestion": "Pedagang: \"Napi sane jagi katumbas, Gus?\" (Apa yang mau dibeli?) — Apa jawabanmu?",
     "pickOptions": [
@@ -94,6 +132,7 @@
       "Aku mau beli buah dan beras.",
       "Hm... sebentar, aku tanya Ayu dulu."
     ],
-    "pickCorrect": 0
+    "pickCorrect": 0,
+    "pickHint": "Pedagang bertanya dalam bahasa Bali. Jawab langsung dengan kata Bali yang Nenek titipkan tadi pagi: woh kalih baas."
   }
 }

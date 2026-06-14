@@ -2,18 +2,23 @@
   "chapterId": 4,
   "title": "Ayu di Paon",
   "location": "paon (dapur)",
-  "puzzleType": "pick",
-  "puzzleId": "chapter_04_pick",
+  "puzzleType": "categorize",
+  "puzzleId": "chapter_04_categorize",
   "vocab": [
     "yeh/air",
     "ajengan/makanan",
-    "nasi",
-    "piring",
-    "gelas",
-    "woh/buah"
+    "tengen/kanan",
+    "kiwa/kiri",
+    "ngajeng/makan",
+    "ajeng/maju"
   ],
   "puzzleItems": [],
-  "ayahNote": "Gus, pertama kali Dadong minta aku ambil 'yeh', aku bawa garam. Beliau tertawa sampai matanya berkaca. Sejak itu aku hafal: yeh itu air, bukan benda keras yang ada di dapur. Semoga kamu tidak perlu pengalaman yang sama.",
+  "ayahNoteLines": [
+    "Gus, pertama kali Dadong minta aku ambil 'yeh', aku bawa garam.",
+    "Beliau tertawa sampai matanya berkaca.",
+    "Sejak itu aku hafal: yeh itu air, bukan benda keras yang ada di dapur.",
+    "Semoga kamu tidak perlu pengalaman yang sama."
+  ],
   "prolog": [
     {
       "speaker": "",
@@ -39,33 +44,38 @@
     },
     {
       "speaker": "Nenek",
-      "text": "Yeh ring kendi. Ajengan ring meja. Piring dadosang ring sisi tengen.",
+      "text": "Tulung Gus, susun piranti meja makan iki sesuai genahnya.",
       "emotion": "gentle"
     },
     {
       "speaker": "Agus",
-      "text": "Air di kendi. Makanan di meja. Piring sebelah kanan.",
-      "emotion": "focusing"
+      "text": "Susun... per kategori? Piring ke mana, yeh ke mana?",
+      "emotion": "thinking"
     },
     {
       "speaker": "Ayu",
-      "text": "Kamu benar. Jangan terlihat terlalu bangga.",
-      "emotion": "playful"
+      "text": "Cari potongan besar dulu. Mana yang dimakan/diminum, mana yang wadah.",
+      "emotion": "teach"
     },
     {
       "speaker": "Ayu",
-      "text": "Kalau Nenek bicara cepat, ambil kata benda dulu: yeh, piring, meja. Setelah itu baru arah.",
+      "text": "Kalau Nenek ngomong cepet, ambil kata benda dulu: yeh, piring, meja. Baru arahnya.",
       "emotion": "teach"
     },
     {
       "speaker": "Agus",
-      "text": "Jadi aku tidak harus menangkap semua?",
+      "text": "Jadi aku nggak harus nangkep semua?",
       "emotion": "curious"
     },
     {
       "speaker": "Ayu",
       "text": "Belajar bahasa itu seperti puzzle. Cari potongan besar dulu.",
       "emotion": "warm"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Mangkin coba lengkapi tiga arahan ene. Alon-alon, satu-satu.",
+      "emotion": "teach"
     }
   ],
   "epilog": [
@@ -76,7 +86,7 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Kali ini kamu benar semua. Itu rekor baru.",
+      "text": "Tiga sekaligus. Itu rekor baru.",
       "emotion": "proud"
     },
     {
@@ -86,17 +96,58 @@
     },
     {
       "speaker": "Ayu",
-      "text": "Kalau begitu besok ambil keberanian yang lebih besar.",
+      "text": "Kalau gitu besok ambil keberanian yang lebih gede.",
       "emotion": "encouraging"
     }
   ],
+  "interlude": {
+    "interludeId": "ayu_fase2_teman_belajar",
+    "title": "Sebelum Ayu pulang",
+    "minAffinity": 0,
+    "grantsLove": false,
+    "lines": [
+      {
+        "speaker": "",
+        "text": "Setelah meja dapur bersih, Ayu memperhatikan buku catatan Agus.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Kamu menulis kata 'yeh' tiga kali.",
+        "emotion": "teasing"
+      },
+      {
+        "speaker": "Agus",
+        "text": "Trauma hampir mengambil garam.",
+        "emotion": "playful"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Trauma yang produktif.",
+        "emotion": "warm"
+      },
+      {
+        "speaker": "",
+        "text": "Ayu pulang dengan langkah yang sedikit lebih lama dari biasanya.",
+        "emotion": "narrate"
+      }
+    ]
+  },
   "puzzleData": {
-    "pickQuestion": "Nenek bilang: \"___ ring kendi.\" Lengkapi kata yang hilang.",
-    "pickOptions": [
+    "categorizePrompt": "Sortir 6 kosakata Bali ke kategori yang tepat — Isi atau Wadah?",
+    "categorizeTiles": [
       "yeh",
       "ajengan",
-      "woh"
+      "nasi",
+      "woh",
+      "piring",
+      "gelas"
     ],
-    "pickCorrect": 0
+    "categorizeBuckets": [
+      "Isi (yang dimakan/diminum)",
+      "Wadah"
+    ],
+    "categorizeAnswer": [0, 0, 0, 0, 1, 1],
+    "categorizeHint": "Tanya dulu: kata ini diminum, dimakan, atau jadi tempat? yeh, ajengan, nasi, woh = isi. piring, gelas = wadah."
   }
 }

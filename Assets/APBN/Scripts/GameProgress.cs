@@ -4,7 +4,7 @@ namespace APBN
 {
     public static class GameProgress
     {
-        public const int TotalChapters = 12;
+        public const int TotalChapters = 13;
 
         public static bool IsComplete(int chapterId) => PlayerPrefs.GetInt(Key(chapterId), 0) == 1;
 

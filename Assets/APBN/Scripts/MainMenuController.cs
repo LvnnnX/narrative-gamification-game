@@ -119,9 +119,9 @@ namespace APBN
             {
                 int pct = Mathf.RoundToInt(percent * 100f);
                 if (!has)
-                    progressSummaryLabel.text = "Progress 0/12 (0%) - Start a new journey";
+                    progressSummaryLabel.text = $"Progress 0/{GameProgress.TotalChapters} (0%) - Start a new journey";
                 else if (completed >= GameProgress.TotalChapters)
-                    progressSummaryLabel.text = "Progress 12/12 (100%) - Story complete";
+                    progressSummaryLabel.text = $"Progress {GameProgress.TotalChapters}/{GameProgress.TotalChapters} (100%) - Story complete";
                 else
                     progressSummaryLabel.text = $"Progress {completed}/{GameProgress.TotalChapters} ({pct}%) - Current: Chapter {target:00}";
             }
@@ -392,7 +392,7 @@ namespace APBN
 
         private void ResetMechanicTips()
         {
-            string[] types = { "fill", "pick", "pairs", "dialog", "scramble", "legacy" };
+            string[] types = { "fill", "pick", "pairs", "dialog", "scramble", "fillmulti", "sentence", "categorize", "spotmistake", "legacy" };
             foreach (var type in types) PlayerPrefs.DeleteKey("apbn_tip_seen_" + type);
             PlayerPrefs.Save();
         }

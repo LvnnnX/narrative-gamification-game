@@ -1,45 +1,87 @@
 {
   "chapterId": 12,
-  "title": "Bicara dengan Nenek & Restu",
-  "location": "teras malam → natah pagi",
-  "puzzleType": "scramble",
-  "puzzleId": "chapter_12_scramble",
+  "title": "Bicara dengan Nenek",
+  "location": "teras malam",
+  "puzzleType": "sentence",
+  "puzzleId": "chapter_12_sentence",
   "vocab": [
     "titiang/saya (hormat)",
     "ampura/maaf",
     "matur suksma/terima kasih",
-    "tresna/cinta",
-    "eling/ingat",
+    "kayun/ingin",
     "melajah/belajar",
-    "restu",
-    "rahayu/selamat",
-    "jaga/jaga",
-    "mulih/pulang"
+    "keluarga"
   ],
   "puzzleItems": [],
-  "ayahNote": "Gus, kalau kamu membaca halaman terakhir ini, berarti kamu sudah sampai. Bukan hanya di desa, tapi di tempat yang lebih dalam dari itu. Aji bangga. Dan kalau ada seseorang yang menemanimu sampai di sini — jaga dia baik-baik, seperti Dadong menjaga kenangan tentang Ibu.",
+  "ayahNoteLines": [
+    "Gus, kalau kamu sampai di halaman ini, kamu sudah dekat.",
+    "Yang Nenek tunggu bukan kalimat sempurna — beliau menunggu kamu duduk dan berbicara.",
+    "Aji bangga."
+  ],
   "prolog": [
     {
       "speaker": "",
       "text": "Klimaks. Agus ingin bicara langsung kepada Nenek tanpa Ayu menerjemahkan penuh.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Karena pengakuan ini panjang dan berat, kalimatnya disusun dalam dua tarikan nafas.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Tombol Figure Out hanya akan memberi arti kata, bukan jawaban utuh.",
       "emotion": "narrate"
     }
   ],
   "introDialog": [
     {
       "speaker": "Agus",
-      "text": "Ayu, aku mau bicara ke Nenek. Kalau aku salah, jangan langsung bantu.",
+      "text": "Ayu, aku mau bicara ke Nenek. Kalau aku salah, jangan langsung bantu ya.",
       "emotion": "determined"
     },
     {
       "speaker": "Ayu",
-      "text": "Aku bantu kalau kamu benar-benar tersesat. Tapi jalan pertamanya harus kamu ambil sendiri.",
+      "text": "Aku bantu kalau kamu bener-bener tersesat. Tapi jalan pertamanya kamu ambil sendiri.",
       "emotion": "supportive"
     },
     {
+      "speaker": "",
+      "text": "Agus duduk di depan Nenek. Ayu mundur satu langkah. Tidak ada yang berbicara.",
+      "emotion": "narrate"
+    },
+    {
       "speaker": "Agus",
-      "text": "Nek, titiang matur suksma. Ampura, dumun Agus rauh driki antuk rasa kapaksa. Mangkin Agus kayun melajah basa Bali. Agus kayun dados bagian saking keluarga niki.",
+      "text": "Bagian 1: salam, terima kasih, permintaan maaf, dan alasan dulu datang.",
+      "emotion": "focusing"
+    }
+  ],
+  "epilog": [
+    {
+      "speaker": "Agus",
+      "text": "Nek, titiang matur suksma. Ampura, dumun Agus rauh driki antuk rasa kapaksa.",
       "emotion": "earnest"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Mangkin Agus kayun melajah basa Bali. Agus kayun dados bagian saking keluarga niki.",
+      "emotion": "earnest"
+    },
+    {
+      "speaker": "",
+      "text": "Tombol Figure Out dinonaktifkan.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Untuk pertama kalinya, Agus berbicara Bali tanpa terjemahan.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Dan pemain pun memahaminya tanpa bantuan.",
+      "emotion": "narrate"
     },
     {
       "speaker": "",
@@ -48,13 +90,23 @@
     },
     {
       "speaker": "Nenek",
-      "text": "Gus, basa Bali ragane durung sampurna. Nanging kayun ragane sampun becik. Dadong nenten perlu cucu sane sampurna. Dadong perlu cucu sane purun mulih.",
+      "text": "Gus, basa Bali ragane durung sampurna. Nanging kayun ragane sampun becik.",
+      "emotion": "emotional"
+    },
+    {
+      "speaker": "Nenek",
+      "text": "Dadong nenten perlu cucu sane sampurna. Dadong perlu cucu sane purun mulih.",
       "emotion": "emotional"
     },
     {
       "speaker": "Ayu",
       "text": "Nenek bilang kamu sudah pulang.",
       "emotion": "touched"
+    },
+    {
+      "speaker": "",
+      "text": "Agus teringat kalimat ibunya dari Chapter 8. Kali ini ia bisa mengucapkannya sendiri.",
+      "emotion": "narrate"
     },
     {
       "speaker": "Agus",
@@ -80,127 +132,100 @@
       "speaker": "Agus",
       "text": "Untuk pertama kalinya, aku tidak hanya mengerti kata. Aku mengerti maksud Nenek — dan maksud Ibu.",
       "emotion": "transformed"
-    },
-    {
-      "speaker": "",
-      "text": "---",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Pagi hari. Agus menyiapkan yeh untuk Nenek dan meletakkan canang kecil.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Gus, sampun bangun? Puniki ragane sane dadosang?",
-      "emotion": "warm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Inggih, Nek. Agus nyoba alon-alon.",
-      "emotion": "warm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Dulu buku ini milik Ayah. Sekarang rasanya seperti jembatan.",
-      "emotion": "reflective"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Jembatan ke mana?",
-      "emotion": "gentle"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Ke rumah. Ke Nenek. Ke kamu juga.",
-      "emotion": "honest"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Nek, Agus ingin tetap dekat dengan Ayu. Agus tidak mau terburu-buru. Agus hanya ingin menjalaninya dengan cara yang baik.",
-      "emotion": "earnest"
-    },
-    {
-      "speaker": "Nenek",
-      "text": "Yen ragane sareng Ayu saling ngajenin, saling ngajahin, sareng jaga keluarga, Dadong ngicen restu. Tresna sane becik kedah madue rasa hormat.",
-      "emotion": "blessing"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Matur suksma, Nek.",
-      "emotion": "grateful"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Matur suksma, Nek. Agus akan jaga bahasa, keluarga, dan hati.",
-      "emotion": "determined"
     }
   ],
-  "epilog": [
-    {
-      "speaker": "",
-      "text": "Beberapa tahun kemudian.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Seorang anak kecil duduk di pangkuan Agus. Buku kosakata ayah di tangannya — sampul makin usang, halaman bertambah.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "Anak",
-      "text": "Aji, niki napi?",
-      "emotion": "curious"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Niki 'umah', Nak. Artine: tongos iraga mulih.",
-      "emotion": "warm"
-    },
-    {
-      "speaker": "",
-      "text": "Halaman yang ditunjuk anak adalah halaman 1 — halaman yang sama yang dulu terasa seperti pintu terkunci bagi Agus.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "Anak",
-      "text": "Aji bisa basa Bali uli pidan?",
-      "emotion": "curious"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Uli Aji malajah teken Dadong... lan teken meme ceninge.",
-      "emotion": "warm"
-    },
-    {
-      "speaker": "",
-      "text": "Ayu mengawasi sambil tersenyum. Foto Nenek terpajang dengan canang segar.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "Ayu",
-      "text": "Kamu mengajarinya persis seperti Nenek mengajarimu.",
-      "emotion": "warm"
-    },
-    {
-      "speaker": "Agus",
-      "text": "Aku cuma meneruskan. Buku ini tidak pernah benar-benar milikku. Aku cuma menjaganya tetap terbuka.",
-      "emotion": "reflective"
-    },
-    {
-      "speaker": "",
-      "text": "Layar menutup pada halaman kosong buku — anak menulis sesuatu dengan tulisan berantakan.",
-      "emotion": "narrate"
-    },
-    {
-      "speaker": "",
-      "text": "Mulih.",
-      "emotion": "narrate"
-    }
-  ],
+  "interlude": {
+    "interludeId": "ch11_nenek_ayu_paon",
+    "title": "Paon pagi (tanpa Agus)",
+    "minAffinity": 3,
+    "grantsLove": false,
+    "lines": [
+      {
+        "speaker": "",
+        "text": "Pagi, sebelum Agus bangun. Nenek dan Ayu menyiapkan sarapan bersama di paon.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "Nenek",
+        "text": "Ayu, ragane sampun sue ngajahin Gus. Dadong uning ragane ten wantah bantu santukan Dadong ngidih.",
+        "emotion": "warm"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Dadong... titiang ten uning yen artin ipun sane kadi asapuniki.",
+        "emotion": "vulnerable"
+      },
+      {
+        "speaker": "",
+        "text": "Nenek tersenyum tanpa menoleh dari tungku.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "Nenek",
+        "text": "Dadong uning. Dadong ngelah mata.",
+        "emotion": "warm"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Yen Gus ten dados bagian keluarga niki, titiang sing bakal sedih, Nik.",
+        "emotion": "honest"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Titiang ngalih anak sane ngajegang basa, ngajegang Dadong.",
+        "emotion": "honest"
+      },
+      {
+        "speaker": "Nenek",
+        "text": "Ento mawinan Dadong seneng kamu bantu. Bukan karena Dadong meminta. Tapi karena kamu pilih.",
+        "emotion": "blessing"
+      },
+      {
+        "speaker": "Ayu",
+        "text": "Matur suksma, Nik. Sudah percaya titiang.",
+        "emotion": "grateful"
+      },
+      {
+        "speaker": "",
+        "text": "Nenek meletakkan tangan di bahu Ayu sebentar, lalu kembali memasak.",
+        "emotion": "narrate"
+      },
+      {
+        "speaker": "",
+        "text": "Agus tidak melihat adegan ini — tapi pemain melihatnya.",
+        "emotion": "narrate"
+      }
+    ]
+  },
   "puzzleData": {
-    "scrambleAnswer": "keluarga",
-    "scrambleHint": "Apa yang Agus jaga? (7 huruf, kata Bali untuk 'keluarga')"
+    "sentenceTiles": [
+      "Nek",
+      "titiang matur suksma",
+      "Ampura",
+      "dumun Agus rauh driki antuk rasa kapaksa",
+      "Agus kapaksa rauh driki",
+      "Mangkin Agus sampun mulih"
+    ],
+    "sentenceAnswer": [
+      "Nek",
+      "titiang matur suksma",
+      "Ampura",
+      "dumun Agus rauh driki antuk rasa kapaksa"
+    ],
+    "sentenceTranslation": "Nek, saya berterima kasih. Maaf, dulu Agus datang dengan terpaksa.",
+    "sentenceHint": "Bagian 1 — salam, terima kasih, permintaan maaf, alasan dulu datang.",
+    "sentenceMidpointSpeaker": "Ayu",
+    "sentenceMidpointText": "Tarik nafas, Gus. Bilang yang paling jujur dulu.",
+    "sentenceTilesB": [
+      "Mangkin Agus kayun melajah basa Bali",
+      "Agus kayun dados bagian saking keluarga niki",
+      "Agus kayun mulih dogen"
+    ],
+    "sentenceAnswerB": [
+      "Mangkin Agus kayun melajah basa Bali",
+      "Agus kayun dados bagian saking keluarga niki"
+    ],
+    "sentenceTranslationB": "Sekarang Agus ingin belajar bahasa Bali. Agus ingin menjadi bagian dari keluarga ini.",
+    "sentenceHintB": "Bagian 2 — janji belajar, lalu keinginan menjadi bagian keluarga."
   }
 }

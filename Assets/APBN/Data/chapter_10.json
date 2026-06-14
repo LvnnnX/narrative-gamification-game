@@ -2,17 +2,25 @@
   "chapterId": 10,
   "title": "Titik Terendah Agus",
   "location": "kamar ayah, malam, hujan",
-  "puzzleType": "dialog",
-  "puzzleId": "chapter_10_dialog",
+  "puzzleType": "sentence",
+  "puzzleId": "chapter_10_sentence",
   "vocab": [
     "jejeh/takut",
     "kapracaya/dipercaya",
     "nongos/tinggal",
     "ngantosang/menunggu",
-    "mawali/kembali"
+    "mawali/kembali",
+    "ngwangsulang/menyelesaikan"
   ],
   "puzzleItems": [],
-  "ayahNote": "Gus, kalau kamu membaca ini dan ingin kabur, Aji mengerti. Aji dulu juga pernah ingin pergi. Tapi Dadong tidak pernah memaksa Aji tinggal. Beliau hanya menunggu sampai Aji siap.",
+  "ayahNoteLines": [
+    "Gus, kalau kamu membaca ini dan ingin kabur, Aji mengerti.",
+    "Aji dulu juga pernah ingin pergi.",
+    "Tapi Dadong tidak pernah memaksa Aji tinggal.",
+    "Beliau hanya menunggu sampai Aji siap menyebut beliau 'meme'.",
+    "Pulang itu bukan soal tidak pernah ingin pergi.",
+    "Pulang itu soal memilih kembali."
+  ],
   "prolog": [
     {
       "speaker": "",
@@ -21,14 +29,19 @@
     },
     {
       "speaker": "",
-      "text": "Agus menemukan kalimat terakhir ibunya, tapi merasa tidak berhak mengucapkannya.",
+      "text": "Layar lebih gelap dari biasanya. Musik minimal.",
       "emotion": "narrate"
     }
   ],
   "introDialog": [
     {
       "speaker": "Agus",
-      "text": "Aku menemukan kalimat terakhir Ibu, tapi aku bahkan belum bisa mengucapkannya. Mungkin aku memang tidak pantas di sini.",
+      "text": "Aku menemukan kalimat terakhir Ibu, tapi aku bahkan belum bisa mengucapkannya.",
+      "emotion": "despair"
+    },
+    {
+      "speaker": "Agus",
+      "text": "Mungkin aku memang tidak pantas di sini.",
       "emotion": "despair"
     },
     {
@@ -38,18 +51,28 @@
     },
     {
       "speaker": "",
-      "text": "Buku ayah terbuka di halaman yang belum pernah dibaca.",
+      "text": "Buku ayah jatuh dari rak, terbuka di halaman yang belum pernah dibaca.",
       "emotion": "narrate"
     },
     {
       "speaker": "Ayah (VO)",
-      "text": "Gus, kalau kamu membaca ini dan ingin kabur, Aji mengerti. Aji dulu juga pernah ingin pergi.",
+      "text": "Gus, kalau kamu membaca ini dan ingin kabur, Aji mengerti.",
       "emotion": "gentle"
     },
     {
       "speaker": "Agus",
-      "text": "Ayah juga pernah ingin lari?",
+      "text": "Ayah juga pernah pengen lari?",
       "emotion": "surprised"
+    },
+    {
+      "speaker": "Ayah (VO)",
+      "text": "Aji dulu juga pernah ingin pergi. Tapi Dadong tidak pernah memaksa Aji tinggal.",
+      "emotion": "wistful"
+    },
+    {
+      "speaker": "Ayah (VO)",
+      "text": "Beliau hanya menunggu sampai Aji siap menyebut beliau 'meme'.",
+      "emotion": "wistful"
     },
     {
       "speaker": "Ayah (VO)",
@@ -70,6 +93,16 @@
       "speaker": "Agus (lirih)",
       "text": "Nenek menungguku... seperti menunggu Ayah dulu.",
       "emotion": "emotional"
+    },
+    {
+      "speaker": "",
+      "text": "Agus duduk di tepi tas yang setengah terkemas.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Ia harus mengatakan satu kalimat — kepada dirinya sendiri, dan kepada buku ayah.",
+      "emotion": "narrate"
     }
   ],
   "epilog": [
@@ -80,22 +113,35 @@
     },
     {
       "speaker": "",
-      "text": "Keputusan malam ini yang nanti membuat Ayu paling percaya padanya.",
+      "text": "Agus mengeluarkan kembali isi tasnya satu per satu, dan meletakkannya kembali di kamar.",
+      "emotion": "narrate"
+    },
+    {
+      "speaker": "",
+      "text": "Keputusan malam ini yang nanti membuat Ayu paling percaya padanya — meski Ayu belum tahu.",
       "emotion": "narrate"
     }
   ],
   "puzzleData": {
-    "dialogueLine": "Gus, pulang itu bukan soal...",
-    "dialogueOptions": [
-      "tidak pernah ingin pergi — pulang itu soal memilih kembali.",
-      "selalu berada di desa — pulang itu soal tanggung jawab.",
-      "mengucapkan selamat tinggal — pulang itu soal menerima."
+    "sentenceTiles": [
+      "Titiang",
+      "nongos",
+      "santukan",
+      "kayun",
+      "ngwangsulang",
+      "niki",
+      "mawali",
+      "jejeh"
     ],
-    "dialogueCorrect": 0,
-    "dialogueFeedback": [
-      "Benar. Pulang itu perjalanan, bukan tempat.",
-      "Hampir. Tapi pulang bukan soal lokasi — tapi pilihan hati.",
-      "Tidak tepat. Pulang bukan soal mengakhiri, tapi memulai kembali."
-    ]
+    "sentenceAnswer": [
+      "Titiang",
+      "nongos",
+      "santukan",
+      "kayun",
+      "ngwangsulang",
+      "niki"
+    ],
+    "sentenceTranslation": "Aku tinggal karena ingin menyelesaikan ini.",
+    "sentenceHint": "Pilih kata yang paling jujur dulu — sisanya akan mengikuti."
   }
 }

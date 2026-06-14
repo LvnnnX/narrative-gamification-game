@@ -10,9 +10,11 @@ namespace APBN
     {
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text speakerText;
+        [SerializeField] private GameObject nameBoxRoot;
         [SerializeField] private TMP_Text bodyText;
         [SerializeField] private TMP_Text feedbackText;
         [SerializeField] private TMP_Text rewardText;
+        [SerializeField] private RectTransform completeVocabContent;
         [SerializeField] private GameObject dialogRoot;
         [SerializeField] private GameObject puzzleRoot;
         [SerializeField] private GameObject completeRoot;
@@ -27,8 +29,21 @@ namespace APBN
         [SerializeField] private TMP_Text locationLabel;
         [SerializeField] private TMP_Text chapterProgressLabel;
         [SerializeField] private TMP_Text loveMeterLabel;
+        [SerializeField] private GameObject loveContainerRoot;
+        [SerializeField] private UnityEngine.UI.Image loveStageImage;
+        [SerializeField] private Sprite[] loveStageSprites;     // size 5: stage 1..5
+        [SerializeField] private UnityEngine.UI.Image[] lovePipImages;  // 5 pips, left to right
+        [SerializeField] private Sprite lovePipOnSprite;
+        [SerializeField] private Sprite lovePipOffSprite;
+        // Toast state
+        private int _lastKnownAyu = -1;
+        private Coroutine _loveToastRoutine;
         [SerializeField] private Button figureOutButton;
         [SerializeField] private TMP_Text figureOutLabel;
+        [SerializeField] private GameObject translationPopupRoot;
+        [SerializeField] private TMP_Text translationPopupBody;
+        [SerializeField] private RectTransform translationPopupContent;
+        [SerializeField] private Button translationPopupCloseButton;
         [SerializeField] private GameObject titleCard;
         [SerializeField] private TutorialOverlay tutorialOverlay;
         [SerializeField] private GameObject pauseOverlay;
@@ -46,7 +61,9 @@ namespace APBN
         private int filledCount;
         private int chapterIndex;
         private bool branchCorrectionPending;
-        private enum Phase { Prolog, AyahNote, Title, Branch, Dialog, Puzzle, Epilog, Complete }
+        private bool interludePlayed;
+        private int ayahNoteIndex;
+        private enum Phase { Prolog, AyahNote, Title, Branch, Dialog, Puzzle, Interlude, Epilog, Complete }
         private Phase phase;
 
         private void Start()
@@ -80,6 +97,8 @@ namespace APBN
             }
             dialogIndex = 0;
             branchCorrectionPending = false;
+            interludePlayed = false;
+            ayahNoteIndex = 0;
             filledCount = 0;
             titleText.text = $"Chapter {chapter.chapterId} — {chapter.title}";
             UpdateChapterProgressLabel();
@@ -119,12 +138,14 @@ namespace APBN
                 dialogIndex++;
                 if (dialogIndex >= (chapter.prolog?.Length ?? 0))
                 {
-                    // Show ayahNote if present before title card
-                    if (!string.IsNullOrWhiteSpace(chapter.ayahNote))
+                    // Show ayahNote (multi-line preferred, legacy single-string fallback)
+                    var ayahLines = ResolveAyahNoteLines();
+                    if (ayahLines != null && ayahLines.Length > 0)
                     {
                         phase = Phase.AyahNote;
-                        speakerText.text = "";
-                        currentFullText = chapter.ayahNote;
+                        ayahNoteIndex = 0;
+                        SetSpeaker("");
+                        currentFullText = ayahLines[ayahNoteIndex];
                         if (typeRoutine != null) StopCoroutine(typeRoutine);
                         typeRoutine = StartCoroutine(TypeText(currentFullText));
                         foreach (var view in characterRoot.GetComponentsInChildren<CharacterView>())
@@ -140,7 +161,24 @@ namespace APBN
 
             if (phase == Phase.AyahNote)
             {
+                ayahNoteIndex++;
+                var ayahLines = ResolveAyahNoteLines();
+                if (ayahLines != null && ayahNoteIndex < ayahLines.Length)
+                {
+                    SetSpeaker("");
+                    currentFullText = ayahLines[ayahNoteIndex];
+                    if (typeRoutine != null) StopCoroutine(typeRoutine);
+                    typeRoutine = StartCoroutine(TypeText(currentFullText));
+                    return;
+                }
                 StartCoroutine(ShowTitleCardThenDialog());
+                return;
+            }
+
+            if (phase == Phase.Interlude)
+            {
+                dialogIndex++;
+                ShowInterludeLine();
                 return;
             }
 
@@ -172,7 +210,7 @@ namespace APBN
         {
             dialogRoot.SetActive(true);
             bodyText.text = "";
-            speakerText.text = "";
+            SetSpeaker("");
             dialogIndex = 0;
             yield return new WaitForSecondsRealtime(0.6f);
             ShowPrologLine();
@@ -182,7 +220,7 @@ namespace APBN
         {
             if (chapter.prolog == null || dialogIndex >= chapter.prolog.Length) return;
             var line = chapter.prolog[dialogIndex];
-            speakerText.text = line.speaker;
+            SetSpeaker(line.speaker);
             currentFullText = line.text;
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
@@ -193,7 +231,7 @@ namespace APBN
         private void ShowDialog()
         {
             var line = chapter.introDialog[dialogIndex];
-            speakerText.text = line.speaker;
+            SetSpeaker(line.speaker);
             currentFullText = line.text;
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
@@ -263,7 +301,7 @@ namespace APBN
         {
             phase = Phase.Branch;
             bodyText.text = "";
-            speakerText.text = "";
+            SetSpeaker("");
             branchQuestionText.text = chapter.dialogBranch.branchQuestion;
             branchBtn1Text.text = chapter.dialogBranch.choices[0].label;
             branchBtn2Text.text = chapter.dialogBranch.choices[1].label;
@@ -440,6 +478,18 @@ namespace APBN
                 case "scramble":
                     ScramblePuzzle.Build(this, chapter, puzzleArea, itemTray);
                     break;
+                case "fillmulti":
+                    FillMultiPuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
+                case "sentence":
+                    SentencePuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
+                case "categorize":
+                    CategorizePuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
+                case "spotmistake":
+                    SpotMistakePuzzle.Build(this, chapter, puzzleArea, itemTray);
+                    break;
                 default:
                     BuildDragPuzzle();
                     break;
@@ -604,65 +654,297 @@ namespace APBN
         private void CompleteChapter()
         {
             GameProgress.MarkComplete(chapter.chapterId);
+            // Vault-tagged LOVE+ moments where the puzzle itself raises Ayu
+            // affinity (Ch5 canang sopan, Ch11 undangan Pak Made tanpa Ayu).
+            // Sentence/dialog puzzles raise it directly inside their module;
+            // this flag covers fill/pick/scramble/fillmulti chapters that
+            // also count as LOVE+ in the vault storyboard.
+            if (chapter.puzzleGrantsLove) Affinity.AddAyu(1);
             UpdateLoveMeterLabel();
             SfxBus.Instance?.Complete();
             CheckAchievements();
-            
+
+            // Bonus interlude (Ayu phase / Nenek-Ayu / etc) plays AFTER puzzle
+            // and BEFORE epilog when player's affinity unlocks it. Once seen,
+            // persisted so replays skip it.
+            if (TryStartInterlude()) return;
+
             // Show epilog if this chapter has one
             if (chapter.epilog != null && chapter.epilog.Length > 0)
             {
                 StartCoroutine(ShowEpilogThenComplete());
                 return;
             }
-            
+
             ShowCompletePanel();
+        }
+
+        /// <summary>
+        /// Returns true if a chapter-bound interlude (story-apbn.md "Node khusus"
+        /// section) is eligible and was started. Eligibility: not played yet
+        /// in this session, never seen via PlayerPrefs, and Affinity.Ayu has
+        /// reached the interlude's minAffinity gate.
+        /// </summary>
+        private bool TryStartInterlude()
+        {
+            if (interludePlayed) return false;
+            var il = chapter.interlude;
+            if (il == null || il.lines == null || il.lines.Length == 0) return false;
+            if (Affinity.Ayu < il.minAffinity) return false;
+            string id = string.IsNullOrEmpty(il.interludeId)
+                ? ("ch" + chapter.chapterId) : il.interludeId;
+            string key = "apbn_interlude_seen_" + id;
+            if (PlayerPrefs.GetInt(key, 0) == 1) return false;
+            PlayerPrefs.SetInt(key, 1);
+            PlayerPrefs.Save();
+            interludePlayed = true;
+            StartCoroutine(ShowInterludeThenAfter());
+            return true;
+        }
+
+        private IEnumerator ShowInterludeThenAfter()
+        {
+            yield return Fade(1f);
+            puzzleRoot.SetActive(false);
+            dialogRoot.SetActive(true);
+            bodyText.text = "";
+            SetSpeaker("");
+            phase = Phase.Interlude;
+            dialogIndex = 0;
+            yield return Fade(0f);
+            yield return new WaitForSecondsRealtime(0.4f);
+            ShowInterludeLine();
+        }
+
+        private void ShowInterludeLine()
+        {
+            var il = chapter.interlude;
+            if (il == null || il.lines == null || dialogIndex >= il.lines.Length)
+            {
+                if (il != null && il.grantsLove) Affinity.AddAyu(1);
+                UpdateLoveMeterLabel();
+                StartCoroutine(AfterInterlude());
+                return;
+            }
+            var line = il.lines[dialogIndex];
+            SetSpeaker(line.speaker);
+            currentFullText = line.text;
+            UpdateFigureOutLabel("Figure Out");
+            if (typeRoutine != null) StopCoroutine(typeRoutine);
+            typeRoutine = StartCoroutine(TypeText(currentFullText));
+            UpdateActiveSpeaker(line.speaker, line.emotion);
+        }
+
+        private IEnumerator AfterInterlude()
+        {
+            yield return Fade(1f);
+            if (chapter.epilog != null && chapter.epilog.Length > 0)
+            {
+                bodyText.text = "";
+                SetSpeaker("");
+                phase = Phase.Epilog;
+                dialogIndex = 0;
+                yield return Fade(0f);
+                yield return new WaitForSecondsRealtime(0.4f);
+                ShowEpilogLine();
+            }
+            else
+            {
+                dialogRoot.SetActive(false);
+                ShowCompletePanel();
+                yield return Fade(0f);
+            }
         }
 
         private void UpdateChapterProgressLabel()
         {
             if (chapterProgressLabel == null || chapterJsonFiles == null || chapterJsonFiles.Length == 0) return;
             int storyTotal = Mathf.Max(1, chapterJsonFiles.Length - 1);
-            if (chapter.chapterId <= 0)
+            if (chapter.chapterId == 0)
                 chapterProgressLabel.text = "Tutorial";
             else
-                chapterProgressLabel.text = $"Chapter {chapter.chapterId}/{storyTotal} - {GameProgress.CompletedCount()}/{storyTotal} done";
+                chapterProgressLabel.text = $"Chapter {chapter.chapterId}";
         }
 
+
+        /// <summary>
+        /// Sets the speaker label text and toggles the name box visibility.
+        /// Hides the entire name box GameObject when speaker is empty/null,
+        /// so the dialog UI shows no name plate when no character is speaking.
+        /// </summary>
+        /// <summary>
+        /// Returns ayah-note text lines to display sequentially. Prefers
+        /// the new multi-line array (each entry shown on its own screen-tap)
+        /// when populated, falls back to the legacy single-string field for
+        /// backwards compatibility with chapters not yet migrated.
+        /// </summary>
+        private string[] ResolveAyahNoteLines()
+        {
+            if (chapter.ayahNoteLines != null && chapter.ayahNoteLines.Length > 0)
+            {
+                // Filter out empty entries so authors can leave blanks without breaking advance
+                var list = new System.Collections.Generic.List<string>(chapter.ayahNoteLines.Length);
+                foreach (var line in chapter.ayahNoteLines)
+                    if (!string.IsNullOrWhiteSpace(line)) list.Add(line);
+                if (list.Count > 0) return list.ToArray();
+            }
+            if (!string.IsNullOrWhiteSpace(chapter.ayahNote))
+                return new[] { chapter.ayahNote };
+            return null;
+        }
+
+        private void SetSpeaker(string name)
+        {
+            if (speakerText != null) speakerText.text = name ?? "";
+            if (nameBoxRoot != null) nameBoxRoot.SetActive(!string.IsNullOrWhiteSpace(name));
+        }
 
         public void FigureOut()
         {
             SfxBus.Instance?.Click();
-            if (figureOutLabel == null) return;
-            figureOutLabel.text = BuildFigureOutHint(currentFullText);
+            Debug.Log("[APBN] FigureOut clicked. popupRoot=" +
+                (translationPopupRoot == null ? "NULL" : translationPopupRoot.name) +
+                ", popupBody=" + (translationPopupBody == null ? "NULL" : "ok") +
+                ", currentText=\"" + currentFullText + "\"");
+
+            if (translationPopupRoot == null || translationPopupBody == null)
+            {
+                Debug.LogWarning("[APBN] Translation popup not wired. " +
+                    "Run APBN > Build Universal Chapter Scene to regenerate the scene.");
+                return;
+            }
+
+            var translations = BuildBaliTranslations(currentFullText);
+            // Reset previous rows; build fresh based on current line's vocab.
+            VocabRowBuilder.Clear(translationPopupContent);
+            if (translations.Count == 0)
+            {
+                translationPopupBody.text = "Tidak ada bahasa Bali di dialog ini.";
+                if (translationPopupBody.gameObject != null)
+                    translationPopupBody.gameObject.SetActive(true);
+            }
+            else
+            {
+                if (translationPopupBody.gameObject != null)
+                    translationPopupBody.gameObject.SetActive(false);
+                if (translationPopupContent != null)
+                {
+                    foreach (var t in translations)
+                        VocabRowBuilder.AddRow(translationPopupContent, t.Key, t.Value);
+                }
+                else
+                {
+                    // Fallback: scene was built before translationPopupContent
+                    // existed. Show as text in the empty-state label.
+                    var sb = new System.Text.StringBuilder();
+                    sb.AppendLine("<b>Kata-kata bahasa Bali di dialog ini:</b>\n");
+                    foreach (var t in translations)
+                        sb.AppendLine("• <b>" + t.Key + "</b> = " + t.Value);
+                    translationPopupBody.text = sb.ToString();
+                    translationPopupBody.gameObject.SetActive(true);
+                    Debug.LogWarning("[APBN] translationPopupContent not wired. Rebuild scene via APBN > Build Universal Chapter Scene.");
+                }
+            }
+            // Force top-of-canvas so it's not buried under siblings added after
+            // it during scene construction (branch UI, fade overlay, etc).
+            translationPopupRoot.transform.SetAsLastSibling();
+            translationPopupRoot.SetActive(true);
+            Debug.Log("[APBN] Popup activated. activeSelf=" +
+                translationPopupRoot.activeSelf +
+                ", sibling=" + translationPopupRoot.transform.GetSiblingIndex());
+        }
+
+        public void CloseTranslationPopup()
+        {
+            SfxBus.Instance?.Click();
+            if (translationPopupRoot != null) translationPopupRoot.SetActive(false);
+        }
+
+        /// <summary>
+        /// Refresh the figure-out button's interactable state based on whether
+        /// the current dialog line contains any known Balinese vocabulary.
+        /// Bright (interactable=true) when there's something to translate;
+        /// dimmed (interactable=false) when the line is pure Indonesian.
+        /// </summary>
+        private void UpdateFigureOutAvailability()
+        {
+            if (figureOutButton == null) return;
+            bool hasBali = BuildBaliTranslations(currentFullText).Count > 0;
+            figureOutButton.interactable = hasBali;
         }
 
         private void UpdateFigureOutLabel(string text)
         {
             if (figureOutLabel != null) figureOutLabel.text = text;
+            UpdateFigureOutAvailability();
         }
 
+        private static readonly System.Collections.Generic.Dictionary<string, string> BaliVocab = new()
+        {
+            { "umah",      "rumah / tempat pulang" },
+            { "dadong",    "nenek" },
+            { "aji",       "ayah" },
+            { "meme",      "ibu" },
+            { "suksma",    "terima kasih" },
+            { "ampura",    "maaf / permisi" },
+            { "rauh",      "datang / hadir" },
+            { "titiang",   "saya (sopan)" },
+            { "melajah",   "belajar" },
+            { "mulih",     "pulang" },
+            { "ngajeng",   "makan" },
+            { "yeh",       "air" },
+            { "kiwa",      "kiri" },
+            { "tengen",    "kanan" },
+            { "alon-alon", "pelan-pelan" },
+            { "rahajeng",  "selamat / sejahtera" },
+            { "rahayu",    "selamat sentosa" },
+            { "canang",    "sesajen kecil dari janur" },
+            { "tridatu",   "gelang tiga warna pelindung" },
+            { "banten",    "sesajen / persembahan" },
+            { "puniki",    "ini" },
+            { "nika",      "itu" },
+            { "becik",     "baik" },
+            { "sampun",    "sudah" },
+            { "durung",    "belum" },
+            { "kije",      "ke mana" },
+            { "ngujang",   "sedang apa" },
+            { "sane",      "yang" },
+            { "ten",       "tidak" },
+            { "nggih",     "iya (sopan)" },
+        };
+
+        /// <summary>
+        /// Scan the dialog text for known Balinese words and return their
+        /// Indonesian translations. Used by both the popup body and the
+        /// figure-out button availability check.
+        /// </summary>
+        private System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, string>>
+            BuildBaliTranslations(string text)
+        {
+            var found = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, string>>();
+            if (string.IsNullOrWhiteSpace(text)) return found;
+            string lower = text.ToLowerInvariant();
+            var seen = new System.Collections.Generic.HashSet<string>();
+            foreach (var kv in BaliVocab)
+            {
+                if (seen.Contains(kv.Key)) continue;
+                if (System.Text.RegularExpressions.Regex.IsMatch(lower, "\\b" + System.Text.RegularExpressions.Regex.Escape(kv.Key) + "\\b"))
+                {
+                    found.Add(kv);
+                    seen.Add(kv.Key);
+                }
+            }
+            return found;
+        }
+
+        // Backwards-compat with old API that returned a single hint string
         private string BuildFigureOutHint(string text)
         {
-            if (string.IsNullOrWhiteSpace(text)) return "Dengar pelan-pelan dulu.";
-            string lower = text.ToLowerInvariant();
-            var hints = new System.Collections.Generic.List<string>();
-            AddHint(lower, hints, "umah", "umah = rumah / tempat pulang");
-            AddHint(lower, hints, "dadong", "dadong = nenek");
-            AddHint(lower, hints, "aji", "aji = ayah");
-            AddHint(lower, hints, "meme", "meme = ibu");
-            AddHint(lower, hints, "suksma", "suksma = terima kasih");
-            AddHint(lower, hints, "ampura", "ampura = maaf / permisi");
-            AddHint(lower, hints, "rauh", "rauh = datang / hadir");
-            AddHint(lower, hints, "titiang", "titiang = saya dengan sopan");
-            AddHint(lower, hints, "melajah", "melajah = belajar");
-            AddHint(lower, hints, "mulih", "mulih = pulang");
-            AddHint(lower, hints, "ngajeng", "ngajeng = makan");
-            AddHint(lower, hints, "yeh", "yeh = air");
-            AddHint(lower, hints, "kiwa", "kiwa = kiri");
-            AddHint(lower, hints, "tengen", "tengen = kanan");
-            AddHint(lower, hints, "alon-alon", "alon-alon = pelan-pelan");
-            if (hints.Count == 0) return "Konteks: perhatikan siapa yang bicara, benda di sekitar, dan nada kalimat.";
-            return "Figure Out: " + string.Join(" | ", hints);
+            var list = BuildBaliTranslations(text);
+            if (list.Count == 0) return "";
+            var parts = new System.Collections.Generic.List<string>();
+            foreach (var kv in list) parts.Add(kv.Key + " = " + kv.Value);
+            return string.Join(" | ", parts);
         }
 
         private void AddHint(string lower, System.Collections.Generic.List<string> hints, string token, string hint)
@@ -672,10 +954,95 @@ namespace APBN
 
         private void UpdateLoveMeterLabel()
         {
-            if (loveMeterLabel == null) return;
-            int v = Mathf.Clamp(Affinity.Ayu, 0, 4);
-            string bloom = new string('*', v) + new string('-', 4 - v);
-            loveMeterLabel.text = $"Canang Love Meter [{bloom}] {v}/4";
+            int v = Mathf.Clamp(Affinity.Ayu, 0, 5);
+            if (loveMeterLabel != null)
+            {
+                string bloom = new string('♥', v) + new string('·', Mathf.Max(0, 4 - v));
+                loveMeterLabel.text = $"Canang Love Meter [{bloom}] {v}/4";
+            }
+            // Always update the visuals so the toast (when triggered) shows
+            // the latest stage + pip state.
+            if (loveStageImage != null && loveStageSprites != null && loveStageSprites.Length > 0)
+            {
+                int stageIndex = Mathf.Clamp(v, 1, loveStageSprites.Length) - 1;
+                var sp = loveStageSprites[stageIndex];
+                if (sp != null) loveStageImage.sprite = sp;
+            }
+            if (lovePipImages != null && lovePipOnSprite != null && lovePipOffSprite != null)
+            {
+                int filled = Mathf.Clamp(v, 0, lovePipImages.Length);
+                for (int i = 0; i < lovePipImages.Length; i++)
+                {
+                    if (lovePipImages[i] == null) continue;
+                    lovePipImages[i].sprite = (i < filled) ? lovePipOnSprite : lovePipOffSprite;
+                }
+            }
+
+            // Toast trigger: only when Ayu actually went up, and not on the
+            // first call (which is just initialization for the current scene).
+            bool isFirstCall = _lastKnownAyu < 0;
+            bool wentUp      = v > _lastKnownAyu;
+            _lastKnownAyu    = v;
+
+            if (loveContainerRoot == null) return;
+
+            if (!isFirstCall && wentUp)
+            {
+                if (_loveToastRoutine != null) StopCoroutine(_loveToastRoutine);
+                _loveToastRoutine = StartCoroutine(LoveToastRoutine());
+            }
+            else if (_loveToastRoutine == null)
+            {
+                // No animation in flight — keep the container hidden.
+                loveContainerRoot.SetActive(false);
+            }
+        }
+
+        // Toast animation: slide the love container in from the right edge,
+        // hold briefly so the player can read the new stage, then slide it
+        // back out to the right and hide.
+        private System.Collections.IEnumerator LoveToastRoutine()
+        {
+            var rt = loveContainerRoot != null ? loveContainerRoot.GetComponent<RectTransform>() : null;
+            if (rt == null) { _loveToastRoutine = null; yield break; }
+
+            // Anchored positions (canvas is 1080x1920, center anchored).
+            Vector2 restPos = new Vector2(340f, 600f);
+            Vector2 offPos  = new Vector2(820f, 600f);   // fully off-screen right
+
+            rt.anchoredPosition = offPos;
+            loveContainerRoot.SetActive(true);
+
+            const float slideDuration = 0.40f;
+            const float holdDuration  = 1.60f;
+
+            // Slide in
+            float t = 0f;
+            while (t < slideDuration)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / slideDuration));
+                rt.anchoredPosition = Vector2.Lerp(offPos, restPos, k);
+                yield return null;
+            }
+            rt.anchoredPosition = restPos;
+
+            // Hold
+            yield return new WaitForSecondsRealtime(holdDuration);
+
+            // Slide out
+            t = 0f;
+            while (t < slideDuration)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / slideDuration));
+                rt.anchoredPosition = Vector2.Lerp(restPos, offPos, k);
+                yield return null;
+            }
+
+            loveContainerRoot.SetActive(false);
+            rt.anchoredPosition = restPos;
+            _loveToastRoutine = null;
         }
 
         private string CompletionStatsLine()
@@ -706,7 +1073,7 @@ namespace APBN
             puzzleRoot.SetActive(false);
             dialogRoot.SetActive(true);
             bodyText.text = "";
-            speakerText.text = "";
+            SetSpeaker("");
             phase = Phase.Epilog;
             dialogIndex = 0;
             yield return Fade(0f);
@@ -722,7 +1089,7 @@ namespace APBN
                 return;
             }
             var line = chapter.epilog[dialogIndex];
-            speakerText.text = line.speaker;
+            SetSpeaker(line.speaker);
             currentFullText = line.text;
             UpdateFigureOutLabel("Figure Out");
             if (typeRoutine != null) StopCoroutine(typeRoutine);
@@ -742,6 +1109,11 @@ namespace APBN
         {
             if (puzzleRoot != null) puzzleRoot.SetActive(true);
             if (dialogRoot != null) dialogRoot.SetActive(false);
+
+            // Always reset vocab rows before populating; chapter 0 & final
+            // chapter paths leave it empty, normal chapters fill it.
+            VocabRowBuilder.Clear(completeVocabContent);
+
             if (chapter.chapterId == 0)
             {
                 rewardText.text = "Kamu sudah siap! Saatnya cerita Agus dimulai.";
@@ -752,15 +1124,37 @@ namespace APBN
                 return;
             }
 
-            bool finalChapter = chapter.chapterId >= 12;
+            bool finalChapter = chapter.chapterId >= GameProgress.TotalChapters;
             string stats = CompletionStatsLine();
-            rewardText.text = finalChapter
-                ? "Semua chapter selesai. Terima kasih sudah belajar bersama Agus.\n" + stats + "\n\n" + Affinity.AyuPhase()
-                : stats + "\n\n" + (chapter.vocab == null ? "-" : string.Join("\n", chapter.vocab));
+            if (finalChapter)
+            {
+                rewardText.text = "Semua chapter selesai. Terima kasih sudah belajar bersama Agus.\n"
+                                  + stats + "\n\n" + Affinity.AyuPhase();
+            }
+            else
+            {
+                rewardText.text = stats;
+                PopulateCompleteVocab();
+            }
             if (nextChapterLabel != null) nextChapterLabel.text = finalChapter ? "Menu" : "Next";
             completeRoot.SetActive(true);
             TransitionPolish.Pulse(completeRoot);
             StartCoroutine(RevealComplete());
+        }
+
+        private void PopulateCompleteVocab()
+        {
+            if (completeVocabContent == null)
+            {
+                Debug.LogWarning("[APBN] completeVocabContent not wired. Rebuild scene via APBN > Build Universal Chapter Scene.");
+                return;
+            }
+            if (chapter.vocab == null) return;
+            foreach (var entry in chapter.vocab)
+            {
+                var (bali, indo) = VocabRowBuilder.ParseEntry(entry);
+                VocabRowBuilder.AddRow(completeVocabContent, bali, indo);
+            }
         }
 
         private IEnumerator RevealComplete()
@@ -859,6 +1253,10 @@ namespace APBN
             "pairs" => "Tip: pilih kata kiri, lalu pilih arti pasangannya di kanan.",
             "dialog" => "Tip: pilih respons Agus yang paling sopan dan sesuai konteks.",
             "scramble" => "Tip: susun huruf sampai membentuk kata Bali yang benar.",
+            "fillmulti" => "Tip: selesaikan tiga arahan satu per satu — cari kata yang paling cocok untuk tiap baris.",
+            "sentence" => "Tip: ketuk frasa sesuai urutan kalimat sopan. Pakai Hapus kalau salah.",
+            "categorize" => "Tip: tap kata di bawah, lalu tap kategori di atas yang cocok.",
+            "spotmistake" => "Tip: tap benda yang menurutmu salah letaknya. Setelah itu kamu pilih cara minta maaf.",
             _ => "Tip: selesaikan puzzle sesuai instruksi di layar."
         };
 
@@ -869,6 +1267,10 @@ namespace APBN
             "pairs" => "Cocokkan kata Bali dengan maknanya.",
             "dialog" => "Pilih respons dialog yang paling sopan.",
             "scramble" => "Susun huruf menjadi kata yang benar.",
+            "fillmulti" => "Lengkapi tiga arahan Nenek.",
+            "sentence" => "Susun frasa menjadi kalimat sopan.",
+            "categorize" => "Sortir kata ke kategori yang tepat.",
+            "spotmistake" => "Tap benda yang salah letaknya, lalu pilih cara minta maaf.",
             "order" => "Susun urutan yang paling masuk akal menurut cerita.",
             "choice" => "Pilih benda/kata yang tepat sesuai dialog.",
             "match" => "Cocokkan kata Bali dengan maknanya.",
@@ -1055,6 +1457,10 @@ namespace APBN
         {
             var root = new GameObject("Character_" + name, typeof(RectTransform));
             root.transform.SetParent(characterRoot, false);
+            // Forward-tilt all stage portraits so they read as receding into
+            // the scene rather than perpendicular cardboard cutouts. Vault
+            // direction: every karakter rotation X = 55.
+            root.transform.localEulerAngles = new Vector3(55f, 0f, 0f);
             var rt = (RectTransform)root.transform;
             rt.sizeDelta = new Vector2(320, 500);
 
