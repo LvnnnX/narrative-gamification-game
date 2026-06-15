@@ -63,6 +63,40 @@ namespace APBN.EditorTools
                 sb.AppendLine(name + ": " + (ok ? "OK" : "MISSING"));
                 if (!ok) issues.Add("Missing audio: " + path);
             }
+
+            // Music OST validation
+            sb.AppendLine();
+            sb.AppendLine("MUSIC OST");
+            string[] musicNames = {
+                "T01_mainTheme", "T02_suratTerakhirAyah", "T03_desaPagi",
+                "T04_paonHangat", "T05_natahSore", "T06_pasarDesa",
+                "T07_kamarAyah", "T08_puzzleLoop", "T09_rekonsiliasi",
+                "T10_epilog", "SFX01_success", "SFX02_wrong"
+            };
+            foreach (var name in musicNames)
+            {
+                var mpath = "Assets/APBN/Audio/Music/" + name + ".mp3";
+                bool ok = File.Exists(mpath);
+                sb.AppendLine(name + ".mp3: " + (ok ? "OK" : "MISSING"));
+                if (!ok) issues.Add("Missing music: " + mpath);
+            }
+
+            // Verify chapter JSONs have valid musicTrack
+            sb.AppendLine();
+            sb.AppendLine("MUSIC TRACK MAP");
+            var validTracks = new HashSet<string> { "T01","T02","T03","T04","T05","T06","T07","T08","T09","T10" };
+            foreach (var file in Directory.GetFiles("Assets/APBN/Data", "chapter_*.json"))
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<TextAsset>(file);
+                if (asset == null) continue;
+                var data = JsonUtility.FromJson<ChapterJsonData>(asset.text);
+                if (data == null) continue;
+                var track = data.musicTrack;
+                bool ok = !string.IsNullOrEmpty(track) && validTracks.Contains(track);
+                var fname = System.IO.Path.GetFileNameWithoutExtension(file);
+                sb.AppendLine(fname + " (ch" + data.chapterId.ToString("00") + "): musicTrack \"" + track + "\" " + (ok ? "OK" : "INVALID/MISSING"));
+                if (!ok) issues.Add("Chapter " + data.chapterId + " has invalid musicTrack: " + track);
+            }
         }
 
         private static void CheckResources(StringBuilder sb, List<string> issues)
@@ -159,6 +193,8 @@ namespace APBN.EditorTools
                 "apbn_selected_chapter",
                 "apbn_sfx_muted",
                 "apbn_sfx_volume",
+                "apbn_music_muted",
+                "apbn_music_volume",
                 "apbn_text_speed",
                 "apbn_tutorial_seen",
                 "apbn_affinity_ayu"

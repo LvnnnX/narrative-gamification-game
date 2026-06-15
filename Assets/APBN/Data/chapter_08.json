@@ -145,7 +145,13 @@
   },
   "puzzleData": {
     "albumPrompt": "Susun album keluarga sesuai cerita Nenek.",
-    "albumPhotoIds": ["couple", "wedding", "baby", "natah", "mother"],
+    "albumPhotoIds": [
+      "couple",
+      "wedding",
+      "baby",
+      "natah",
+      "mother"
+    ],
     "albumSlotCaptions": [
       "Ibu & Ayah pertama bertemu",
       "Hari pernikahan di Bali",
@@ -153,8 +159,15 @@
       "Bermain di natah",
       "Ibu dengan canang"
     ],
-    "albumSlotPhotoIds": ["couple", "wedding", "baby", "natah", "mother"],
+    "albumSlotPhotoIds": [
+      "couple",
+      "wedding",
+      "baby",
+      "natah",
+      "mother"
+    ],
     "albumHint": "Dengarkan urutan cerita Nenek: pertemuan, pernikahan, kelahiran, masa kecil, lalu Ibu sendiri.",
     "albumDoneText": "Sampun. Album keluargane suba lengkap, Gus."
-  }
+  },
+  "musicTrack": "T05"
 }

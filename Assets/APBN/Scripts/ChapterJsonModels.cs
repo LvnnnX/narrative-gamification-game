@@ -8,6 +8,7 @@ namespace APBN
         public int chapterId;
         public string title;
         public string location;
+        public string musicTrack;   // "T01"–"T10", resolved by MusicBus
         public string puzzleType;
         public string puzzleId;
         public string[] vocab;

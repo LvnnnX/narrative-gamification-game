@@ -32,6 +32,7 @@ namespace APBN.EditorTools
             var canvasGo = NewCanvas();
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             BuildMenuSfxBus();
+            BuildMenuMusicBus();
 
             RawTexture("BG_Menu", canvasGo.transform, "Assets/Resources/APBN/Menu/menu_bali_gateway.png", Vector2.zero, new Vector2(1080, 1920));
             Panel("WarmBaliVeil", canvasGo.transform, new Color(0.22f, 0.10f, 0.03f, 0.22f), Vector2.zero, new Vector2(1080, 1920));
@@ -340,6 +341,41 @@ namespace APBN.EditorTools
             so.FindProperty("wrong").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/wrong.wav");
             so.FindProperty("complete").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/complete.wav");
             so.ApplyModifiedProperties();
+        }
+
+        static GameObject BuildMenuMusicBus()
+        {
+            var go = new GameObject("MusicBus", typeof(MusicBus));
+            var mb = go.GetComponent<MusicBus>();
+            var so = new SerializedObject(mb);
+
+            // Two AudioSources for crossfade
+            var srcA = go.AddComponent<AudioSource>();
+            srcA.playOnAwake = false;
+            srcA.loop = true;
+            so.FindProperty("sourceA").objectReferenceValue = srcA;
+
+            var srcB = go.AddComponent<AudioSource>();
+            srcB.playOnAwake = false;
+            srcB.loop = true;
+            so.FindProperty("sourceB").objectReferenceValue = srcB;
+
+            // Wire all 12 audio clips
+            so.FindProperty("T01_mainTheme").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T01_mainTheme.mp3");
+            so.FindProperty("T02_suratTerakhirAyah").objectReferenceValue    = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T02_suratTerakhirAyah.mp3");
+            so.FindProperty("T03_desaPagi").objectReferenceValue             = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T03_desaPagi.mp3");
+            so.FindProperty("T04_paonHangat").objectReferenceValue           = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T04_paonHangat.mp3");
+            so.FindProperty("T05_natahSore").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T05_natahSore.mp3");
+            so.FindProperty("T06_pasarDesa").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T06_pasarDesa.mp3");
+            so.FindProperty("T07_kamarAyah").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T07_kamarAyah.mp3");
+            so.FindProperty("T08_puzzleLoop").objectReferenceValue           = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T08_puzzleLoop.mp3");
+            so.FindProperty("T09_rekonsiliasi").objectReferenceValue         = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T09_rekonsiliasi.mp3");
+            so.FindProperty("T10_epilog").objectReferenceValue               = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T10_epilog.mp3");
+            so.FindProperty("SFX01_success").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/SFX01_success.mp3");
+            so.FindProperty("SFX02_wrong").objectReferenceValue              = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/SFX02_wrong.mp3");
+
+            so.ApplyModifiedProperties();
+            return go;
         }
         static GameObject NewCanvas(){var go=new GameObject("Canvas",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));go.GetComponent<Canvas>().renderMode=RenderMode.ScreenSpaceOverlay;var s=go.GetComponent<CanvasScaler>();s.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;s.referenceResolution=new Vector2(1080,1920);s.matchWidthOrHeight=.5f;return go;}
         static GameObject RawTexture(string n,Transform p,string assetPath,Vector2 pos,Vector2 size){var go=new GameObject(n,typeof(RectTransform),typeof(CanvasRenderer),typeof(RawImage));go.transform.SetParent(p,false);var rt=(RectTransform)go.transform;rt.sizeDelta=size;rt.anchoredPosition=pos;var raw=go.GetComponent<RawImage>();raw.texture=AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);raw.color=raw.texture!=null?Color.white:BgTop;return go;}
