@@ -54,6 +54,7 @@ namespace APBN
                 "halaman rumah" => "natah_pagi",
                 "natah" => "natah_pagi",
                 "natah pagi" => "natah_pagi",
+                "natah, pagi" => "natah_pagi",
                 "natah, rumah Nenek" => "natah_pagi",
                 "pasar desa" => "pasar_desa",
                 "bale banjar" => "bale_banjar",
