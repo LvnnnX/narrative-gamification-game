@@ -139,7 +139,22 @@ namespace APBN.EditorTools
 
         // Reuse the canonical runtime slug map; fall back to a generic slug for
         // unmapped locations so the QA report still surfaces something readable.
-        private static string BgSlug(string location) => LocationPalette.LocationSlug(location) ?? Slug(location);
+        // IMPORTANT: if LocationSlug returns null, fall back with _all_ commas
+        // stripped (not replaced) so "natah, pagi" -> "natahpagi" matches no file,
+        // correctly surfacing the unmapped location as MISSING rather than a
+        // false-positive bg file check.
+        private static string BgSlug(string location)
+        {
+            var canonical = LocationPalette.LocationSlug(location);
+            if (!string.IsNullOrEmpty(canonical)) return canonical;
+            if (string.IsNullOrWhiteSpace(location)) return "unknown";
+            // Strip commas + spaces: "natah, pagi" -> "natahpagi" (no file match)
+            return location.ToLowerInvariant()
+                .Replace(",", "")
+                .Replace(" ", "")
+                .Replace("-", "_")
+                .Replace("__", "_");
+        }
 
         private static string CharacterPortraitSlug(string speaker)
         {
