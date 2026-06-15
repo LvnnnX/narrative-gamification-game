@@ -95,6 +95,14 @@ namespace APBN
                 Debug.LogError($"Unable to parse chapter JSON at index {index}.");
                 return;
             }
+
+            // ── music: play chapter's music track ──
+            if (!string.IsNullOrEmpty(chapter.musicTrack))
+            {
+                float fadeDur = chapter.chapterId == 1 || chapter.chapterId == 10 ? 2.0f : 0.5f;
+                // Ch1 & Ch10: slow fade for mood setting (grief, nadir)
+                MusicBus.Instance?.PlayTrack(chapter.musicTrack, fadeDur);
+            }
             dialogIndex = 0;
             branchCorrectionPending = false;
             interludePlayed = false;
@@ -223,6 +231,11 @@ namespace APBN
             SetSpeaker(line.speaker);
             currentFullText = line.text;
             UpdateFigureOutLabel("Figure Out");
+            // VO ducking: duck music -6dB when a voice-over line is active
+            if (line.speaker != null && line.speaker.Contains("VO"))
+                MusicBus.Instance?.SetDuck(0.5f);
+            else
+                MusicBus.Instance?.ClearDuck();
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
             UpdateActiveSpeaker(line.speaker, line.emotion);
@@ -234,6 +247,11 @@ namespace APBN
             SetSpeaker(line.speaker);
             currentFullText = line.text;
             UpdateFigureOutLabel("Figure Out");
+            // VO ducking: duck music -6dB when a voice-over line is active
+            if (line.speaker != null && line.speaker.Contains("VO"))
+                MusicBus.Instance?.SetDuck(0.5f);
+            else
+                MusicBus.Instance?.ClearDuck();
             if (typeRoutine != null) StopCoroutine(typeRoutine);
             typeRoutine = StartCoroutine(TypeText(currentFullText));
             UpdateActiveSpeaker(line.speaker, line.emotion);
@@ -345,6 +363,9 @@ namespace APBN
             puzzleRoot.SetActive(true);
             feedbackText.text = PuzzleInstruction();
             ShowMechanicTipIfNeeded();
+            // Crossfade to T08 puzzle loop if chapter has it mapped
+            if (!string.IsNullOrEmpty(chapter.musicTrack) && chapter.musicTrack == "T08")
+                MusicBus.Instance?.PlayTrack("T08", 0.25f);
             yield return Fade(0f);
         }
 
@@ -628,6 +649,7 @@ namespace APBN
         {
             filledCount++;
             SfxBus.Instance?.Correct();
+            MusicBus.Instance?.PlayStinger("SFX01");
             ShowFeedback(chapter.puzzleType == "choice" ? "Becik. Pilihanmu tepat." : "Becik. Cocok.", BaliPalette.FeedbackCorrect);
             if (filledCount >= chapter.puzzleItems.Length) CompleteChapter();
         }
@@ -635,6 +657,7 @@ namespace APBN
         public void OnWrongDrop(DraggableItem item)
         {
             SfxBus.Instance?.Wrong();
+            MusicBus.Instance?.PlayStinger("SFX02");
             ShowFeedback("Coba lagi. Dengarkan konteks cerita dan kosakata buku ayah.", BaliPalette.FeedbackWrong);
             StartCoroutine(item.Shake());
         }
@@ -669,6 +692,9 @@ namespace APBN
             UpdateLoveMeterLabel();
             SfxBus.Instance?.Complete();
             CheckAchievements();
+            // Restore chapter music if puzzle overrode it (T08 chapters)
+            if (!string.IsNullOrEmpty(chapter.musicTrack) && chapter.musicTrack != "T08")
+                MusicBus.Instance?.PlayTrack(chapter.musicTrack, 0.5f);
 
             // Bonus interlude (Ayu phase / Nenek-Ayu / etc) plays AFTER puzzle
             // and BEFORE epilog when player's affinity unlocks it. Once seen,
@@ -808,6 +834,8 @@ namespace APBN
         public void FigureOut()
         {
             SfxBus.Instance?.Click();
+            // Duck music -3dB while translation is visible
+            MusicBus.Instance?.SetDuck(0.7f);
             Debug.Log("[APBN] FigureOut clicked. popupRoot=" +
                 (translationPopupRoot == null ? "NULL" : translationPopupRoot.name) +
                 ", popupBody=" + (translationPopupBody == null ? "NULL" : "ok") +
@@ -864,6 +892,8 @@ namespace APBN
         {
             SfxBus.Instance?.Click();
             if (translationPopupRoot != null) translationPopupRoot.SetActive(false);
+            // Clear Figure Out duck — restore music to full
+            MusicBus.Instance?.ClearDuck();
         }
 
         /// <summary>

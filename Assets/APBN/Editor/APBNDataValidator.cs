@@ -31,6 +31,10 @@ namespace APBN.EditorTools
                 if (!seenIds.Add(cid)) issues.Add($"{path}: duplicate chapterId {cid}.");
                 if (string.IsNullOrWhiteSpace(chapter.title)) issues.Add($"{path}: empty title.");
                 if (string.IsNullOrWhiteSpace(chapter.location)) issues.Add($"{path}: empty location.");
+                if (string.IsNullOrWhiteSpace(chapter.musicTrack))
+                    issues.Add($"{path}: empty or missing musicTrack field.");
+                else if (!IsValidMusicTrack(chapter.musicTrack))
+                    issues.Add($"{path}: musicTrack '{chapter.musicTrack}' not in valid set (T01–T10).");
                 if (chapter.introDialog == null || chapter.introDialog.Length == 0) issues.Add($"{path}: introDialog empty.");
                 else CheckDialogAssets(path, chapter.introDialog, issues);
                 if (chapter.vocab == null || chapter.vocab.Length == 0) issues.Add($"{path}: vocab empty.");
@@ -256,5 +260,8 @@ namespace APBN.EditorTools
                 else if (!seen.Add(key)) issues.Add($"{path}: duplicate {field} value '{key}'.");
             }
         }
+
+        private static readonly HashSet<string> _validMusicTracks = new() { "T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10" };
+        private static bool IsValidMusicTrack(string track) => _validMusicTracks.Contains(track);
     }
 }

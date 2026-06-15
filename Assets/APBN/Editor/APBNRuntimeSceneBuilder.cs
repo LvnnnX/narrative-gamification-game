@@ -35,6 +35,30 @@ namespace APBN.EditorTools
             sfxSo.FindProperty("complete").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/complete.wav");
             sfxSo.ApplyModifiedProperties();
 
+            // ── MusicBus ──
+            var musicGo = new GameObject("MusicBus", typeof(MusicBus));
+            var mb = musicGo.GetComponent<MusicBus>();
+            var mbSo = new SerializedObject(mb);
+            var srcA = musicGo.AddComponent<AudioSource>();
+            srcA.playOnAwake = false; srcA.loop = true;
+            var srcB = musicGo.AddComponent<AudioSource>();
+            srcB.playOnAwake = false; srcB.loop = true;
+            mbSo.FindProperty("sourceA").objectReferenceValue = srcA;
+            mbSo.FindProperty("sourceB").objectReferenceValue = srcB;
+            mbSo.FindProperty("T01_mainTheme").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T01_mainTheme.mp3");
+            mbSo.FindProperty("T02_suratTerakhirAyah").objectReferenceValue    = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T02_suratTerakhirAyah.mp3");
+            mbSo.FindProperty("T03_desaPagi").objectReferenceValue             = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T03_desaPagi.mp3");
+            mbSo.FindProperty("T04_paonHangat").objectReferenceValue           = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T04_paonHangat.mp3");
+            mbSo.FindProperty("T05_natahSore").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T05_natahSore.mp3");
+            mbSo.FindProperty("T06_pasarDesa").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T06_pasarDesa.mp3");
+            mbSo.FindProperty("T07_kamarAyah").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T07_kamarAyah.mp3");
+            mbSo.FindProperty("T08_puzzleLoop").objectReferenceValue           = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T08_puzzleLoop.mp3");
+            mbSo.FindProperty("T09_rekonsiliasi").objectReferenceValue         = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T09_rekonsiliasi.mp3");
+            mbSo.FindProperty("T10_epilog").objectReferenceValue               = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/T10_epilog.mp3");
+            mbSo.FindProperty("SFX01_success").objectReferenceValue            = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/SFX01_success.mp3");
+            mbSo.FindProperty("SFX02_wrong").objectReferenceValue              = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/APBN/Audio/Music/SFX02_wrong.mp3");
+            mbSo.ApplyModifiedProperties();
+
             Panel("BG", canvasGo.transform, new Color(0.48f, 0.68f, 0.48f), Vector2.zero, new Vector2(1080, 1920));
             var bg = canvasGo.transform.GetChild(canvasGo.transform.childCount - 1).GetComponent<Image>();
 
