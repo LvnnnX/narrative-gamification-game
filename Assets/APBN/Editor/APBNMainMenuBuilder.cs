@@ -402,6 +402,30 @@ namespace APBN.EditorTools
 
         static void AddBaliMotif(Transform parent, Vector2 pos, float width)
         {
+            // Bali ornament band PNG (2816x1536, transparent, tileable). When
+            // present, render a single horizontal Image; otherwise fall back to
+            // the procedural dot+line strip.
+            var motifSprite = Resources.Load<Sprite>("APBN/Menu/menu_bali_motif");
+            if (motifSprite != null)
+            {
+                var go = new GameObject("BaliMotifBand", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                go.transform.SetParent(parent, false);
+                var rt = (RectTransform)go.transform;
+                // Native band aspect ~2816/1536 = 1.83. Keep the ornament
+                // proportional and slim — clamp band height to ~52px so it
+                // reads as a header strip, not a billboard.
+                float bandHeight = Mathf.Clamp(width / (2816f / 1536f), 36f, 64f);
+                rt.sizeDelta = new Vector2(width, bandHeight);
+                rt.anchoredPosition = pos;
+                var img = go.GetComponent<Image>();
+                img.sprite = motifSprite;
+                img.type = Image.Type.Simple;
+                img.preserveAspect = false;
+                img.raycastTarget = false;
+                img.color = Color.white;
+                return;
+            }
+
             var line = new Color(1f, 0.72f, 0.24f, 0.38f);
             Decor(Panel("BaliMotifLine", parent, line, pos, new Vector2(width, 6)));
             const int count = 7;
