@@ -1083,24 +1083,18 @@ namespace APBN
 
         private string CompletionStatsLine()
         {
-            int storyTotal = Mathf.Max(1, chapterJsonFiles == null ? 12 : chapterJsonFiles.Length - 1);
+            int storyTotal = Mathf.Max(1, GameProgress.TotalChapters);
             int done = Mathf.Clamp(GameProgress.CompletedCount(), 0, storyTotal);
             return $"Progress: {done}/{storyTotal} chapters complete";
         }
 
         private void CheckAchievements()
         {
-            var bus = AchievementBus.Instance;
-            if (bus == null) return;
-
             if (chapter.chapterId == 1)
-                bus.Unlock("first_step", "Achievement: Langkah Pertama", "Chapter 1 selesai.");
-
-            if (chapter.puzzleType == "pairs")
-                bus.Unlock("pair_keeper", "Achievement: Penjaga Pasangan", "Kamu menyelesaikan puzzle pasangan kata.");
+                AchievementBus.Unlock("first_step", "Achievement: Langkah Pertama", "Chapter 1 selesai.");
 
             if (chapter.chapterId == GameProgress.TotalChapters)
-                bus.Unlock("rahayu_story", "Achievement: Rahayu", "Cerita Agus selesai sampai akhir.");
+                AchievementBus.Unlock("rahayu_story", "Achievement: Rahayu", "Cerita Agus selesai sampai akhir.");
         }
 
         private IEnumerator ShowEpilogThenComplete()

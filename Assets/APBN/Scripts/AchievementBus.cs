@@ -25,7 +25,6 @@ namespace APBN
         public static readonly string[,] Known =
         {
             { "first_step", "Langkah Pertama", "Selesaikan Chapter 1." },
-            { "pair_keeper", "Penjaga Pasangan", "Selesaikan puzzle pasangan kata." },
             { "rahayu_story", "Rahayu", "Selesaikan seluruh cerita Agus." }
         };
 
@@ -41,13 +40,23 @@ namespace APBN
             PlayerPrefs.Save();
         }
 
-        public void Unlock(string id, string title, string body)
+        /// <summary>
+        /// Static convenience wrapper. Safe to call before the AchievementBus
+        /// scene object exists — the unlock is persisted to PlayerPrefs and
+        /// the popup is silently skipped when there's no Instance.
+        /// </summary>
+        public static void Unlock(string id, string title, string body)
         {
             if (string.IsNullOrEmpty(id) || IsUnlocked(id)) return;
             PlayerPrefs.SetInt(Prefix + id, 1);
             PlayerPrefs.Save();
-            Show(title, body);
+            Instance?.Show(title, body);
         }
+
+        // Kept as instance method for callers that already hold an
+        // AchievementBus reference (no behaviour change).
+        public void UnlockInstance(string id, string title, string body)
+            => Unlock(id, title, body);
 
         private void Show(string title, string body)
         {
