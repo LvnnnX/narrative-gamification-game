@@ -21,10 +21,36 @@ namespace APBN.EditorTools
         /// </summary>
         public static GameObject BuildTitleLogo(Transform parent, string text, Vector2 pos)
         {
+            // Pixel-art logo PNG ships at Assets/Resources/APBN/Menu/menu_title_logo.png
+            // (4192x1024 wide-aspect wordmark with golden ornaments). When present
+            // we render a single sprite Image; otherwise fall back to the
+            // procedural TMP+ornament stack so the menu still ships if the art
+            // is missing.
+            var logoSprite = Resources.Load<Sprite>("APBN/Menu/menu_title_logo");
+
             var size = new Vector2(900, 220);
             var holder = new GameObject("TitleLogo", typeof(RectTransform));
             holder.transform.SetParent(parent, false);
             var rt = (RectTransform)holder.transform; rt.sizeDelta = size; rt.anchoredPosition = pos;
+
+            if (logoSprite != null)
+            {
+                var imgGo = new GameObject("LogoImage", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+                imgGo.transform.SetParent(holder.transform, false);
+                var iRt = (RectTransform)imgGo.transform;
+                iRt.sizeDelta = size;
+                iRt.anchoredPosition = Vector2.zero;
+                var img = imgGo.GetComponent<Image>();
+                img.sprite = logoSprite;
+                img.type = Image.Type.Simple;
+                img.preserveAspect = true;
+                img.raycastTarget = false;
+                img.color = Color.white;
+                return holder;
+            }
+
+            Debug.LogWarning("[APBN] menu_title_logo not found at " +
+                "Assets/Resources/APBN/Menu/menu_title_logo.png — using procedural title fallback.");
 
             // Top decorative ornament: gold horizontal bar with center cecek
             Decor(Panel("OrnTopLine", holder.transform, BorderTrim, new Vector2(0,  size.y * 0.5f - 18), new Vector2(size.x * 0.85f, 4)));
